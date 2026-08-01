@@ -375,6 +375,41 @@ element.addEventListener("zigzag-menu:select", (e) => console.log(e.detail.value
 [outlets](https://stimulus.hotwired.dev/reference/outlets) or
 `getControllerForElementAndIdentifier`): `open()`, `close()`, `isOpen`.
 
+### Tooltip — `zigzag-tooltip`
+
+A tooltip that appears on hover/focus after a delay.
+
+```html
+<span data-controller="zigzag-tooltip" class="relative inline-block">
+  <button data-part="trigger" class="...">Save</button>
+  <div data-part="positioner" class="z-50">
+    <div data-part="content"
+         class="rounded bg-slate-900 px-2 py-1 text-xs text-white data-[state=closed]:hidden">
+      Saves your changes (⌘S)
+    </div>
+  </div>
+</span>
+```
+
+**Parts:** `trigger`, `positioner`, `arrow`, `arrow-tip`, `content`.
+
+**Values (options):**
+
+| Attribute                                       | Type    | Default    | Description                            |
+| ----------------------------------------------- | ------- | ---------- | -------------------------------------- |
+| `data-zigzag-tooltip-open-value`                | Boolean | `false`    | Open by default.                       |
+| `data-zigzag-tooltip-open-delay-value`          | Number  | `1000`     | Delay (ms) before showing.             |
+| `data-zigzag-tooltip-close-delay-value`         | Number  | `500`      | Delay (ms) before hiding.              |
+| `data-zigzag-tooltip-placement-value`           | String  | `"bottom"` | Popper placement.                      |
+| `data-zigzag-tooltip-gutter-value`              | Number  | `8`        | Gap (px) between trigger and content.  |
+| `data-zigzag-tooltip-interactive-value`         | Boolean | `false`    | Keep open while hovering the content.  |
+| `data-zigzag-tooltip-close-on-escape-value`     | Boolean | `true`     | Close on Escape.                       |
+| `data-zigzag-tooltip-close-on-pointer-down-value` | Boolean | `true`   | Close when the trigger is pressed.     |
+
+**Events:** emits `zigzag-tooltip:change` — `detail` is `{ open }`.
+
+**Programmatic control:** `open()`, `close()`, `isOpen`.
+
 ## Styling with Tailwind
 
 Zag reflects machine state onto every part as `data-*` attributes, which pair

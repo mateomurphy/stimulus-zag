@@ -30,6 +30,7 @@
           "@zag-js/switch": "https://esm.sh/@zag-js/switch@1.43.0?external=@zag-js/core",
           "@zag-js/checkbox": "https://esm.sh/@zag-js/checkbox@1.43.0?external=@zag-js/core",
           "@zag-js/popover": "https://esm.sh/@zag-js/popover@1.43.0?external=@zag-js/core",
+          "@zag-js/tooltip": "https://esm.sh/@zag-js/tooltip@1.43.0?external=@zag-js/core",
           "zigzag": "../dist/index.js"
         }
       }
@@ -348,6 +349,32 @@
             </div>
           </div>
         </div>
+      </section>
+
+      <!-- Tooltip -->
+      <section class="space-y-4">
+        <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Tooltip</h2>
+
+        <span
+          data-controller="zigzag-tooltip"
+          data-zigzag-tooltip-open-delay-value="300"
+          class="relative inline-block"
+        >
+          <button
+            data-part="trigger"
+            class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+          >
+            Hover or focus me
+          </button>
+          <div data-part="positioner" class="z-50">
+            <div
+              data-part="content"
+              class="rounded bg-slate-900 px-2 py-1 text-xs font-medium text-white shadow data-[state=closed]:hidden"
+            >
+              Saves your changes (⌘S)
+            </div>
+          </div>
+        </span>
       </section>
     </main>
   </body>

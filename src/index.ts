@@ -7,6 +7,7 @@ import { MenuController } from "./controllers/menu_controller"
 import { PopoverController } from "./controllers/popover_controller"
 import { SwitchController } from "./controllers/switch_controller"
 import { TabsController } from "./controllers/tabs_controller"
+import { TooltipController } from "./controllers/tooltip_controller"
 
 // Base + types, for building your own components on top of Zag machines.
 export {
@@ -28,6 +29,7 @@ export {
   PopoverController,
   SwitchController,
   TabsController,
+  TooltipController,
 }
 
 /**
@@ -43,6 +45,7 @@ export const controllers: Record<string, ControllerConstructor> = {
   "zigzag-popover": PopoverController,
   "zigzag-switch": SwitchController,
   "zigzag-tabs": TabsController,
+  "zigzag-tooltip": TooltipController,
 }
 
 /**
