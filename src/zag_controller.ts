@@ -167,8 +167,13 @@ export abstract class ZagController<Api = ZagApi> extends Controller<HTMLElement
     return owner === this.element
   }
 
-  /** Spread props onto a node and remember its cleanup for disconnect. */
-  private spread(element: HTMLElement, props: PartProps): void {
+  /**
+   * Spread props onto a node and remember its cleanup for disconnect. Available
+   * to subclasses that build elements imperatively in {@link prepare} (e.g. the
+   * date picker's calendar cells, which carry live objects that can't round-trip
+   * through the static `parts` map).
+   */
+  protected spread(element: HTMLElement, props: PartProps): void {
     const cleanup = spreadProps(element, props, this.machineId)
     this.cleanups.set(element, cleanup)
   }

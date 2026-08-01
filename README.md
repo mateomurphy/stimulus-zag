@@ -17,6 +17,7 @@ else).
 [Clipboard](#clipboard--zigzag-clipboard) ·
 [Collapsible](#collapsible--zigzag-collapsible) ·
 [Combobox](#combobox--zigzag-combobox) ·
+[Date Picker](#date-picker--zigzag-date-picker) ·
 [Dialog](#dialog--zigzag-dialog) ·
 [Editable](#editable--zigzag-editable) ·
 [Hover Card](#hover-card--zigzag-hover-card) · [Menu](#menu--zigzag-menu) ·
@@ -329,6 +330,76 @@ client-side as you type (case-insensitive label match), hiding non-matches.
 **Programmatic control:** `value` (getter), `inputValue` (getter),
 `setValue(string[])`, `setInputValue(text)`, `clear()`, `open()`, `close()`,
 `isOpen`.
+
+### Date Picker — `zigzag-date-picker`
+
+A single-date calendar picker. The day grid is dynamic, so you provide
+`<template>`s for a weekday header, a week row, and a day cell; Zigzag renders
+the month from Zag's calendar model and re-applies today/selected/disabled state.
+
+```html
+<div data-controller="zigzag-date-picker" data-part="root">
+  <div data-part="control" class="flex">
+    <input data-part="input" />
+    <button data-part="trigger">📅</button>
+  </div>
+  <div data-part="positioner" class="z-50">
+    <div data-part="content" class="rounded-lg border bg-white p-3 shadow-lg data-[state=closed]:hidden">
+      <div data-part="view-control" class="flex items-center justify-between">
+        <button data-part="prev-trigger">‹</button>
+        <button data-part="view-trigger"><span data-part="range-text"></span></button>
+        <button data-part="next-trigger">›</button>
+      </div>
+      <div data-part="table" class="mt-2">
+        <div data-part="table-head"><div data-zigzag-date-picker-target="weekdays" role="row" class="grid grid-cols-7"></div></div>
+        <div data-part="table-body" data-zigzag-date-picker-target="weeks"></div>
+      </div>
+    </div>
+  </div>
+
+  <template data-zigzag-date-picker-target="weekdayTemplate"><span role="columnheader" class="text-xs text-slate-400"></span></template>
+  <template data-zigzag-date-picker-target="dayRowTemplate"><div data-part="table-row" role="row" class="grid grid-cols-7"></div></template>
+  <template data-zigzag-date-picker-target="dayCellTemplate">
+    <div data-part="table-cell">
+      <button data-part="table-cell-trigger"
+              class="h-9 w-9 rounded data-[selected]:bg-indigo-600 data-[selected]:text-white data-[outside-range]:text-slate-300"></button>
+    </div>
+  </template>
+</div>
+```
+
+> Uses `div`s with ARIA roles (Zag sets `role="grid"`/`gridcell`) so the grid
+> works with any template. A real `<table>` works in browsers too.
+
+**Parts:** `root`, `label`, `control`, `input`, `trigger`, `clear-trigger`,
+`positioner`, `content`, `view-control`, `prev-trigger`, `next-trigger`,
+`view-trigger`, `range-text`, `table`, `table-head`, `table-body`, `table-row`,
+`table-cell`, `table-cell-trigger`.
+
+**Targets:** `weekdays`, `weekdayTemplate`, `weeks`, `dayRowTemplate`, `dayCellTemplate`.
+
+**Values (options):**
+
+| Attribute                                       | Type    | Default   | Description                            |
+| ----------------------------------------------- | ------- | --------- | -------------------------------------- |
+| `data-zigzag-date-picker-value-value`           | Array   | `[]`      | Selected date(s), ISO `YYYY-MM-DD`.    |
+| `data-zigzag-date-picker-min-value`             | String  | `""`      | Earliest selectable date (ISO).        |
+| `data-zigzag-date-picker-max-value`             | String  | `""`      | Latest selectable date (ISO).          |
+| `data-zigzag-date-picker-locale-value`          | String  | `"en-US"` | Locale for formatting.                 |
+| `data-zigzag-date-picker-start-of-week-value`   | Number  | `0`       | First day of week (0 = Sunday).        |
+| `data-zigzag-date-picker-close-on-select-value` | Boolean | `true`    | Close after selecting.                 |
+| `data-zigzag-date-picker-open-value`            | Boolean | `false`   | Open by default.                       |
+| `data-zigzag-date-picker-inline-value`          | Boolean | `false`   | Always-open inline calendar.           |
+| `data-zigzag-date-picker-name-value`            | String  | `""`      | `name` for form submission.            |
+| `data-zigzag-date-picker-disabled-value`        | Boolean | `false`   | Disable the picker.                    |
+| `data-zigzag-date-picker-read-only-value`       | Boolean | `false`   | Read-only.                             |
+| `data-zigzag-date-picker-required-value`        | Boolean | `false`   | Mark required.                         |
+
+**Events:** emits `zigzag-date-picker:change` (`{ value, dates }`, `value` is
+ISO strings) and `zigzag-date-picker:open-change`.
+
+**Programmatic control:** `value` (getter, ISO strings), `setValue(isoStrings)`,
+`clear()`, `open()`, `close()`, `isOpen`.
 
 ### Dialog — `zigzag-dialog`
 
