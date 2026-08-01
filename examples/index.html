@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" class="h-full">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Zigzag — headless menu demo</title>
+
+    <!-- Tailwind (Play CDN) — only for the demo; your Rails app uses its own build. -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!--
+      Import map. In a real Rails app you'd resolve these through
+      jsbundling/esbuild/vite (or importmap-rails). Here we pull the runtime
+      deps from esm.sh and load the locally-built library from ../dist.
+
+      Run `npm run build` first, then serve the repo root, e.g.:
+        npx serve .   →   open /examples/index.html
+    -->
+    <script type="importmap">
+      {
+        "imports": {
+          "@hotwired/stimulus": "https://esm.sh/@hotwired/stimulus@3.2.2",
+          "@zag-js/core": "https://esm.sh/@zag-js/core@1.43.0",
+          "@zag-js/vanilla": "https://esm.sh/@zag-js/vanilla@1.43.0?external=@zag-js/core",
+          "@zag-js/menu": "https://esm.sh/@zag-js/menu@1.43.0?external=@zag-js/core",
+          "zigzag": "../dist/index.js"
+        }
+      }
+    </script>
+
+    <script type="module">
+      import { Application } from "@hotwired/stimulus"
+      import { registerZigzag } from "zigzag"
+
+      const application = Application.start()
+      registerZigzag(application)
+
+      // Listen for the select event the menu emits.
+      document.addEventListener("zigzag-menu:select", (event) => {
+        const status = document.getElementById("status")
+        status.textContent = `Selected: ${event.detail.value}`
+      })
+    </script>
+  </head>
+
+  <body class="h-full bg-slate-50 text-slate-900 antialiased">
+    <main class="mx-auto flex min-h-full max-w-2xl flex-col gap-10 px-6 py-16">
+      <header class="space-y-2">
+        <h1 class="text-3xl font-semibold tracking-tight">Zigzag</h1>
+        <p class="text-slate-600">
+          Headless, accessible components for Rails + Stimulus, powered by
+          <a class="underline" href="https://zagjs.com">Zag.js</a>. Behavior is
+          provided; the Tailwind classes below are entirely yours.
+        </p>
+      </header>
+
+      <!-- Menu -->
+      <section class="space-y-4">
+        <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Menu</h2>
+
+        <div data-controller="zigzag-menu" class="relative inline-block text-left">
+          <button
+            data-part="trigger"
+            class="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium shadow-sm transition hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 data-[state=open]:bg-slate-100"
+          >
+            Actions
+            <span
+              data-part="indicator"
+              class="text-slate-400 transition-transform data-[state=open]:rotate-180"
+              aria-hidden="true"
+            >▾</span>
+          </button>
+
+          <div data-part="positioner" class="z-50">
+            <div
+              data-part="content"
+              class="min-w-44 rounded-lg border border-slate-200 bg-white p-1 shadow-lg focus:outline-none data-[state=closed]:hidden"
+            >
+              <button
+                data-part="item"
+                data-value="edit"
+                class="flex w-full cursor-pointer items-center rounded-md px-3 py-2 text-sm data-[highlighted]:bg-indigo-500 data-[highlighted]:text-white"
+              >
+                Edit
+              </button>
+              <button
+                data-part="item"
+                data-value="duplicate"
+                class="flex w-full cursor-pointer items-center rounded-md px-3 py-2 text-sm data-[highlighted]:bg-indigo-500 data-[highlighted]:text-white"
+              >
+                Duplicate
+              </button>
+              <hr data-part="separator" class="my-1 border-slate-200" />
+              <button
+                data-part="item"
+                data-value="delete"
+                data-disabled
+                class="flex w-full items-center rounded-md px-3 py-2 text-sm text-red-600 data-[highlighted]:bg-red-500 data-[highlighted]:text-white data-[disabled]:cursor-not-allowed data-[disabled]:opacity-40"
+              >
+                Delete
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <p id="status" class="text-sm text-slate-500" aria-live="polite">Nothing selected yet.</p>
+      </section>
+    </main>
+  </body>
+</html>

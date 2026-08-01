@@ -1,0 +1,47 @@
+import type { Application, ControllerConstructor } from "@hotwired/stimulus"
+import { MenuController } from "./controllers/menu_controller"
+
+// Base + types, for building your own components on top of Zag machines.
+export {
+  ZagController,
+  type PartConfig,
+  type PartsMap,
+  type PartProps,
+  type ConnectFn,
+  type ZagApi,
+} from "./zag_controller"
+
+// Components
+export { MenuController }
+
+/**
+ * The default identifier → controller map. Identifiers are namespaced with
+ * `zigzag-` so they never collide with an app's own controllers.
+ */
+export const controllers: Record<string, ControllerConstructor> = {
+  "zigzag-menu": MenuController,
+}
+
+/**
+ * Register every Zigzag controller on a Stimulus application.
+ *
+ * ```js
+ * import { Application } from "@hotwired/stimulus"
+ * import { registerZigzag } from "zigzag"
+ *
+ * const application = Application.start()
+ * registerZigzag(application)
+ * ```
+ *
+ * Prefer registering only what you use to keep bundles small:
+ *
+ * ```js
+ * import { MenuController } from "zigzag"
+ * application.register("zigzag-menu", MenuController)
+ * ```
+ */
+export function registerZigzag(application: Application): void {
+  for (const [identifier, controller] of Object.entries(controllers)) {
+    application.register(identifier, controller)
+  }
+}

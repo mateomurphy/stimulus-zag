@@ -1,0 +1,209 @@
+# Zigzag
+
+Headless, accessible UI components for **Rails + Stimulus**, powered by
+[Zag.js](https://zagjs.com) finite state machines. Zigzag ships the *behavior*
+(keyboard nav, focus management, ARIA, open/close state) as Stimulus
+controllers — you bring the markup and style it with Tailwind (or anything
+else).
+
+- **Accessible by default** — all the WAI-ARIA details are handled by Zag.js.
+- **Headless** — zero opinions about styling. Author plain HTML, add classes.
+- **Rails-native DX** — plain `data-controller` / `data-part` attributes, no JSX.
+- **Tiny** — the library itself is a thin adapter; Zag machines are shared deps.
+
+> Status: early. The `menu` component and the extensible base controller are
+> in place; more components follow the same pattern (see
+> [Adding a component](#adding-a-component)).
+
+## Installation
+
+```bash
+npm install zigzag @hotwired/stimulus
+# or: yarn add / bun add / pnpm add
+```
+
+Zigzag is distributed as an npm package, so it works with any modern Rails JS
+setup that bundles JavaScript — `jsbundling-rails` (esbuild/rollup), `vite_rails`,
+Webpacker, etc. `@hotwired/stimulus` is a peer dependency.
+
+## Setup
+
+Register the controllers on your Stimulus application:
+
+```js
+// app/javascript/controllers/index.js
+import { Application } from "@hotwired/stimulus"
+import { registerZigzag } from "zigzag"
+
+const application = Application.start()
+registerZigzag(application)
+```
+
+Prefer to register only what you use (better tree-shaking):
+
+```js
+import { MenuController } from "zigzag"
+application.register("zigzag-menu", MenuController)
+```
+
+## The `data-part` convention
+
+Every component maps its [Zag anatomy](https://zagjs.com) onto your DOM through
+`data-part` attributes. You write semantic HTML, tag each element with the part
+it plays, and Zigzag wires up the behavior on connect and re-applies it on every
+state change:
+
+```html
+<div data-controller="zigzag-menu">
+  <button data-part="trigger">…</button>
+  <div data-part="positioner">
+    <div data-part="content">
+      <button data-part="item" data-value="edit">Edit</button>
+    </div>
+  </div>
+</div>
+```
+
+Collection parts (like menu `item`s) identify themselves with `data-value`.
+Mark one disabled with `data-disabled`.
+
+## Components
+
+### Menu — `zigzag-menu`
+
+A dropdown menu with full keyboard support, typeahead, and positioning.
+
+```html
+<div data-controller="zigzag-menu"
+     data-zigzag-menu-placement-value="bottom-start"
+     class="relative inline-block">
+  <button data-part="trigger" class="… data-[state=open]:bg-slate-100">
+    Actions
+    <span data-part="indicator" class="data-[state=open]:rotate-180">▾</span>
+  </button>
+
+  <div data-part="positioner" class="z-50">
+    <div data-part="content"
+         class="rounded-lg border bg-white p-1 shadow-lg data-[state=closed]:hidden">
+      <button data-part="item" data-value="edit"
+              class="data-[highlighted]:bg-indigo-500 data-[highlighted]:text-white">Edit</button>
+      <button data-part="item" data-value="duplicate">Duplicate</button>
+      <hr data-part="separator" class="my-1 border-slate-200" />
+      <button data-part="item" data-value="delete" data-disabled
+              class="data-[disabled]:opacity-40">Delete</button>
+    </div>
+  </div>
+</div>
+```
+
+**Parts:** `trigger`, `indicator`, `positioner`, `content`, `item`, `separator`,
+`arrow`, `arrowTip`.
+
+**Values (options):**
+
+| Attribute                              | Type    | Default          | Description                              |
+| -------------------------------------- | ------- | ---------------- | ---------------------------------------- |
+| `data-zigzag-menu-placement-value`     | String  | `"bottom-start"` | Popper placement of the content.         |
+| `data-zigzag-menu-gutter-value`        | Number  | `8`              | Gap (px) between trigger and content.    |
+| `data-zigzag-menu-close-on-select-value` | Boolean | `true`         | Close the menu after choosing an item.   |
+| `data-zigzag-menu-loop-focus-value`    | Boolean | `false`          | Wrap keyboard focus at the ends.         |
+
+**Events:** emits `zigzag-menu:select` — a `CustomEvent` whose
+`detail` is `{ value }` for the chosen item.
+
+```js
+element.addEventListener("zigzag-menu:select", (e) => console.log(e.detail.value))
+```
+
+**Programmatic control** (from another Stimulus controller via
+[outlets](https://stimulus.hotwired.dev/reference/outlets) or
+`getControllerForElementAndIdentifier`): `open()`, `close()`, `isOpen`.
+
+## Styling with Tailwind
+
+Zag reflects machine state onto every part as `data-*` attributes, which pair
+perfectly with Tailwind's arbitrary-variant syntax:
+
+- `data-[state=open]` / `data-[state=closed]` — open/closed parts
+- `data-[highlighted]` — the item under the cursor / keyboard focus
+- `data-[disabled]` — disabled items
+
+```html
+<div data-part="content"
+     class="transition data-[state=closed]:opacity-0 data-[state=closed]:hidden">
+```
+
+See [`examples/index.html`](examples/index.html) for a complete, styled page.
+Run it with:
+
+```bash
+npm run build
+npx serve .   # then open http://localhost:3000/examples/index.html
+```
+
+## Adding a component
+
+Zigzag's base — [`ZagController`](src/zag_controller.ts) — handles the entire
+Zag lifecycle (create machine → start → re-spread props on every state change →
+clean up). A new component is mostly declarative: point it at a Zag machine and
+describe how each anatomy part maps to the DOM.
+
+```ts
+import * as accordion from "@zag-js/accordion"
+import { ZagController, type PartsMap } from "zigzag"
+
+export class AccordionController extends ZagController<accordion.Api> {
+  static values = { collapsible: { type: Boolean, default: true } }
+  declare readonly collapsibleValue: boolean
+
+  static parts: PartsMap<accordion.Api> = {
+    root: (api) => api.getRootProps(),
+    // singleton / stateless parts → one function
+    // collection parts → { each: (api, el) => ... }, reading data-* off the element
+    item:        { each: (api, el) => api.getItemProps({ value: el.dataset.value! }) },
+    itemTrigger: { each: (api, el) => api.getItemTriggerProps({ value: el.dataset.value! }) },
+    itemContent: { each: (api, el) => api.getItemContentProps({ value: el.dataset.value! }) },
+  }
+
+  protected machine: accordion.Machine = accordion.machine
+  protected connectApi = accordion.connect
+
+  protected get machineProps() {
+    return { collapsible: this.collapsibleValue }
+  }
+
+  // Re-configure the running machine when a value changes:
+  collapsibleValueChanged() { this.reconfigure() }
+}
+```
+
+Then register it (`application.register("zigzag-accordion", AccordionController)`)
+and author markup with matching `data-part` attributes. That's it — start,
+state syncing, event listeners, nested-controller scoping, and teardown are all
+inherited.
+
+## Development
+
+```bash
+npm install
+npm run build       # bundle ESM + CJS + type declarations (tsup)
+npm run typecheck   # tsc --noEmit
+npm test            # vitest (happy-dom) — drives real Stimulus + real Zag machines
+npm run dev         # tsup --watch
+```
+
+## How it works
+
+Each controller wraps Zag's framework-agnostic
+[`VanillaMachine`](https://www.npmjs.com/package/@zag-js/vanilla):
+
+1. `connect()` builds the machine from your `data-*-value` options and starts it.
+2. On every state transition, the controller re-runs `connect(service, normalize)`
+   and spreads the resulting props (`aria-*`, `data-state`, event handlers, …)
+   onto the matching `[data-part]` elements via Zag's `spreadProps` (which diffs
+   attributes and swaps listeners in place).
+3. `disconnect()` removes listeners and stops the machine.
+
+## License
+
+[MIT](LICENSE)
