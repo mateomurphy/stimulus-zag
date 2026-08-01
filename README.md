@@ -112,6 +112,40 @@ Each section is a `data-part="item"` carrying `data-value`; its `item-trigger`,
 **Events:** emits `zigzag-accordion:change` — `detail` is `{ value: string[] }`
 (the currently expanded values).
 
+### Tabs — `zigzag-tabs`
+
+Tabbed panels with arrow-key navigation and automatic or manual activation.
+
+```html
+<div data-controller="zigzag-tabs" data-part="root"
+     data-zigzag-tabs-value-value="account">
+  <div data-part="list" class="flex gap-1 border-b">
+    <button data-part="trigger" data-value="account"
+            class="px-3 py-2 data-[selected]:border-b-2 data-[selected]:border-indigo-500">Account</button>
+    <button data-part="trigger" data-value="billing"
+            class="px-3 py-2 data-[selected]:border-b-2 data-[selected]:border-indigo-500">Billing</button>
+  </div>
+  <div data-part="content" data-value="account" class="py-4">Account settings…</div>
+  <div data-part="content" data-value="billing" class="py-4">Billing settings…</div>
+</div>
+```
+
+**Parts:** `root`, `list`, `trigger`, `content`, `indicator`.
+
+**Values (options):**
+
+| Attribute                              | Type    | Default        | Description                                    |
+| -------------------------------------- | ------- | -------------- | ---------------------------------------------- |
+| `data-zigzag-tabs-value-value`         | String  | `""`           | The tab selected by default.                   |
+| `data-zigzag-tabs-orientation-value`   | String  | `"horizontal"` | `"horizontal"` or `"vertical"`.                |
+| `data-zigzag-tabs-activation-mode-value` | String | `"automatic"`  | `"automatic"` (on focus) or `"manual"`.        |
+| `data-zigzag-tabs-loop-focus-value`    | Boolean | `true`         | Wrap arrow-key focus at the ends.              |
+| `data-zigzag-tabs-deselectable-value`  | Boolean | `false`        | Allow clicking the active tab to deselect it.  |
+
+**Events:** emits `zigzag-tabs:change` — `detail` is `{ value }`.
+
+**Programmatic control:** `value` (getter), `select(value)`.
+
 ### Menu — `zigzag-menu`
 
 A dropdown menu with full keyboard support, typeahead, and positioning.

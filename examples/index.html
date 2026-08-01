@@ -24,6 +24,7 @@
           "@zag-js/vanilla": "https://esm.sh/@zag-js/vanilla@1.43.0?external=@zag-js/core",
           "@zag-js/menu": "https://esm.sh/@zag-js/menu@1.43.0?external=@zag-js/core",
           "@zag-js/accordion": "https://esm.sh/@zag-js/accordion@1.43.0?external=@zag-js/core",
+          "@zag-js/tabs": "https://esm.sh/@zag-js/tabs@1.43.0?external=@zag-js/core",
           "zigzag": "../dist/index.js"
         }
       }
@@ -159,6 +160,42 @@
             >
               Returns are free within 30 days, no questions asked.
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tabs -->
+      <section class="space-y-4">
+        <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Tabs</h2>
+
+        <div
+          data-controller="zigzag-tabs"
+          data-part="root"
+          data-zigzag-tabs-value-value="account"
+          class="rounded-lg border border-slate-200 bg-white p-4"
+        >
+          <div data-part="list" class="flex gap-1 border-b border-slate-200">
+            <button
+              data-part="trigger"
+              data-value="account"
+              class="-mb-px border-b-2 border-transparent px-4 py-2 text-sm font-medium text-slate-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 data-[selected]:border-indigo-500 data-[selected]:text-indigo-600"
+            >
+              Account
+            </button>
+            <button
+              data-part="trigger"
+              data-value="billing"
+              class="-mb-px border-b-2 border-transparent px-4 py-2 text-sm font-medium text-slate-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 data-[selected]:border-indigo-500 data-[selected]:text-indigo-600"
+            >
+              Billing
+            </button>
+          </div>
+
+          <div data-part="content" data-value="account" class="pt-4 text-sm text-slate-600">
+            Manage your profile and password.
+          </div>
+          <div data-part="content" data-value="billing" class="pt-4 text-sm text-slate-600">
+            Update your plan and payment method.
           </div>
         </div>
       </section>
