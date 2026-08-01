@@ -3,6 +3,7 @@ import { AccordionController } from "./controllers/accordion_controller"
 import { CollapsibleController } from "./controllers/collapsible_controller"
 import { DialogController } from "./controllers/dialog_controller"
 import { MenuController } from "./controllers/menu_controller"
+import { SwitchController } from "./controllers/switch_controller"
 import { TabsController } from "./controllers/tabs_controller"
 
 // Base + types, for building your own components on top of Zag machines.
@@ -21,6 +22,7 @@ export {
   CollapsibleController,
   DialogController,
   MenuController,
+  SwitchController,
   TabsController,
 }
 
@@ -33,6 +35,7 @@ export const controllers: Record<string, ControllerConstructor> = {
   "zigzag-collapsible": CollapsibleController,
   "zigzag-dialog": DialogController,
   "zigzag-menu": MenuController,
+  "zigzag-switch": SwitchController,
   "zigzag-tabs": TabsController,
 }
 

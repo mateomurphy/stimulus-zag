@@ -27,6 +27,7 @@
           "@zag-js/tabs": "https://esm.sh/@zag-js/tabs@1.43.0?external=@zag-js/core",
           "@zag-js/dialog": "https://esm.sh/@zag-js/dialog@1.43.0?external=@zag-js/core",
           "@zag-js/collapsible": "https://esm.sh/@zag-js/collapsible@1.43.0?external=@zag-js/core",
+          "@zag-js/switch": "https://esm.sh/@zag-js/switch@1.43.0?external=@zag-js/core",
           "zigzag": "../dist/index.js"
         }
       }
@@ -268,6 +269,30 @@
             These settings are for power users and rarely need changing.
           </div>
         </div>
+      </section>
+
+      <!-- Switch -->
+      <section class="space-y-4">
+        <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Switch</h2>
+
+        <label
+          data-controller="zigzag-switch"
+          data-part="root"
+          data-zigzag-switch-name-value="notifications"
+          class="flex cursor-pointer items-center gap-3"
+        >
+          <input data-part="hidden-input" />
+          <span
+            data-part="control"
+            class="relative inline-flex h-6 w-11 shrink-0 items-center rounded-full bg-slate-300 transition-colors data-[state=checked]:bg-indigo-600"
+          >
+            <span
+              data-part="thumb"
+              class="inline-block h-5 w-5 translate-x-0.5 rounded-full bg-white shadow transition-transform data-[state=checked]:translate-x-5"
+            ></span>
+          </span>
+          <span data-part="label" class="text-sm font-medium">Email notifications</span>
+        </label>
       </section>
     </main>
   </body>

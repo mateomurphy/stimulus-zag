@@ -216,6 +216,42 @@ A modal dialog. Zag handles the focus trap, scroll lock, and dismissal
 
 **Programmatic control:** `open()`, `close()`, `isOpen`.
 
+### Switch — `zigzag-switch`
+
+A toggle switch that includes a real hidden `<input type="checkbox">`, so it
+submits with a Rails form like any other field.
+
+```html
+<label data-controller="zigzag-switch" data-part="root"
+       data-zigzag-switch-name-value="notifications">
+  <input data-part="hidden-input" />
+  <span data-part="control"
+        class="relative h-6 w-11 rounded-full bg-slate-200 data-[state=checked]:bg-indigo-600">
+    <span data-part="thumb"
+          class="block h-5 w-5 rounded-full bg-white transition data-[state=checked]:translate-x-5"></span>
+  </span>
+  <span data-part="label">Email notifications</span>
+</label>
+```
+
+**Parts:** `root`, `control`, `thumb`, `label`, `hidden-input`.
+
+**Values (options):**
+
+| Attribute                            | Type    | Default | Description                              |
+| ------------------------------------ | ------- | ------- | ---------------------------------------- |
+| `data-zigzag-switch-checked-value`   | Boolean | `false` | Checked by default.                      |
+| `data-zigzag-switch-name-value`      | String  | `""`    | `name` of the hidden input (for forms).  |
+| `data-zigzag-switch-value-value`     | String  | `"on"`  | Submitted value when checked.            |
+| `data-zigzag-switch-disabled-value`  | Boolean | `false` | Disable the switch.                      |
+| `data-zigzag-switch-required-value`  | Boolean | `false` | Mark the field required.                 |
+| `data-zigzag-switch-invalid-value`   | Boolean | `false` | Mark the field invalid.                  |
+| `data-zigzag-switch-read-only-value` | Boolean | `false` | Read-only.                               |
+
+**Events:** emits `zigzag-switch:change` — `detail` is `{ checked }`.
+
+**Programmatic control:** `checked` (getter), `check()`, `uncheck()`, `toggle()`.
+
 ### Menu — `zigzag-menu`
 
 A dropdown menu with full keyboard support, typeahead, and positioning.
