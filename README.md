@@ -112,6 +112,33 @@ Each section is a `data-part="item"` carrying `data-value`; its `item-trigger`,
 **Events:** emits `zigzag-accordion:change` — `detail` is `{ value: string[] }`
 (the currently expanded values).
 
+### Collapsible — `zigzag-collapsible`
+
+A single show/hide region (the disclosure primitive behind FAQ rows, "show
+more" sections, etc.).
+
+```html
+<div data-controller="zigzag-collapsible" data-part="root">
+  <button data-part="trigger" class="...">
+    Details <span data-part="indicator" class="data-[state=open]:rotate-180">▾</span>
+  </button>
+  <div data-part="content" class="data-[state=closed]:hidden">…</div>
+</div>
+```
+
+**Parts:** `root`, `trigger`, `content`, `indicator`.
+
+**Values (options):**
+
+| Attribute                                | Type    | Default | Description        |
+| ---------------------------------------- | ------- | ------- | ------------------ |
+| `data-zigzag-collapsible-open-value`     | Boolean | `false` | Open by default.   |
+| `data-zigzag-collapsible-disabled-value` | Boolean | `false` | Disable toggling.  |
+
+**Events:** emits `zigzag-collapsible:change` — `detail` is `{ open }`.
+
+**Programmatic control:** `open()`, `close()`, `isOpen`.
+
 ### Tabs — `zigzag-tabs`
 
 Tabbed panels with arrow-key navigation and automatic or manual activation.
