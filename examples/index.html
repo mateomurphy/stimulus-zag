@@ -45,6 +45,7 @@
           "@zag-js/clipboard": "https://esm.sh/@zag-js/clipboard@1.43.0?external=@zag-js/core",
           "@zag-js/editable": "https://esm.sh/@zag-js/editable@1.43.0?external=@zag-js/core",
           "@zag-js/tags-input": "https://esm.sh/@zag-js/tags-input@1.43.0?external=@zag-js/core",
+          "@zag-js/combobox": "https://esm.sh/@zag-js/combobox@1.43.0?external=@zag-js/core",
           "zigzag": "../dist/index.js"
         }
       }
@@ -470,6 +471,28 @@
               data-part="fallback"
               class="grid h-full w-full place-items-center rounded-full bg-slate-200 text-sm font-semibold text-slate-600"
             >GH</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Combobox -->
+      <section class="space-y-4">
+        <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Combobox</h2>
+
+        <div data-controller="zigzag-combobox" data-part="root" class="relative max-w-xs">
+          <label data-part="label" class="mb-1 block text-sm font-medium">Search a fruit</label>
+          <div data-part="control" class="flex items-center rounded-lg border border-slate-300 bg-white focus-within:ring-2 focus-within:ring-indigo-200">
+            <input data-part="input" placeholder="Type to filter…" class="w-full rounded-l-lg px-3 py-2 text-sm focus:outline-none" />
+            <button data-part="trigger" class="px-2 text-slate-400" aria-label="Toggle">▾</button>
+          </div>
+          <div data-part="positioner" class="z-50">
+            <ul data-part="content" class="max-h-60 w-[var(--reference-width)] overflow-auto rounded-lg border border-slate-200 bg-white p-1 shadow-lg focus:outline-none data-[state=closed]:hidden">
+              <li data-part="item" data-value="apple" class="cursor-pointer rounded-md px-3 py-2 text-sm data-[highlighted]:bg-indigo-500 data-[highlighted]:text-white"><span data-part="item-text">Apple</span></li>
+              <li data-part="item" data-value="banana" class="cursor-pointer rounded-md px-3 py-2 text-sm data-[highlighted]:bg-indigo-500 data-[highlighted]:text-white"><span data-part="item-text">Banana</span></li>
+              <li data-part="item" data-value="cherry" class="cursor-pointer rounded-md px-3 py-2 text-sm data-[highlighted]:bg-indigo-500 data-[highlighted]:text-white"><span data-part="item-text">Cherry</span></li>
+              <li data-part="item" data-value="grape" class="cursor-pointer rounded-md px-3 py-2 text-sm data-[highlighted]:bg-indigo-500 data-[highlighted]:text-white"><span data-part="item-text">Grape</span></li>
+              <li data-part="item" data-value="mango" class="cursor-pointer rounded-md px-3 py-2 text-sm data-[highlighted]:bg-indigo-500 data-[highlighted]:text-white"><span data-part="item-text">Mango</span></li>
+            </ul>
           </div>
         </div>
       </section>

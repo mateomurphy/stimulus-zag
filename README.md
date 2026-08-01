@@ -16,6 +16,7 @@ else).
 [Checkbox](#checkbox--zigzag-checkbox) ·
 [Clipboard](#clipboard--zigzag-clipboard) ·
 [Collapsible](#collapsible--zigzag-collapsible) ·
+[Combobox](#combobox--zigzag-combobox) ·
 [Dialog](#dialog--zigzag-dialog) ·
 [Editable](#editable--zigzag-editable) ·
 [Hover Card](#hover-card--zigzag-hover-card) · [Menu](#menu--zigzag-menu) ·
@@ -277,6 +278,57 @@ Tabbed panels with arrow-key navigation and automatic or manual activation.
 **Events:** emits `zigzag-tabs:change` — `detail` is `{ value }`.
 
 **Programmatic control:** `value` (getter), `select(value)`.
+
+### Combobox — `zigzag-combobox`
+
+An autocomplete text input with a filtered list. Options are authored as `item`
+parts with `data-value`; Zigzag builds the collection from them and filters it
+client-side as you type (case-insensitive label match), hiding non-matches.
+
+```html
+<div data-controller="zigzag-combobox" data-part="root">
+  <label data-part="label">Fruit</label>
+  <div data-part="control" class="flex">
+    <input data-part="input" class="..." />
+    <button data-part="trigger">▾</button>
+  </div>
+  <div data-part="positioner" class="z-50">
+    <ul data-part="content" class="... data-[state=closed]:hidden">
+      <li data-part="item" data-value="apple" class="... data-[highlighted]:bg-indigo-500">
+        <span data-part="item-text">Apple</span>
+      </li>
+      <li data-part="item" data-value="banana"><span data-part="item-text">Banana</span></li>
+    </ul>
+  </div>
+</div>
+```
+
+**Parts:** `root`, `label`, `control`, `input`, `trigger`, `clear-trigger`,
+`positioner`, `content`, `list`, `item`, `item-text`, `item-indicator`.
+
+**Values (options):**
+
+| Attribute                                      | Type    | Default  | Description                                     |
+| ---------------------------------------------- | ------- | -------- | ----------------------------------------------- |
+| `data-zigzag-combobox-value-value`             | Array   | `[]`     | Selected value(s) by default (JSON).            |
+| `data-zigzag-combobox-multiple-value`          | Boolean | `false`  | Allow multiple selections.                      |
+| `data-zigzag-combobox-name-value`              | String  | `""`     | `name` for form submission.                     |
+| `data-zigzag-combobox-placeholder-value`       | String  | `""`     | Input placeholder.                              |
+| `data-zigzag-combobox-input-behavior-value`    | String  | `"none"` | `"none"`, `"autohighlight"`, `"autocomplete"`.  |
+| `data-zigzag-combobox-open-on-click-value`     | Boolean | `true`   | Open the list when the input is clicked.        |
+| `data-zigzag-combobox-allow-custom-value-value`| Boolean | `false`  | Accept values not in the list.                  |
+| `data-zigzag-combobox-loop-focus-value`        | Boolean | `false`  | Wrap keyboard focus.                            |
+| `data-zigzag-combobox-disabled-value`          | Boolean | `false`  | Disable the combobox.                           |
+| `data-zigzag-combobox-required-value`          | Boolean | `false`  | Mark required.                                  |
+| `data-zigzag-combobox-invalid-value`           | Boolean | `false`  | Mark invalid.                                   |
+| `data-zigzag-combobox-read-only-value`         | Boolean | `false`  | Read-only.                                      |
+
+**Events:** emits `zigzag-combobox:change` (`{ value, items }`),
+`zigzag-combobox:input` (`{ inputValue }`), and `zigzag-combobox:open-change`.
+
+**Programmatic control:** `value` (getter), `inputValue` (getter),
+`setValue(string[])`, `setInputValue(text)`, `clear()`, `open()`, `close()`,
+`isOpen`.
 
 ### Dialog — `zigzag-dialog`
 
