@@ -20,6 +20,7 @@ else).
 [Progress](#progress--zigzag-progress) ·
 [Radio Group](#radio-group--zigzag-radio-group) ·
 [Switch](#switch--zigzag-switch) · [Tabs](#tabs--zigzag-tabs) ·
+[Toggle Group](#toggle-group--zigzag-toggle-group) ·
 [Tooltip](#tooltip--zigzag-tooltip). More follow the same pattern — see
 [Adding a component](#adding-a-component).
 
@@ -471,6 +472,37 @@ element.addEventListener("zigzag-menu:select", (e) => console.log(e.detail.value
 **Programmatic control** (from another Stimulus controller via
 [outlets](https://stimulus.hotwired.dev/reference/outlets) or
 `getControllerForElementAndIdentifier`): `open()`, `close()`, `isOpen`.
+
+### Toggle Group — `zigzag-toggle-group`
+
+A set of toggle buttons (e.g. a text-formatting toolbar), single- or
+multiple-select, with roving-focus keyboard navigation.
+
+```html
+<div data-controller="zigzag-toggle-group" data-part="root"
+     data-zigzag-toggle-group-multiple-value="true">
+  <button data-part="item" data-value="bold"   class="... data-[state=on]:bg-slate-200">B</button>
+  <button data-part="item" data-value="italic" class="... data-[state=on]:bg-slate-200">I</button>
+</div>
+```
+
+**Parts:** `root`, `item` (each with a `data-value`).
+
+**Values (options):**
+
+| Attribute                                       | Type    | Default        | Description                             |
+| ----------------------------------------------- | ------- | -------------- | --------------------------------------- |
+| `data-zigzag-toggle-group-value-value`          | Array   | `[]`           | Pressed value(s) by default (JSON).     |
+| `data-zigzag-toggle-group-multiple-value`       | Boolean | `false`        | Allow multiple items pressed.           |
+| `data-zigzag-toggle-group-disabled-value`       | Boolean | `false`        | Disable the group.                      |
+| `data-zigzag-toggle-group-orientation-value`    | String  | `"horizontal"` | `"horizontal"` or `"vertical"`.         |
+| `data-zigzag-toggle-group-loop-focus-value`     | Boolean | `true`         | Wrap arrow-key focus.                   |
+| `data-zigzag-toggle-group-roving-focus-value`   | Boolean | `true`         | Use roving tabindex.                    |
+| `data-zigzag-toggle-group-deselectable-value`   | Boolean | `true`         | Allow toggling an item back off.        |
+
+**Events:** emits `zigzag-toggle-group:change` — `detail` is `{ value: string[] }`.
+
+**Programmatic control:** `value` (getter), `setValue(value)`.
 
 ### Tooltip — `zigzag-tooltip`
 

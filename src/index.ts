@@ -10,6 +10,7 @@ import { ProgressController } from "./controllers/progress_controller"
 import { RadioGroupController } from "./controllers/radio_group_controller"
 import { SwitchController } from "./controllers/switch_controller"
 import { TabsController } from "./controllers/tabs_controller"
+import { ToggleGroupController } from "./controllers/toggle_group_controller"
 import { TooltipController } from "./controllers/tooltip_controller"
 
 // Base + types, for building your own components on top of Zag machines.
@@ -35,6 +36,7 @@ export {
   RadioGroupController,
   SwitchController,
   TabsController,
+  ToggleGroupController,
   TooltipController,
 }
 
@@ -54,6 +56,7 @@ export const controllers: Record<string, ControllerConstructor> = {
   "zigzag-radio-group": RadioGroupController,
   "zigzag-switch": SwitchController,
   "zigzag-tabs": TabsController,
+  "zigzag-toggle-group": ToggleGroupController,
   "zigzag-tooltip": TooltipController,
 }
 

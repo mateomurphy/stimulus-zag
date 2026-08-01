@@ -34,6 +34,7 @@
           "@zag-js/radio-group": "https://esm.sh/@zag-js/radio-group@1.43.0?external=@zag-js/core",
           "@zag-js/progress": "https://esm.sh/@zag-js/progress@1.43.0?external=@zag-js/core",
           "@zag-js/avatar": "https://esm.sh/@zag-js/avatar@1.43.0?external=@zag-js/core",
+          "@zag-js/toggle-group": "https://esm.sh/@zag-js/toggle-group@1.43.0?external=@zag-js/core",
           "zigzag": "../dist/index.js"
         }
       }
@@ -444,6 +445,34 @@
               </p>
             </div>
           </div>
+        </div>
+      </section>
+
+      <!-- Toggle Group -->
+      <section class="space-y-4">
+        <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Toggle Group</h2>
+
+        <div
+          data-controller="zigzag-toggle-group"
+          data-part="root"
+          data-zigzag-toggle-group-multiple-value="true"
+          class="inline-flex rounded-lg border border-slate-200 bg-white p-1"
+        >
+          <button
+            data-part="item"
+            data-value="bold"
+            class="rounded px-3 py-1.5 text-sm font-bold text-slate-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 data-[state=on]:bg-indigo-100 data-[state=on]:text-indigo-700"
+          >B</button>
+          <button
+            data-part="item"
+            data-value="italic"
+            class="rounded px-3 py-1.5 text-sm italic text-slate-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 data-[state=on]:bg-indigo-100 data-[state=on]:text-indigo-700"
+          >I</button>
+          <button
+            data-part="item"
+            data-value="underline"
+            class="rounded px-3 py-1.5 text-sm underline text-slate-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 data-[state=on]:bg-indigo-100 data-[state=on]:text-indigo-700"
+          >U</button>
         </div>
       </section>
 
