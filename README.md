@@ -23,6 +23,7 @@ else).
 [Progress](#progress--zigzag-progress) ·
 [Radio Group](#radio-group--zigzag-radio-group) ·
 [Rating Group](#rating-group--zigzag-rating-group) ·
+[Slider](#slider--zigzag-slider) ·
 [Switch](#switch--zigzag-switch) · [Tabs](#tabs--zigzag-tabs) ·
 [Toggle Group](#toggle-group--zigzag-toggle-group) ·
 [Tooltip](#tooltip--zigzag-tooltip). More follow the same pattern — see
@@ -557,6 +558,49 @@ comes from DOM order, so just list `count` items.
 **Events:** emits `zigzag-rating-group:change` — `detail` is `{ value }`.
 
 **Programmatic control:** `value` (getter, `0` when unrated), `setValue(value)`.
+
+### Slider — `zigzag-slider`
+
+A single- or multi-thumb (range) slider.
+
+```html
+<div data-controller="zigzag-slider" data-part="root"
+     data-zigzag-slider-value-value="[40]">
+  <label data-part="label">Volume</label>
+  <div data-part="control" class="relative flex items-center">
+    <div data-part="track" class="h-1 w-full rounded bg-slate-200">
+      <div data-part="range" class="h-full rounded bg-indigo-600"></div>
+    </div>
+    <div data-part="thumb" class="h-4 w-4 rounded-full bg-white shadow ring-1 ring-slate-300">
+      <input data-part="hidden-input" />
+    </div>
+  </div>
+</div>
+```
+
+For a range, render one `thumb` (each with its own `hidden-input`) per value;
+thumb order maps to value order.
+
+**Parts:** `root`, `label`, `control`, `track`, `range`, `thumb`,
+`hidden-input`, `value-text`, `marker-group`, `marker`.
+
+**Values (options):**
+
+| Attribute                               | Type    | Default        | Description                     |
+| --------------------------------------- | ------- | -------------- | ------------------------------- |
+| `data-zigzag-slider-value-value`        | Array   | `[0]`          | Thumb value(s) (JSON).          |
+| `data-zigzag-slider-min-value`          | Number  | `0`            | Minimum value.                  |
+| `data-zigzag-slider-max-value`          | Number  | `100`          | Maximum value.                  |
+| `data-zigzag-slider-step-value`         | Number  | `1`            | Step increment.                 |
+| `data-zigzag-slider-orientation-value`  | String  | `"horizontal"` | `"horizontal"` or `"vertical"`. |
+| `data-zigzag-slider-name-value`         | String  | `""`           | `name` for form submission.     |
+| `data-zigzag-slider-disabled-value`     | Boolean | `false`        | Disable the slider.             |
+| `data-zigzag-slider-read-only-value`    | Boolean | `false`        | Read-only.                      |
+
+**Events:** emits `zigzag-slider:change` (`{ value: number[] }`) while dragging
+and `zigzag-slider:change-end` when dragging stops.
+
+**Programmatic control:** `value` (getter), `setValue(number[])`.
 
 ### Switch — `zigzag-switch`
 

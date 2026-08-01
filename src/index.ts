@@ -12,6 +12,7 @@ import { PopoverController } from "./controllers/popover_controller"
 import { ProgressController } from "./controllers/progress_controller"
 import { RadioGroupController } from "./controllers/radio_group_controller"
 import { RatingGroupController } from "./controllers/rating_group_controller"
+import { SliderController } from "./controllers/slider_controller"
 import { SwitchController } from "./controllers/switch_controller"
 import { TabsController } from "./controllers/tabs_controller"
 import { ToggleGroupController } from "./controllers/toggle_group_controller"
@@ -42,6 +43,7 @@ export {
   ProgressController,
   RadioGroupController,
   RatingGroupController,
+  SliderController,
   SwitchController,
   TabsController,
   ToggleGroupController,
@@ -66,6 +68,7 @@ export const controllers: Record<string, ControllerConstructor> = {
   "zigzag-progress": ProgressController,
   "zigzag-radio-group": RadioGroupController,
   "zigzag-rating-group": RatingGroupController,
+  "zigzag-slider": SliderController,
   "zigzag-switch": SwitchController,
   "zigzag-tabs": TabsController,
   "zigzag-toggle-group": ToggleGroupController,

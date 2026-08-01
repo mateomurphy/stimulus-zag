@@ -39,6 +39,7 @@
           "@zag-js/pin-input": "https://esm.sh/@zag-js/pin-input@1.43.0?external=@zag-js/core",
           "@zag-js/pagination": "https://esm.sh/@zag-js/pagination@1.43.0?external=@zag-js/core",
           "@zag-js/number-input": "https://esm.sh/@zag-js/number-input@1.43.0?external=@zag-js/core",
+          "@zag-js/slider": "https://esm.sh/@zag-js/slider@1.43.0?external=@zag-js/core",
           "zigzag": "../dist/index.js"
         }
       }
@@ -416,6 +417,31 @@
               data-part="fallback"
               class="grid h-full w-full place-items-center rounded-full bg-slate-200 text-sm font-semibold text-slate-600"
             >GH</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slider -->
+      <section class="space-y-4">
+        <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Slider</h2>
+
+        <div
+          data-controller="zigzag-slider"
+          data-part="root"
+          data-zigzag-slider-value-value="[40]"
+          class="max-w-sm space-y-2"
+        >
+          <label data-part="label" class="text-sm font-medium">Volume</label>
+          <div data-part="control" class="relative flex items-center py-2">
+            <div data-part="track" class="h-1.5 w-full rounded-full bg-slate-200">
+              <div data-part="range" class="h-full rounded-full bg-indigo-600"></div>
+            </div>
+            <div
+              data-part="thumb"
+              class="h-4 w-4 rounded-full bg-white shadow ring-1 ring-slate-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+            >
+              <input data-part="hidden-input" />
+            </div>
           </div>
         </div>
       </section>
