@@ -16,6 +16,7 @@ else).
 [Checkbox](#checkbox--zigzag-checkbox) ·
 [Collapsible](#collapsible--zigzag-collapsible) ·
 [Dialog](#dialog--zigzag-dialog) · [Menu](#menu--zigzag-menu) ·
+[Number Input](#number-input--zigzag-number-input) ·
 [Pagination](#pagination--zigzag-pagination) ·
 [Pin Input](#pin-input--zigzag-pin-input) ·
 [Popover](#popover--zigzag-popover) ·
@@ -282,6 +283,48 @@ A modal dialog. Zag handles the focus trap, scroll lock, and dismissal
 **Events:** emits `zigzag-dialog:change` — `detail` is `{ open }`.
 
 **Programmatic control:** `open()`, `close()`, `isOpen`.
+
+### Number Input — `zigzag-number-input`
+
+A number field with increment/decrement steppers, clamping, and keyboard/scroll
+support.
+
+```html
+<div data-controller="zigzag-number-input" data-part="root"
+     data-zigzag-number-input-min-value="0"
+     data-zigzag-number-input-max-value="10">
+  <label data-part="label">Quantity</label>
+  <div data-part="control" class="inline-flex items-center rounded border">
+    <button data-part="decrement-trigger" class="px-3">−</button>
+    <input data-part="input" class="w-16 border-x text-center" />
+    <button data-part="increment-trigger" class="px-3">+</button>
+  </div>
+</div>
+```
+
+**Parts:** `root`, `label`, `control`, `input`, `value-text`,
+`increment-trigger`, `decrement-trigger`, `scrubber`.
+
+**Values (options):**
+
+| Attribute                                          | Type    | Default | Description                         |
+| -------------------------------------------------- | ------- | ------- | ----------------------------------- |
+| `data-zigzag-number-input-value-value`             | Number  | `0`     | Initial value.                      |
+| `data-zigzag-number-input-min-value`               | Number  | (−∞)    | Minimum value.                      |
+| `data-zigzag-number-input-max-value`               | Number  | (+∞)    | Maximum value.                      |
+| `data-zigzag-number-input-step-value`              | Number  | `1`     | Step increment.                     |
+| `data-zigzag-number-input-name-value`              | String  | `""`    | `name` for form submission.         |
+| `data-zigzag-number-input-allow-mouse-wheel-value` | Boolean | `false` | Change value on scroll.             |
+| `data-zigzag-number-input-clamp-value-on-blur-value` | Boolean | `true` | Clamp to min/max on blur.           |
+| `data-zigzag-number-input-disabled-value`          | Boolean | `false` | Disable the input.                  |
+| `data-zigzag-number-input-required-value`          | Boolean | `false` | Mark the field required.            |
+| `data-zigzag-number-input-invalid-value`           | Boolean | `false` | Mark the field invalid.             |
+| `data-zigzag-number-input-read-only-value`         | Boolean | `false` | Read-only.                          |
+
+**Events:** emits `zigzag-number-input:change` — `detail` is `{ value, valueAsNumber }`.
+
+**Programmatic control:** `value` (getter), `valueAsString` (getter),
+`setValue(n)`, `increment()`, `decrement()`.
 
 ### Pagination — `zigzag-pagination`
 

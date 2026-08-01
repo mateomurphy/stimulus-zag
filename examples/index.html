@@ -38,6 +38,7 @@
           "@zag-js/rating-group": "https://esm.sh/@zag-js/rating-group@1.43.0?external=@zag-js/core",
           "@zag-js/pin-input": "https://esm.sh/@zag-js/pin-input@1.43.0?external=@zag-js/core",
           "@zag-js/pagination": "https://esm.sh/@zag-js/pagination@1.43.0?external=@zag-js/core",
+          "@zag-js/number-input": "https://esm.sh/@zag-js/number-input@1.43.0?external=@zag-js/core",
           "zigzag": "../dist/index.js"
         }
       }
@@ -415,6 +416,38 @@
               data-part="fallback"
               class="grid h-full w-full place-items-center rounded-full bg-slate-200 text-sm font-semibold text-slate-600"
             >GH</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Number Input -->
+      <section class="space-y-4">
+        <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Number Input</h2>
+
+        <div
+          data-controller="zigzag-number-input"
+          data-part="root"
+          data-zigzag-number-input-value-value="1"
+          data-zigzag-number-input-min-value="0"
+          data-zigzag-number-input-max-value="99"
+          class="space-y-1"
+        >
+          <label data-part="label" class="text-sm font-medium">Quantity</label>
+          <div data-part="control" class="inline-flex items-center overflow-hidden rounded-lg border border-slate-300">
+            <button
+              data-part="decrement-trigger"
+              class="px-3 py-2 text-lg leading-none text-slate-600 hover:bg-slate-50"
+              aria-label="Decrease"
+            >−</button>
+            <input
+              data-part="input"
+              class="w-16 border-x border-slate-300 py-2 text-center focus:outline-none"
+            />
+            <button
+              data-part="increment-trigger"
+              class="px-3 py-2 text-lg leading-none text-slate-600 hover:bg-slate-50"
+              aria-label="Increase"
+            >+</button>
           </div>
         </div>
       </section>
