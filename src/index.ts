@@ -4,6 +4,7 @@ import { AvatarController } from "./controllers/avatar_controller"
 import { CheckboxController } from "./controllers/checkbox_controller"
 import { CollapsibleController } from "./controllers/collapsible_controller"
 import { DialogController } from "./controllers/dialog_controller"
+import { HoverCardController } from "./controllers/hover_card_controller"
 import { MenuController } from "./controllers/menu_controller"
 import { NumberInputController } from "./controllers/number_input_controller"
 import { PaginationController } from "./controllers/pagination_controller"
@@ -36,6 +37,7 @@ export {
   CheckboxController,
   CollapsibleController,
   DialogController,
+  HoverCardController,
   MenuController,
   NumberInputController,
   PaginationController,
@@ -62,6 +64,7 @@ export const controllers: Record<string, ControllerConstructor> = {
   "zigzag-checkbox": CheckboxController,
   "zigzag-collapsible": CollapsibleController,
   "zigzag-dialog": DialogController,
+  "zigzag-hover-card": HoverCardController,
   "zigzag-menu": MenuController,
   "zigzag-number-input": NumberInputController,
   "zigzag-pagination": PaginationController,

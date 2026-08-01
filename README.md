@@ -15,7 +15,8 @@ else).
 [Avatar](#avatar--zigzag-avatar) ·
 [Checkbox](#checkbox--zigzag-checkbox) ·
 [Collapsible](#collapsible--zigzag-collapsible) ·
-[Dialog](#dialog--zigzag-dialog) · [Menu](#menu--zigzag-menu) ·
+[Dialog](#dialog--zigzag-dialog) ·
+[Hover Card](#hover-card--zigzag-hover-card) · [Menu](#menu--zigzag-menu) ·
 [Number Input](#number-input--zigzag-number-input) ·
 [Pagination](#pagination--zigzag-pagination) ·
 [Pin Input](#pin-input--zigzag-pin-input) ·
@@ -691,6 +692,38 @@ submits with a Rails form like any other field.
 **Events:** emits `zigzag-switch:change` — `detail` is `{ checked }`.
 
 **Programmatic control:** `checked` (getter), `check()`, `uncheck()`, `toggle()`.
+
+### Hover Card — `zigzag-hover-card`
+
+A rich preview that opens on hover/focus of the trigger (e.g. profile
+hovercards), with open/close delays.
+
+```html
+<span data-controller="zigzag-hover-card" class="relative inline-block">
+  <a data-part="trigger" href="/users/ada">@ada</a>
+  <div data-part="positioner" class="z-50">
+    <div data-part="content" class="rounded-lg border bg-white p-4 shadow-lg data-[state=closed]:hidden">
+      …profile preview…
+    </div>
+  </div>
+</span>
+```
+
+**Parts:** `trigger`, `positioner`, `arrow`, `arrow-tip`, `content`.
+
+**Values (options):**
+
+| Attribute                                  | Type   | Default    | Description                           |
+| ------------------------------------------ | ------ | ---------- | ------------------------------------- |
+| `data-zigzag-hover-card-open-value`        | Boolean| `false`    | Open by default.                      |
+| `data-zigzag-hover-card-open-delay-value`  | Number | `700`      | Delay (ms) before opening.            |
+| `data-zigzag-hover-card-close-delay-value` | Number | `300`      | Delay (ms) before closing.            |
+| `data-zigzag-hover-card-placement-value`   | String | `"bottom"` | Popper placement.                     |
+| `data-zigzag-hover-card-gutter-value`      | Number | `8`        | Gap (px) between trigger and content. |
+
+**Events:** emits `zigzag-hover-card:change` — `detail` is `{ open }`.
+
+**Programmatic control:** `open()`, `close()`, `isOpen`.
 
 ### Menu — `zigzag-menu`
 
