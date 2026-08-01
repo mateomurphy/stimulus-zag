@@ -42,6 +42,7 @@
           "@zag-js/slider": "https://esm.sh/@zag-js/slider@1.43.0?external=@zag-js/core",
           "@zag-js/select": "https://esm.sh/@zag-js/select@1.43.0?external=@zag-js/core",
           "@zag-js/hover-card": "https://esm.sh/@zag-js/hover-card@1.43.0?external=@zag-js/core",
+          "@zag-js/clipboard": "https://esm.sh/@zag-js/clipboard@1.43.0?external=@zag-js/core",
           "zigzag": "../dist/index.js"
         }
       }
@@ -385,6 +386,32 @@
               class="h-full rounded-full bg-indigo-600 transition-all"
               style="width: var(--percent, 0%)"
             ></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Clipboard -->
+      <section class="space-y-4">
+        <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Clipboard</h2>
+
+        <div
+          data-controller="zigzag-clipboard"
+          data-part="root"
+          data-zigzag-clipboard-value-value="npm install zigzag"
+          class="space-y-1"
+        >
+          <label data-part="label" class="text-sm font-medium">Install</label>
+          <div data-part="control" class="flex max-w-sm">
+            <input
+              data-part="input"
+              class="w-full rounded-l-lg border border-slate-300 bg-slate-50 px-3 py-2 font-mono text-sm focus:outline-none"
+            />
+            <button
+              data-part="trigger"
+              class="rounded-r-lg border border-l-0 border-slate-300 bg-white px-4 py-2 text-sm font-medium hover:bg-slate-50"
+            >
+              <span data-part="indicator" class="data-[state=copied]:text-green-600">Copy</span>
+            </button>
           </div>
         </div>
       </section>

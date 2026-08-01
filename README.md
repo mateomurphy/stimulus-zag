@@ -14,6 +14,7 @@ else).
 **Components:** [Accordion](#accordion--zigzag-accordion) ·
 [Avatar](#avatar--zigzag-avatar) ·
 [Checkbox](#checkbox--zigzag-checkbox) ·
+[Clipboard](#clipboard--zigzag-clipboard) ·
 [Collapsible](#collapsible--zigzag-collapsible) ·
 [Dialog](#dialog--zigzag-dialog) ·
 [Hover Card](#hover-card--zigzag-hover-card) · [Menu](#menu--zigzag-menu) ·
@@ -182,6 +183,37 @@ A checkbox (with a real hidden input for form submission). Supports an
 may be `"indeterminate"`).
 
 **Programmatic control:** `checked` (getter), `check()`, `uncheck()`, `toggle()`.
+
+### Clipboard — `zigzag-clipboard`
+
+A "copy to clipboard" control with a copied indicator.
+
+```html
+<div data-controller="zigzag-clipboard" data-part="root"
+     data-zigzag-clipboard-value-value="npm install zigzag">
+  <label data-part="label">Install</label>
+  <div data-part="control" class="flex">
+    <input data-part="input" class="..." />
+    <button data-part="trigger">
+      <span data-part="indicator" class="data-[state=copied]:text-green-600">Copy</span>
+    </button>
+  </div>
+</div>
+```
+
+**Parts:** `root`, `label`, `control`, `input`, `trigger`, `indicator`.
+
+**Values (options):**
+
+| Attribute                             | Type   | Default | Description                            |
+| ------------------------------------- | ------ | ------- | -------------------------------------- |
+| `data-zigzag-clipboard-value-value`   | String | `""`    | The text to copy.                      |
+| `data-zigzag-clipboard-timeout-value` | Number | `3000`  | How long the copied state lasts (ms).  |
+
+**Events:** emits `zigzag-clipboard:copy` — `detail` is `{ copied }`.
+
+**Programmatic control:** `copied` (getter), `value` (getter), `setValue(text)`,
+`copy()`.
 
 ### Collapsible — `zigzag-collapsible`
 
