@@ -17,6 +17,7 @@ else).
 [Clipboard](#clipboard--zigzag-clipboard) ·
 [Collapsible](#collapsible--zigzag-collapsible) ·
 [Dialog](#dialog--zigzag-dialog) ·
+[Editable](#editable--zigzag-editable) ·
 [Hover Card](#hover-card--zigzag-hover-card) · [Menu](#menu--zigzag-menu) ·
 [Number Input](#number-input--zigzag-number-input) ·
 [Pagination](#pagination--zigzag-pagination) ·
@@ -724,6 +725,50 @@ submits with a Rails form like any other field.
 **Events:** emits `zigzag-switch:change` — `detail` is `{ checked }`.
 
 **Programmatic control:** `checked` (getter), `check()`, `uncheck()`, `toggle()`.
+
+### Editable — `zigzag-editable`
+
+Inline-editable text: a preview that becomes an input on activation, with
+submit/cancel.
+
+```html
+<div data-controller="zigzag-editable" data-part="root"
+     data-zigzag-editable-value-value="Ada Lovelace">
+  <div data-part="area">
+    <span data-part="preview"></span>
+    <input data-part="input" />
+  </div>
+  <div data-part="control">
+    <button data-part="edit-trigger">Edit</button>
+    <button data-part="submit-trigger">Save</button>
+    <button data-part="cancel-trigger">Cancel</button>
+  </div>
+</div>
+```
+
+**Parts:** `root`, `label`, `area`, `preview`, `input`, `control`,
+`edit-trigger`, `submit-trigger`, `cancel-trigger`.
+
+**Values (options):**
+
+| Attribute                                     | Type    | Default   | Description                                   |
+| --------------------------------------------- | ------- | --------- | --------------------------------------------- |
+| `data-zigzag-editable-value-value`            | String  | `""`      | Initial value.                                |
+| `data-zigzag-editable-placeholder-value`      | String  | `""`      | Placeholder when empty.                       |
+| `data-zigzag-editable-activation-mode-value`  | String  | `"click"` | `"focus"`, `"dblclick"`, `"click"`, `"none"`. |
+| `data-zigzag-editable-submit-mode-value`      | String  | `"both"`  | `"enter"`, `"blur"`, `"both"`, `"none"`.      |
+| `data-zigzag-editable-select-on-focus-value`  | Boolean | `true`    | Select text when editing starts.              |
+| `data-zigzag-editable-max-length-value`       | Number  | `0`       | Max characters (0 = unlimited).               |
+| `data-zigzag-editable-name-value`             | String  | `""`      | `name` for form submission.                   |
+| `data-zigzag-editable-disabled-value`         | Boolean | `false`   | Disable editing.                              |
+| `data-zigzag-editable-read-only-value`        | Boolean | `false`   | Read-only.                                    |
+| `data-zigzag-editable-required-value`         | Boolean | `false`   | Mark required.                                |
+
+**Events:** emits `zigzag-editable:change` (while editing) and
+`zigzag-editable:commit` (on commit) — both `{ value }`.
+
+**Programmatic control:** `value` (getter), `editing` (getter), `setValue(v)`,
+`edit()`, `submit()`, `cancel()`.
 
 ### Hover Card — `zigzag-hover-card`
 
