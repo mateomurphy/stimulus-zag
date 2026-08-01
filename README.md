@@ -252,6 +252,43 @@ A modal dialog. Zag handles the focus trap, scroll lock, and dismissal
 
 **Programmatic control:** `open()`, `close()`, `isOpen`.
 
+### Popover — `zigzag-popover`
+
+A positioned, dismissable overlay anchored to a trigger — for rich content
+that a tooltip can't hold.
+
+```html
+<div data-controller="zigzag-popover">
+  <button data-part="trigger" class="...">Details</button>
+  <div data-part="positioner" class="z-50">
+    <div data-part="content" class="rounded-lg border bg-white p-4 shadow-lg data-[state=closed]:hidden">
+      <h3 data-part="title" class="font-semibold">Shipping</h3>
+      <p data-part="description" class="mt-1 text-sm text-slate-600">Ships in 1–2 days.</p>
+      <button data-part="close-trigger" class="...">×</button>
+    </div>
+  </div>
+</div>
+```
+
+**Parts:** `trigger`, `indicator`, `anchor`, `positioner`, `arrow`,
+`arrow-tip`, `content`, `title`, `description`, `close-trigger`.
+
+**Values (options):**
+
+| Attribute                                           | Type    | Default    | Description                              |
+| --------------------------------------------------- | ------- | ---------- | ---------------------------------------- |
+| `data-zigzag-popover-open-value`                    | Boolean | `false`    | Open by default.                         |
+| `data-zigzag-popover-modal-value`                   | Boolean | `false`    | Trap focus and block outside interaction.|
+| `data-zigzag-popover-placement-value`               | String  | `"bottom"` | Popper placement.                        |
+| `data-zigzag-popover-gutter-value`                  | Number  | `8`        | Gap (px) between trigger and content.    |
+| `data-zigzag-popover-auto-focus-value`              | Boolean | `true`     | Focus the content when it opens.         |
+| `data-zigzag-popover-close-on-escape-value`         | Boolean | `true`     | Close on Escape.                         |
+| `data-zigzag-popover-close-on-interact-outside-value` | Boolean | `true`   | Close on outside click.                  |
+
+**Events:** emits `zigzag-popover:change` — `detail` is `{ open }`.
+
+**Programmatic control:** `open()`, `close()`, `isOpen`.
+
 ### Switch — `zigzag-switch`
 
 A toggle switch that includes a real hidden `<input type="checkbox">`, so it
