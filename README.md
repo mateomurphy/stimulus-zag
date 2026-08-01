@@ -11,9 +11,15 @@ else).
 - **Rails-native DX** — plain `data-controller` / `data-part` attributes, no JSX.
 - **Tiny** — the library itself is a thin adapter; Zag machines are shared deps.
 
-> Status: early. The `menu` component and the extensible base controller are
-> in place; more components follow the same pattern (see
-> [Adding a component](#adding-a-component)).
+**Components:** [Accordion](#accordion--zigzag-accordion) ·
+[Checkbox](#checkbox--zigzag-checkbox) ·
+[Collapsible](#collapsible--zigzag-collapsible) ·
+[Dialog](#dialog--zigzag-dialog) · [Menu](#menu--zigzag-menu) ·
+[Popover](#popover--zigzag-popover) ·
+[Radio Group](#radio-group--zigzag-radio-group) ·
+[Switch](#switch--zigzag-switch) · [Tabs](#tabs--zigzag-tabs) ·
+[Tooltip](#tooltip--zigzag-tooltip). More follow the same pattern — see
+[Adding a component](#adding-a-component).
 
 ## Installation
 
@@ -288,6 +294,44 @@ that a tooltip can't hold.
 **Events:** emits `zigzag-popover:change` — `detail` is `{ open }`.
 
 **Programmatic control:** `open()`, `close()`, `isOpen`.
+
+### Radio Group — `zigzag-radio-group`
+
+A group of radio buttons. Each item includes a real hidden `<input type="radio">`
+so the group submits with a Rails form.
+
+```html
+<div data-controller="zigzag-radio-group" data-part="root"
+     data-zigzag-radio-group-name-value="plan">
+  <span data-part="label">Plan</span>
+  <label data-part="item" data-value="basic" class="flex items-center gap-2">
+    <input data-part="item-hidden-input" />
+    <span data-part="item-control"
+          class="grid h-4 w-4 place-items-center rounded-full border data-[state=checked]:border-indigo-600"></span>
+    <span data-part="item-text">Basic</span>
+  </label>
+  <!-- more items … -->
+</div>
+```
+
+**Parts:** `root`, `label`, `indicator`, `item`, `item-text`, `item-control`,
+`item-hidden-input`. Each `item` carries a `data-value`.
+
+**Values (options):**
+
+| Attribute                                    | Type    | Default      | Description                              |
+| -------------------------------------------- | ------- | ------------ | ---------------------------------------- |
+| `data-zigzag-radio-group-value-value`        | String  | `""`         | Item selected by default.                |
+| `data-zigzag-radio-group-name-value`         | String  | `""`         | `name` of the radio inputs (for forms).  |
+| `data-zigzag-radio-group-orientation-value`  | String  | `"vertical"` | `"vertical"` or `"horizontal"`.          |
+| `data-zigzag-radio-group-disabled-value`     | Boolean | `false`      | Disable the group.                       |
+| `data-zigzag-radio-group-required-value`     | Boolean | `false`      | Mark the field required.                 |
+| `data-zigzag-radio-group-invalid-value`      | Boolean | `false`      | Mark the field invalid.                  |
+| `data-zigzag-radio-group-read-only-value`    | Boolean | `false`      | Read-only.                               |
+
+**Events:** emits `zigzag-radio-group:change` — `detail` is `{ value }`.
+
+**Programmatic control:** `value` (getter), `select(value)`.
 
 ### Switch — `zigzag-switch`
 

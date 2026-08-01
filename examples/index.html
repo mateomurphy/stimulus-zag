@@ -31,6 +31,7 @@
           "@zag-js/checkbox": "https://esm.sh/@zag-js/checkbox@1.43.0?external=@zag-js/core",
           "@zag-js/popover": "https://esm.sh/@zag-js/popover@1.43.0?external=@zag-js/core",
           "@zag-js/tooltip": "https://esm.sh/@zag-js/tooltip@1.43.0?external=@zag-js/core",
+          "@zag-js/radio-group": "https://esm.sh/@zag-js/radio-group@1.43.0?external=@zag-js/core",
           "zigzag": "../dist/index.js"
         }
       }
@@ -317,6 +318,41 @@
           </span>
           <span data-part="label" class="text-sm font-medium">I agree to the terms</span>
         </label>
+      </section>
+
+      <!-- Radio Group -->
+      <section class="space-y-4">
+        <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Radio Group</h2>
+
+        <div
+          data-controller="zigzag-radio-group"
+          data-part="root"
+          data-zigzag-radio-group-name-value="plan"
+          data-zigzag-radio-group-value-value="pro"
+          class="space-y-2"
+        >
+          <span data-part="label" class="text-sm font-medium">Choose a plan</span>
+          <label data-part="item" data-value="basic" class="flex cursor-pointer items-center gap-3">
+            <input data-part="item-hidden-input" />
+            <span
+              data-part="item-control"
+              class="grid h-4 w-4 place-items-center rounded-full border border-slate-300 data-[state=checked]:border-indigo-600"
+            >
+              <span class="h-2 w-2 rounded-full bg-indigo-600 opacity-0 [[data-state=checked]_&]:opacity-100"></span>
+            </span>
+            <span data-part="item-text" class="text-sm">Basic — $0/mo</span>
+          </label>
+          <label data-part="item" data-value="pro" class="flex cursor-pointer items-center gap-3">
+            <input data-part="item-hidden-input" />
+            <span
+              data-part="item-control"
+              class="grid h-4 w-4 place-items-center rounded-full border border-slate-300 data-[state=checked]:border-indigo-600"
+            >
+              <span class="h-2 w-2 rounded-full bg-indigo-600 opacity-0 [[data-state=checked]_&]:opacity-100"></span>
+            </span>
+            <span data-part="item-text" class="text-sm">Pro — $12/mo</span>
+          </label>
+        </div>
       </section>
 
       <!-- Popover -->
