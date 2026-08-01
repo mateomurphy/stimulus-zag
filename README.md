@@ -29,6 +29,7 @@ else).
 [Select](#select--zigzag-select) ·
 [Slider](#slider--zigzag-slider) ·
 [Switch](#switch--zigzag-switch) · [Tabs](#tabs--zigzag-tabs) ·
+[Tags Input](#tags-input--zigzag-tags-input) ·
 [Toggle Group](#toggle-group--zigzag-toggle-group) ·
 [Tooltip](#tooltip--zigzag-tooltip). More follow the same pattern — see
 [Adding a component](#adding-a-component).
@@ -851,6 +852,56 @@ element.addEventListener("zigzag-menu:select", (e) => console.log(e.detail.value
 **Programmatic control** (from another Stimulus controller via
 [outlets](https://stimulus.hotwired.dev/reference/outlets) or
 `getControllerForElementAndIdentifier`): `open()`, `close()`, `isOpen`.
+
+### Tags Input — `zigzag-tags-input`
+
+Type to add tags, backspace/click to remove. Tags are dynamic, so (like
+pagination) you provide a `<template>` and Zigzag stamps one out per value.
+
+```html
+<div data-controller="zigzag-tags-input" data-part="root"
+     data-zigzag-tags-input-name-value="labels"
+     data-zigzag-tags-input-value-value='["bug","ui"]'>
+  <label data-part="label">Labels</label>
+  <div data-part="control" class="flex flex-wrap gap-1">
+    <template data-zigzag-tags-input-target="itemTemplate">
+      <span data-part="item" class="inline-flex items-center gap-1 rounded bg-slate-200 px-2">
+        <div data-part="item-preview">
+          <span data-part="item-text"></span>
+          <button data-part="item-delete-trigger">×</button>
+        </div>
+        <input data-part="item-input" />
+      </span>
+    </template>
+    <input data-part="input" placeholder="Add tag…" />
+  </div>
+  <input data-part="hidden-input" />
+</div>
+```
+
+**Parts:** `root`, `label`, `control`, `input`, `clear-trigger`, `hidden-input`,
+`item`, `item-preview`, `item-text`, `item-delete-trigger`, `item-input`.
+
+**Target:** `itemTemplate` (the tag markup to clone per value).
+
+**Values (options):**
+
+| Attribute                                       | Type    | Default | Description                          |
+| ----------------------------------------------- | ------- | ------- | ------------------------------------ |
+| `data-zigzag-tags-input-value-value`            | Array   | `[]`    | Initial tags (JSON).                 |
+| `data-zigzag-tags-input-name-value`             | String  | `""`    | `name` for form submission.          |
+| `data-zigzag-tags-input-max-value`              | Number  | `0`     | Max tags (0 = unlimited).            |
+| `data-zigzag-tags-input-allow-duplicates-value` | Boolean | `false` | Allow duplicate tags.                |
+| `data-zigzag-tags-input-add-on-paste-value`     | Boolean | `false` | Add tags from pasted, delimited text.|
+| `data-zigzag-tags-input-editable-value`         | Boolean | `true`  | Allow editing a tag (double-click).  |
+| `data-zigzag-tags-input-disabled-value`         | Boolean | `false` | Disable the input.                   |
+| `data-zigzag-tags-input-read-only-value`        | Boolean | `false` | Read-only.                           |
+| `data-zigzag-tags-input-required-value`         | Boolean | `false` | Mark required.                       |
+
+**Events:** emits `zigzag-tags-input:change` — `detail` is `{ value: string[] }`.
+
+**Programmatic control:** `value` (getter), `setValue(string[])`, `add(value)`,
+`clear()`.
 
 ### Toggle Group — `zigzag-toggle-group`
 

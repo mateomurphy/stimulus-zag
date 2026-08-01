@@ -19,6 +19,7 @@ import { SelectController } from "./controllers/select_controller"
 import { SliderController } from "./controllers/slider_controller"
 import { SwitchController } from "./controllers/switch_controller"
 import { TabsController } from "./controllers/tabs_controller"
+import { TagsInputController } from "./controllers/tags_input_controller"
 import { ToggleGroupController } from "./controllers/toggle_group_controller"
 import { TooltipController } from "./controllers/tooltip_controller"
 
@@ -54,6 +55,7 @@ export {
   SliderController,
   SwitchController,
   TabsController,
+  TagsInputController,
   ToggleGroupController,
   TooltipController,
 }
@@ -83,6 +85,7 @@ export const controllers: Record<string, ControllerConstructor> = {
   "zigzag-slider": SliderController,
   "zigzag-switch": SwitchController,
   "zigzag-tabs": TabsController,
+  "zigzag-tags-input": TagsInputController,
   "zigzag-toggle-group": ToggleGroupController,
   "zigzag-tooltip": TooltipController,
 }
