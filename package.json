@@ -48,6 +48,7 @@
     "@hotwired/stimulus": ">=3"
   },
   "dependencies": {
+    "@zag-js/accordion": "^1.43.0",
     "@zag-js/core": "^1.43.0",
     "@zag-js/menu": "^1.43.0",
     "@zag-js/vanilla": "^1.43.0"

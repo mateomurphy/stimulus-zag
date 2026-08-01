@@ -1,4 +1,5 @@
 import type { Application, ControllerConstructor } from "@hotwired/stimulus"
+import { AccordionController } from "./controllers/accordion_controller"
 import { MenuController } from "./controllers/menu_controller"
 
 // Base + types, for building your own components on top of Zag machines.
@@ -12,13 +13,14 @@ export {
 } from "./zag_controller"
 
 // Components
-export { MenuController }
+export { AccordionController, MenuController }
 
 /**
  * The default identifier → controller map. Identifiers are namespaced with
  * `zigzag-` so they never collide with an app's own controllers.
  */
 export const controllers: Record<string, ControllerConstructor> = {
+  "zigzag-accordion": AccordionController,
   "zigzag-menu": MenuController,
 }
 

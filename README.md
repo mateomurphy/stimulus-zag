@@ -67,7 +67,50 @@ state change:
 Collection parts (like menu `item`s) identify themselves with `data-value`.
 Mark one disabled with `data-disabled`.
 
+Multi-word parts use the kebab-case name Zag emits — e.g. the accordion's
+item trigger is `data-part="item-trigger"`.
+
 ## Components
+
+### Accordion — `zigzag-accordion`
+
+One or more collapsible sections, with roving-focus keyboard navigation.
+
+```html
+<div data-controller="zigzag-accordion" data-part="root">
+  <div data-part="item" data-value="shipping">
+    <h3>
+      <button data-part="item-trigger"
+              class="flex w-full justify-between py-3 data-[state=open]:font-semibold">
+        Shipping
+        <span data-part="item-indicator" class="data-[state=open]:rotate-180">▾</span>
+      </button>
+    </h3>
+    <div data-part="item-content" class="data-[state=closed]:hidden pb-3">
+      Ships in 1–2 business days.
+    </div>
+  </div>
+  <!-- more items … -->
+</div>
+```
+
+Each section is a `data-part="item"` carrying `data-value`; its `item-trigger`,
+`item-content`, and `item-indicator` live inside it and inherit that value.
+
+**Parts:** `root`, `item`, `item-trigger`, `item-content`, `item-indicator`.
+
+**Values (options):**
+
+| Attribute                                 | Type    | Default      | Description                              |
+| ----------------------------------------- | ------- | ------------ | ---------------------------------------- |
+| `data-zigzag-accordion-multiple-value`    | Boolean | `false`      | Allow multiple sections open at once.    |
+| `data-zigzag-accordion-collapsible-value` | Boolean | `false`      | Allow closing the open section.          |
+| `data-zigzag-accordion-orientation-value` | String  | `"vertical"` | `"vertical"` or `"horizontal"`.          |
+| `data-zigzag-accordion-disabled-value`    | Boolean | `false`      | Disable the whole accordion.             |
+| `data-zigzag-accordion-value-value`       | Array   | `[]`         | Section value(s) open by default (JSON). |
+
+**Events:** emits `zigzag-accordion:change` — `detail` is `{ value: string[] }`
+(the currently expanded values).
 
 ### Menu — `zigzag-menu`
 

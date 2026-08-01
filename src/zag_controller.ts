@@ -134,9 +134,12 @@ export abstract class ZagController<Api = ZagApi> extends Controller<HTMLElement
    * this controller's element (and the element itself, for `root`-style parts),
    * while excluding elements that belong to a nested controller of the same
    * type — so a parent menu never wires a child menu's parts.
+   *
+   * The part name is kebab-cased to match what Zag emits, so a `parts` key of
+   * `itemTrigger` resolves `[data-part="item-trigger"]`.
    */
   protected findParts(name: string): HTMLElement[] {
-    const selector = `[data-part="${name}"]`
+    const selector = `[data-part="${kebabCase(name)}"]`
     const nodes: HTMLElement[] = []
     if (this.element.matches(selector) && this.owns(this.element)) {
       nodes.push(this.element)
@@ -158,4 +161,9 @@ export abstract class ZagController<Api = ZagApi> extends Controller<HTMLElement
     const cleanup = spreadProps(element, props, this.machineId)
     this.cleanups.set(element, cleanup)
   }
+}
+
+/** `itemTrigger` → `item-trigger`, matching Zag's emitted `data-part` values. */
+function kebabCase(value: string): string {
+  return value.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase()
 }

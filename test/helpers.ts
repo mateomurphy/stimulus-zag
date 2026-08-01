@@ -1,4 +1,4 @@
-import { Application } from "@hotwired/stimulus"
+import { Application, type ControllerConstructor, type Controller } from "@hotwired/stimulus"
 import { MenuController } from "../src/index"
 
 /** Resolve after Stimulus has had a chance to run its lifecycle callbacks. */
@@ -6,42 +6,50 @@ export function tick(): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, 0))
 }
 
-export interface MountResult {
+export interface MountResult<T extends Controller = Controller> {
   application: Application
   root: HTMLElement
-  controller: MenuController
+  element: HTMLElement
+  controller: T
   teardown: () => void
 }
 
 /**
- * Render `html` into the document, start a Stimulus app with the menu
- * controller registered, and return the connected controller instance.
+ * Render `html` into the document, start a Stimulus app with `controllerClass`
+ * registered under `identifier`, and return the connected controller instance.
  */
-export async function mountMenu(html: string): Promise<MountResult> {
+export async function mount<T extends Controller>(
+  html: string,
+  identifier: string,
+  controllerClass: ControllerConstructor,
+): Promise<MountResult<T>> {
   const root = document.createElement("div")
   root.innerHTML = html.trim()
   document.body.appendChild(root)
 
   const application = Application.start(root)
-  application.register("zigzag-menu", MenuController)
+  application.register(identifier, controllerClass)
   await tick()
 
-  const element = root.querySelector<HTMLElement>('[data-controller~="zigzag-menu"]')
-  if (!element) throw new Error("No [data-controller=zigzag-menu] element found in fixture")
+  const element = root.querySelector<HTMLElement>(`[data-controller~="${identifier}"]`)
+  if (!element) throw new Error(`No [data-controller=${identifier}] element found in fixture`)
 
-  const controller = application.getControllerForElementAndIdentifier(
-    element,
-    "zigzag-menu",
-  ) as MenuController
-  if (!controller) throw new Error("Menu controller did not connect")
+  const controller = application.getControllerForElementAndIdentifier(element, identifier) as T
+  if (!controller) throw new Error(`${identifier} controller did not connect`)
 
   return {
     application,
     root,
+    element,
     controller,
     teardown() {
       application.stop()
       root.remove()
     },
   }
+}
+
+/** Convenience wrapper for the menu fixtures. */
+export function mountMenu(html: string): Promise<MountResult<MenuController>> {
+  return mount<MenuController>(html, "zigzag-menu", MenuController)
 }
