@@ -12,6 +12,7 @@ else).
 - **Tiny** — the library itself is a thin adapter; Zag machines are shared deps.
 
 **Components:** [Accordion](#accordion--zigzag-accordion) ·
+[Avatar](#avatar--zigzag-avatar) ·
 [Checkbox](#checkbox--zigzag-checkbox) ·
 [Collapsible](#collapsible--zigzag-collapsible) ·
 [Dialog](#dialog--zigzag-dialog) · [Menu](#menu--zigzag-menu) ·
@@ -118,6 +119,25 @@ Each section is a `data-part="item"` carrying `data-value`; its `item-trigger`,
 
 **Events:** emits `zigzag-accordion:change` — `detail` is `{ value: string[] }`
 (the currently expanded values).
+
+### Avatar — `zigzag-avatar`
+
+Shows a user image, falling back to initials or an icon while it loads or if it
+fails.
+
+```html
+<div data-controller="zigzag-avatar" data-part="root" class="relative h-10 w-10">
+  <img data-part="image" src="/avatars/ada.jpg" alt="Ada Lovelace"
+       class="h-full w-full rounded-full object-cover" />
+  <span data-part="fallback"
+        class="grid h-full w-full place-items-center rounded-full bg-slate-200">AL</span>
+</div>
+```
+
+**Parts:** `root`, `image`, `fallback`.
+
+**Events:** emits `zigzag-avatar:status` — `detail` is `{ status }`
+(`"loaded"` or `"error"`).
 
 ### Checkbox — `zigzag-checkbox`
 

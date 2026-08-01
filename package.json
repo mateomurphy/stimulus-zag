@@ -49,6 +49,7 @@
   },
   "dependencies": {
     "@zag-js/accordion": "^1.43.0",
+    "@zag-js/avatar": "^1.43.0",
     "@zag-js/checkbox": "^1.43.0",
     "@zag-js/collapsible": "^1.43.0",
     "@zag-js/core": "^1.43.0",

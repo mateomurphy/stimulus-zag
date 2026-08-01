@@ -33,6 +33,7 @@
           "@zag-js/tooltip": "https://esm.sh/@zag-js/tooltip@1.43.0?external=@zag-js/core",
           "@zag-js/radio-group": "https://esm.sh/@zag-js/radio-group@1.43.0?external=@zag-js/core",
           "@zag-js/progress": "https://esm.sh/@zag-js/progress@1.43.0?external=@zag-js/core",
+          "@zag-js/avatar": "https://esm.sh/@zag-js/avatar@1.43.0?external=@zag-js/core",
           "zigzag": "../dist/index.js"
         }
       }
@@ -376,6 +377,40 @@
               class="h-full rounded-full bg-indigo-600 transition-all"
               style="width: var(--percent, 0%)"
             ></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Avatar -->
+      <section class="space-y-4">
+        <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Avatar</h2>
+
+        <div class="flex items-center gap-4">
+          <div data-controller="zigzag-avatar" data-part="root" class="relative h-12 w-12">
+            <img
+              data-part="image"
+              src="https://i.pravatar.cc/96?img=5"
+              alt="Ada Lovelace"
+              class="h-full w-full rounded-full object-cover"
+            />
+            <span
+              data-part="fallback"
+              class="grid h-full w-full place-items-center rounded-full bg-indigo-100 text-sm font-semibold text-indigo-700"
+            >AL</span>
+          </div>
+
+          <!-- Broken src → the fallback shows -->
+          <div data-controller="zigzag-avatar" data-part="root" class="relative h-12 w-12">
+            <img
+              data-part="image"
+              src="/does-not-exist.jpg"
+              alt="Grace Hopper"
+              class="h-full w-full rounded-full object-cover"
+            />
+            <span
+              data-part="fallback"
+              class="grid h-full w-full place-items-center rounded-full bg-slate-200 text-sm font-semibold text-slate-600"
+            >GH</span>
           </div>
         </div>
       </section>
