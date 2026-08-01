@@ -62,6 +62,7 @@
     "@zag-js/progress": "^1.43.0",
     "@zag-js/radio-group": "^1.43.0",
     "@zag-js/rating-group": "^1.43.0",
+    "@zag-js/select": "^1.43.0",
     "@zag-js/slider": "^1.43.0",
     "@zag-js/switch": "^1.43.0",
     "@zag-js/tabs": "^1.43.0",

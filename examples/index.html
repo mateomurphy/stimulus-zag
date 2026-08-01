@@ -40,6 +40,7 @@
           "@zag-js/pagination": "https://esm.sh/@zag-js/pagination@1.43.0?external=@zag-js/core",
           "@zag-js/number-input": "https://esm.sh/@zag-js/number-input@1.43.0?external=@zag-js/core",
           "@zag-js/slider": "https://esm.sh/@zag-js/slider@1.43.0?external=@zag-js/core",
+          "@zag-js/select": "https://esm.sh/@zag-js/select@1.43.0?external=@zag-js/core",
           "zigzag": "../dist/index.js"
         }
       }
@@ -418,6 +419,46 @@
               class="grid h-full w-full place-items-center rounded-full bg-slate-200 text-sm font-semibold text-slate-600"
             >GH</span>
           </div>
+        </div>
+      </section>
+
+      <!-- Select -->
+      <section class="space-y-4">
+        <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Select</h2>
+
+        <div
+          data-controller="zigzag-select"
+          data-part="root"
+          data-zigzag-select-name-value="fruit"
+          class="relative max-w-xs"
+        >
+          <button
+            data-part="trigger"
+            class="flex w-full items-center justify-between rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm shadow-sm hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+          >
+            <span data-part="value-text" class="text-slate-700">Pick a fruit</span>
+            <span data-part="indicator" class="text-slate-400 transition-transform data-[state=open]:rotate-180">▾</span>
+          </button>
+          <div data-part="positioner" class="z-50">
+            <ul
+              data-part="content"
+              class="max-h-60 w-[var(--reference-width)] overflow-auto rounded-lg border border-slate-200 bg-white p-1 shadow-lg focus:outline-none data-[state=closed]:hidden"
+            >
+              <li data-part="item" data-value="apple" class="flex cursor-pointer items-center justify-between rounded-md px-3 py-2 text-sm data-[highlighted]:bg-indigo-500 data-[highlighted]:text-white">
+                <span data-part="item-text">Apple</span>
+                <span data-part="item-indicator" class="data-[state=unchecked]:hidden">✓</span>
+              </li>
+              <li data-part="item" data-value="banana" class="flex cursor-pointer items-center justify-between rounded-md px-3 py-2 text-sm data-[highlighted]:bg-indigo-500 data-[highlighted]:text-white">
+                <span data-part="item-text">Banana</span>
+                <span data-part="item-indicator" class="data-[state=unchecked]:hidden">✓</span>
+              </li>
+              <li data-part="item" data-value="cherry" class="flex cursor-pointer items-center justify-between rounded-md px-3 py-2 text-sm data-[highlighted]:bg-indigo-500 data-[highlighted]:text-white">
+                <span data-part="item-text">Cherry</span>
+                <span data-part="item-indicator" class="data-[state=unchecked]:hidden">✓</span>
+              </li>
+            </ul>
+          </div>
+          <select data-part="hidden-select"></select>
         </div>
       </section>
 

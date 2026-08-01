@@ -23,6 +23,7 @@ else).
 [Progress](#progress--zigzag-progress) ·
 [Radio Group](#radio-group--zigzag-radio-group) ·
 [Rating Group](#rating-group--zigzag-rating-group) ·
+[Select](#select--zigzag-select) ·
 [Slider](#slider--zigzag-slider) ·
 [Switch](#switch--zigzag-switch) · [Tabs](#tabs--zigzag-tabs) ·
 [Toggle Group](#toggle-group--zigzag-toggle-group) ·
@@ -558,6 +559,59 @@ comes from DOM order, so just list `count` items.
 **Events:** emits `zigzag-rating-group:change` — `detail` is `{ value }`.
 
 **Programmatic control:** `value` (getter, `0` when unrated), `setValue(value)`.
+
+### Select — `zigzag-select`
+
+A custom, accessible dropdown select backed by a real hidden `<select>` for form
+submission. Options are authored as `item` parts carrying `data-value`; Zigzag
+builds the Zag collection from them and stamps matching `<option>`s into the
+hidden select.
+
+```html
+<div data-controller="zigzag-select" data-part="root"
+     data-zigzag-select-name-value="fruit">
+  <label data-part="label">Fruit</label>
+  <button data-part="trigger" class="...">
+    <span data-part="value-text">Pick one</span>
+    <span data-part="indicator">▾</span>
+  </button>
+  <div data-part="positioner" class="z-50">
+    <ul data-part="content" class="... data-[state=closed]:hidden">
+      <li data-part="item" data-value="apple" class="... data-[highlighted]:bg-indigo-500">
+        <span data-part="item-text">Apple</span>
+        <span data-part="item-indicator">✓</span>
+      </li>
+      <li data-part="item" data-value="banana"><span data-part="item-text">Banana</span></li>
+    </ul>
+  </div>
+  <select data-part="hidden-select"></select>
+</div>
+```
+
+**Parts:** `root`, `label`, `control`, `trigger`, `value-text`, `indicator`,
+`clear-trigger`, `positioner`, `content`, `list`, `item`, `item-text`,
+`item-indicator`, `hidden-select`.
+
+**Values (options):**
+
+| Attribute                                  | Type    | Default          | Description                          |
+| ------------------------------------------ | ------- | ---------------- | ------------------------------------ |
+| `data-zigzag-select-value-value`           | Array   | `[]`             | Selected value(s) by default (JSON). |
+| `data-zigzag-select-multiple-value`        | Boolean | `false`          | Allow selecting multiple items.      |
+| `data-zigzag-select-name-value`            | String  | `""`             | `name` of the hidden select.         |
+| `data-zigzag-select-placement-value`       | String  | `"bottom-start"` | Popper placement.                    |
+| `data-zigzag-select-close-on-select-value` | Boolean | `true`           | Close after choosing (single).       |
+| `data-zigzag-select-loop-focus-value`      | Boolean | `false`          | Wrap keyboard focus.                 |
+| `data-zigzag-select-disabled-value`        | Boolean | `false`          | Disable the select.                  |
+| `data-zigzag-select-required-value`        | Boolean | `false`          | Mark the field required.             |
+| `data-zigzag-select-invalid-value`         | Boolean | `false`          | Mark the field invalid.              |
+| `data-zigzag-select-read-only-value`       | Boolean | `false`          | Read-only.                           |
+
+**Events:** emits `zigzag-select:change` (`{ value, items }`) and
+`zigzag-select:open-change` (`{ open }`).
+
+**Programmatic control:** `value` (getter), `valueAsString` (getter),
+`setValue(string[])`, `clear()`, `open()`, `close()`, `isOpen`.
 
 ### Slider — `zigzag-slider`
 
