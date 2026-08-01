@@ -146,6 +146,49 @@ Tabbed panels with arrow-key navigation and automatic or manual activation.
 
 **Programmatic control:** `value` (getter), `select(value)`.
 
+### Dialog — `zigzag-dialog`
+
+A modal dialog. Zag handles the focus trap, scroll lock, and dismissal
+(escape / click-outside).
+
+```html
+<div data-controller="zigzag-dialog">
+  <button data-part="trigger" class="...">Delete account</button>
+
+  <div data-part="backdrop" class="fixed inset-0 bg-black/50 data-[state=closed]:hidden"></div>
+  <div data-part="positioner" class="fixed inset-0 grid place-items-center p-4">
+    <div data-part="content"
+         class="w-full max-w-md rounded-xl bg-white p-6 shadow-xl data-[state=closed]:hidden">
+      <h2 data-part="title" class="text-lg font-semibold">Are you sure?</h2>
+      <p data-part="description" class="mt-2 text-sm text-slate-600">This can't be undone.</p>
+      <div class="mt-6 flex justify-end gap-2">
+        <button data-part="close-trigger" class="...">Cancel</button>
+        <button class="...">Delete</button>
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+**Parts:** `trigger`, `backdrop`, `positioner`, `content`, `title`,
+`description`, `close-trigger`.
+
+**Values (options):**
+
+| Attribute                                          | Type    | Default    | Description                                 |
+| -------------------------------------------------- | ------- | ---------- | ------------------------------------------- |
+| `data-zigzag-dialog-open-value`                    | Boolean | `false`    | Open by default.                            |
+| `data-zigzag-dialog-role-value`                    | String  | `"dialog"` | `"dialog"` or `"alertdialog"`.              |
+| `data-zigzag-dialog-modal-value`                   | Boolean | `true`     | Trap focus and mark the rest inert.         |
+| `data-zigzag-dialog-close-on-escape-value`         | Boolean | `true`     | Close on the Escape key.                    |
+| `data-zigzag-dialog-close-on-interact-outside-value` | Boolean | `true`   | Close when clicking outside the content.    |
+| `data-zigzag-dialog-prevent-scroll-value`          | Boolean | `true`     | Lock body scroll while open.                |
+| `data-zigzag-dialog-trap-focus-value`              | Boolean | `true`     | Keep focus within the dialog.               |
+
+**Events:** emits `zigzag-dialog:change` — `detail` is `{ open }`.
+
+**Programmatic control:** `open()`, `close()`, `isOpen`.
+
 ### Menu — `zigzag-menu`
 
 A dropdown menu with full keyboard support, typeahead, and positioning.

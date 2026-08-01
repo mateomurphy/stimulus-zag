@@ -1,5 +1,6 @@
 import type { Application, ControllerConstructor } from "@hotwired/stimulus"
 import { AccordionController } from "./controllers/accordion_controller"
+import { DialogController } from "./controllers/dialog_controller"
 import { MenuController } from "./controllers/menu_controller"
 import { TabsController } from "./controllers/tabs_controller"
 
@@ -14,7 +15,7 @@ export {
 } from "./zag_controller"
 
 // Components
-export { AccordionController, MenuController, TabsController }
+export { AccordionController, DialogController, MenuController, TabsController }
 
 /**
  * The default identifier → controller map. Identifiers are namespaced with
@@ -22,6 +23,7 @@ export { AccordionController, MenuController, TabsController }
  */
 export const controllers: Record<string, ControllerConstructor> = {
   "zigzag-accordion": AccordionController,
+  "zigzag-dialog": DialogController,
   "zigzag-menu": MenuController,
   "zigzag-tabs": TabsController,
 }

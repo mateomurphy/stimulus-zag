@@ -25,6 +25,7 @@
           "@zag-js/menu": "https://esm.sh/@zag-js/menu@1.43.0?external=@zag-js/core",
           "@zag-js/accordion": "https://esm.sh/@zag-js/accordion@1.43.0?external=@zag-js/core",
           "@zag-js/tabs": "https://esm.sh/@zag-js/tabs@1.43.0?external=@zag-js/core",
+          "@zag-js/dialog": "https://esm.sh/@zag-js/dialog@1.43.0?external=@zag-js/core",
           "zigzag": "../dist/index.js"
         }
       }
@@ -196,6 +197,48 @@
           </div>
           <div data-part="content" data-value="billing" class="pt-4 text-sm text-slate-600">
             Update your plan and payment method.
+          </div>
+        </div>
+      </section>
+
+      <!-- Dialog -->
+      <section class="space-y-4">
+        <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Dialog</h2>
+
+        <div data-controller="zigzag-dialog">
+          <button
+            data-part="trigger"
+            class="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-red-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+          >
+            Delete account
+          </button>
+
+          <div
+            data-part="backdrop"
+            class="fixed inset-0 bg-slate-900/50 transition-opacity data-[state=closed]:hidden"
+          ></div>
+          <div data-part="positioner" class="fixed inset-0 grid place-items-center p-4">
+            <div
+              data-part="content"
+              class="w-full max-w-md rounded-xl bg-white p-6 shadow-xl focus:outline-none data-[state=closed]:hidden"
+            >
+              <h2 data-part="title" class="text-lg font-semibold">Delete account?</h2>
+              <p data-part="description" class="mt-2 text-sm text-slate-600">
+                This permanently removes your account and all its data. This action
+                can’t be undone.
+              </p>
+              <div class="mt-6 flex justify-end gap-2">
+                <button
+                  data-part="close-trigger"
+                  class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium hover:bg-slate-50"
+                >
+                  Cancel
+                </button>
+                <button class="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700">
+                  Delete
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </section>
