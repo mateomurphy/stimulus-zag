@@ -16,6 +16,7 @@ else).
 [Checkbox](#checkbox--zigzag-checkbox) ·
 [Clipboard](#clipboard--zigzag-clipboard) ·
 [Collapsible](#collapsible--zigzag-collapsible) ·
+[Color Picker](#color-picker--zigzag-color-picker) ·
 [Combobox](#combobox--zigzag-combobox) ·
 [Date Picker](#date-picker--zigzag-date-picker) ·
 [Dialog](#dialog--zigzag-dialog) ·
@@ -279,6 +280,59 @@ Tabbed panels with arrow-key navigation and automatic or manual activation.
 **Events:** emits `zigzag-tabs:change` — `detail` is `{ value }`.
 
 **Programmatic control:** `value` (getter), `select(value)`.
+
+### Color Picker — `zigzag-color-picker`
+
+A color picker with a saturation/value area, channel sliders, channel inputs,
+and swatches. Channel parts read `data-channel` (on the part or a containing
+`data-part="channel-slider"`); swatches read `data-value`.
+
+```html
+<div data-controller="zigzag-color-picker" data-part="root"
+     data-zigzag-color-picker-value-value="#6366f1">
+  <button data-part="trigger"><span data-part="value-text"></span></button>
+  <div data-part="positioner" class="z-50">
+    <div data-part="content" class="rounded-lg border bg-white p-3 shadow-lg data-[state=closed]:hidden">
+      <div data-part="area" class="relative h-40 w-full rounded">
+        <div data-part="area-background" class="absolute inset-0 rounded"></div>
+        <div data-part="area-thumb" class="h-3 w-3 rounded-full ring-2 ring-white"></div>
+      </div>
+      <div data-part="channel-slider" data-channel="hue" class="relative mt-3 h-3 rounded-full">
+        <div data-part="channel-slider-track" class="absolute inset-0 rounded-full"></div>
+        <div data-part="channel-slider-thumb" class="h-3 w-3 rounded-full ring-2 ring-white"></div>
+      </div>
+      <input data-part="channel-input" data-channel="hex" class="mt-3 w-full rounded border px-2 py-1" />
+    </div>
+  </div>
+  <input data-part="hidden-input" />
+</div>
+```
+
+**Parts:** `root`, `label`, `control`, `trigger`, `value-text`, `positioner`,
+`content`, `area`, `area-background`, `area-thumb`, `channel-slider`,
+`channel-slider-track`, `channel-slider-thumb`, `channel-input`, `swatch-group`,
+`swatch`, `swatch-trigger`, `swatch-indicator`, `eye-dropper-trigger`,
+`hidden-input`.
+
+**Values (options):**
+
+| Attribute                                        | Type    | Default     | Description                       |
+| ------------------------------------------------ | ------- | ----------- | --------------------------------- |
+| `data-zigzag-color-picker-value-value`           | String  | `"#000000"` | Initial color (hex).              |
+| `data-zigzag-color-picker-format-value`          | String  | `"rgba"`    | `"rgba"`, `"hsla"`, `"hsba"`.     |
+| `data-zigzag-color-picker-name-value`            | String  | `""`        | `name` for form submission.       |
+| `data-zigzag-color-picker-open-value`            | Boolean | `false`     | Open by default.                  |
+| `data-zigzag-color-picker-inline-value`          | Boolean | `false`     | Always-open inline picker.        |
+| `data-zigzag-color-picker-close-on-select-value` | Boolean | `false`     | Close after choosing a swatch.    |
+| `data-zigzag-color-picker-disabled-value`        | Boolean | `false`     | Disable the picker.               |
+| `data-zigzag-color-picker-read-only-value`       | Boolean | `false`     | Read-only.                        |
+| `data-zigzag-color-picker-required-value`        | Boolean | `false`     | Mark required.                    |
+
+**Events:** emits `zigzag-color-picker:change` and `:change-end`
+(`{ value, valueAsString }`, `value` is hex) and `:open-change`.
+
+**Programmatic control:** `value` (getter, hex), `valueAsString` (getter),
+`setValue(color)`, `open()`, `close()`, `isOpen`.
 
 ### Combobox — `zigzag-combobox`
 

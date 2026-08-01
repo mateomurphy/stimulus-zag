@@ -4,6 +4,7 @@ import { AvatarController } from "./controllers/avatar_controller"
 import { CheckboxController } from "./controllers/checkbox_controller"
 import { ClipboardController } from "./controllers/clipboard_controller"
 import { CollapsibleController } from "./controllers/collapsible_controller"
+import { ColorPickerController } from "./controllers/color_picker_controller"
 import { ComboboxController } from "./controllers/combobox_controller"
 import { DatePickerController } from "./controllers/date_picker_controller"
 import { DialogController } from "./controllers/dialog_controller"
@@ -42,6 +43,7 @@ export {
   CheckboxController,
   ClipboardController,
   CollapsibleController,
+  ColorPickerController,
   ComboboxController,
   DatePickerController,
   DialogController,
@@ -74,6 +76,7 @@ export const controllers: Record<string, ControllerConstructor> = {
   "zigzag-checkbox": CheckboxController,
   "zigzag-clipboard": ClipboardController,
   "zigzag-collapsible": CollapsibleController,
+  "zigzag-color-picker": ColorPickerController,
   "zigzag-combobox": ComboboxController,
   "zigzag-date-picker": DatePickerController,
   "zigzag-dialog": DialogController,

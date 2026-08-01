@@ -48,6 +48,7 @@
           "@zag-js/combobox": "https://esm.sh/@zag-js/combobox@1.43.0?external=@zag-js/core",
           "@zag-js/date-picker": "https://esm.sh/@zag-js/date-picker@1.43.0?external=@zag-js/core",
           "@internationalized/date": "https://esm.sh/@internationalized/date@3.12.3",
+          "@zag-js/color-picker": "https://esm.sh/@zag-js/color-picker@1.43.0?external=@zag-js/core",
           "zigzag": "../dist/index.js"
         }
       }
@@ -474,6 +475,32 @@
               class="grid h-full w-full place-items-center rounded-full bg-slate-200 text-sm font-semibold text-slate-600"
             >GH</span>
           </div>
+        </div>
+      </section>
+
+      <!-- Color Picker -->
+      <section class="space-y-4">
+        <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Color Picker</h2>
+
+        <div data-controller="zigzag-color-picker" data-part="root" data-zigzag-color-picker-value-value="#6366f1" class="relative inline-block">
+          <button data-part="trigger" class="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm shadow-sm hover:bg-slate-50">
+            <span class="h-5 w-5 rounded border border-slate-300" style="background: var(--value, #6366f1)"></span>
+            <span data-part="value-text"></span>
+          </button>
+          <div data-part="positioner" class="z-50">
+            <div data-part="content" class="mt-1 w-56 space-y-3 rounded-lg border border-slate-200 bg-white p-3 shadow-lg data-[state=closed]:hidden">
+              <div data-part="area" class="relative h-40 w-full rounded">
+                <div data-part="area-background" class="absolute inset-0 rounded"></div>
+                <div data-part="area-thumb" class="absolute h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow"></div>
+              </div>
+              <div data-part="channel-slider" data-channel="hue" class="relative h-3 rounded-full">
+                <div data-part="channel-slider-track" class="absolute inset-0 rounded-full"></div>
+                <div data-part="channel-slider-thumb" class="absolute h-3 w-3 -translate-x-1/2 rounded-full border-2 border-white shadow"></div>
+              </div>
+              <input data-part="channel-input" data-channel="hex" class="w-full rounded border border-slate-300 px-2 py-1 text-sm focus:outline-none" />
+            </div>
+          </div>
+          <input data-part="hidden-input" />
         </div>
       </section>
 
