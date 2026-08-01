@@ -35,6 +35,7 @@
           "@zag-js/progress": "https://esm.sh/@zag-js/progress@1.43.0?external=@zag-js/core",
           "@zag-js/avatar": "https://esm.sh/@zag-js/avatar@1.43.0?external=@zag-js/core",
           "@zag-js/toggle-group": "https://esm.sh/@zag-js/toggle-group@1.43.0?external=@zag-js/core",
+          "@zag-js/rating-group": "https://esm.sh/@zag-js/rating-group@1.43.0?external=@zag-js/core",
           "zigzag": "../dist/index.js"
         }
       }
@@ -445,6 +446,29 @@
               </p>
             </div>
           </div>
+        </div>
+      </section>
+
+      <!-- Rating Group -->
+      <section class="space-y-4">
+        <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Rating Group</h2>
+
+        <div
+          data-controller="zigzag-rating-group"
+          data-part="root"
+          data-zigzag-rating-group-name-value="rating"
+          data-zigzag-rating-group-value-value="3"
+          class="flex items-center gap-2"
+        >
+          <span data-part="label" class="text-sm font-medium">Your rating</span>
+          <div data-part="control" class="flex">
+            <span data-part="item" class="cursor-pointer text-2xl text-slate-300 data-[highlighted]:text-yellow-400">★</span>
+            <span data-part="item" class="cursor-pointer text-2xl text-slate-300 data-[highlighted]:text-yellow-400">★</span>
+            <span data-part="item" class="cursor-pointer text-2xl text-slate-300 data-[highlighted]:text-yellow-400">★</span>
+            <span data-part="item" class="cursor-pointer text-2xl text-slate-300 data-[highlighted]:text-yellow-400">★</span>
+            <span data-part="item" class="cursor-pointer text-2xl text-slate-300 data-[highlighted]:text-yellow-400">★</span>
+          </div>
+          <input data-part="hidden-input" />
         </div>
       </section>
 

@@ -19,6 +19,7 @@ else).
 [Popover](#popover--zigzag-popover) ·
 [Progress](#progress--zigzag-progress) ·
 [Radio Group](#radio-group--zigzag-radio-group) ·
+[Rating Group](#rating-group--zigzag-rating-group) ·
 [Switch](#switch--zigzag-switch) · [Tabs](#tabs--zigzag-tabs) ·
 [Toggle Group](#toggle-group--zigzag-toggle-group) ·
 [Tooltip](#tooltip--zigzag-tooltip). More follow the same pattern — see
@@ -386,6 +387,44 @@ so the group submits with a Rails form.
 **Events:** emits `zigzag-radio-group:change` — `detail` is `{ value }`.
 
 **Programmatic control:** `value` (getter), `select(value)`.
+
+### Rating Group — `zigzag-rating-group`
+
+A star-rating input (with a real hidden input for form submission). Item index
+comes from DOM order, so just list `count` items.
+
+```html
+<div data-controller="zigzag-rating-group" data-part="root"
+     data-zigzag-rating-group-name-value="rating">
+  <span data-part="label">Rate us</span>
+  <div data-part="control">
+    <span data-part="item" class="... data-[highlighted]:text-yellow-400">★</span>
+    <span data-part="item" class="... data-[highlighted]:text-yellow-400">★</span>
+    <span data-part="item" class="... data-[highlighted]:text-yellow-400">★</span>
+    <span data-part="item" class="... data-[highlighted]:text-yellow-400">★</span>
+    <span data-part="item" class="... data-[highlighted]:text-yellow-400">★</span>
+  </div>
+  <input data-part="hidden-input" />
+</div>
+```
+
+**Parts:** `root`, `label`, `control`, `item`, `hidden-input`.
+
+**Values (options):**
+
+| Attribute                                    | Type    | Default | Description                              |
+| -------------------------------------------- | ------- | ------- | ---------------------------------------- |
+| `data-zigzag-rating-group-value-value`       | Number  | `0`     | Rating selected by default.              |
+| `data-zigzag-rating-group-count-value`       | Number  | `5`     | Number of items.                         |
+| `data-zigzag-rating-group-name-value`        | String  | `""`    | `name` of the hidden input (for forms).  |
+| `data-zigzag-rating-group-allow-half-value`  | Boolean | `false` | Allow half-star ratings.                 |
+| `data-zigzag-rating-group-disabled-value`    | Boolean | `false` | Disable the control.                     |
+| `data-zigzag-rating-group-read-only-value`   | Boolean | `false` | Read-only (display a rating).            |
+| `data-zigzag-rating-group-required-value`    | Boolean | `false` | Mark the field required.                 |
+
+**Events:** emits `zigzag-rating-group:change` — `detail` is `{ value }`.
+
+**Programmatic control:** `value` (getter, `0` when unrated), `setValue(value)`.
 
 ### Switch — `zigzag-switch`
 
