@@ -112,6 +112,42 @@ Each section is a `data-part="item"` carrying `data-value`; its `item-trigger`,
 **Events:** emits `zigzag-accordion:change` — `detail` is `{ value: string[] }`
 (the currently expanded values).
 
+### Checkbox — `zigzag-checkbox`
+
+A checkbox (with a real hidden input for form submission). Supports an
+`"indeterminate"` state.
+
+```html
+<label data-controller="zigzag-checkbox" data-part="root"
+       data-zigzag-checkbox-name-value="terms">
+  <input data-part="hidden-input" />
+  <span data-part="control"
+        class="grid h-5 w-5 place-items-center rounded border data-[state=checked]:bg-indigo-600">
+    <span data-part="indicator" class="text-white data-[state=unchecked]:hidden">✓</span>
+  </span>
+  <span data-part="label">I agree to the terms</span>
+</label>
+```
+
+**Parts:** `root`, `control`, `indicator`, `label`, `hidden-input`.
+
+**Values (options):**
+
+| Attribute                              | Type    | Default | Description                              |
+| -------------------------------------- | ------- | ------- | ---------------------------------------- |
+| `data-zigzag-checkbox-checked-value`   | Boolean | `false` | Checked by default.                      |
+| `data-zigzag-checkbox-name-value`      | String  | `""`    | `name` of the hidden input (for forms).  |
+| `data-zigzag-checkbox-value-value`     | String  | `"on"`  | Submitted value when checked.            |
+| `data-zigzag-checkbox-disabled-value`  | Boolean | `false` | Disable the checkbox.                    |
+| `data-zigzag-checkbox-required-value`  | Boolean | `false` | Mark the field required.                 |
+| `data-zigzag-checkbox-invalid-value`   | Boolean | `false` | Mark the field invalid.                  |
+| `data-zigzag-checkbox-read-only-value` | Boolean | `false` | Read-only.                               |
+
+**Events:** emits `zigzag-checkbox:change` — `detail` is `{ checked }` (which
+may be `"indeterminate"`).
+
+**Programmatic control:** `checked` (getter), `check()`, `uncheck()`, `toggle()`.
+
 ### Collapsible — `zigzag-collapsible`
 
 A single show/hide region (the disclosure primitive behind FAQ rows, "show

@@ -28,6 +28,7 @@
           "@zag-js/dialog": "https://esm.sh/@zag-js/dialog@1.43.0?external=@zag-js/core",
           "@zag-js/collapsible": "https://esm.sh/@zag-js/collapsible@1.43.0?external=@zag-js/core",
           "@zag-js/switch": "https://esm.sh/@zag-js/switch@1.43.0?external=@zag-js/core",
+          "@zag-js/checkbox": "https://esm.sh/@zag-js/checkbox@1.43.0?external=@zag-js/core",
           "zigzag": "../dist/index.js"
         }
       }
@@ -292,6 +293,27 @@
             ></span>
           </span>
           <span data-part="label" class="text-sm font-medium">Email notifications</span>
+        </label>
+      </section>
+
+      <!-- Checkbox -->
+      <section class="space-y-4">
+        <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Checkbox</h2>
+
+        <label
+          data-controller="zigzag-checkbox"
+          data-part="root"
+          data-zigzag-checkbox-name-value="terms"
+          class="flex cursor-pointer items-center gap-3"
+        >
+          <input data-part="hidden-input" />
+          <span
+            data-part="control"
+            class="grid h-5 w-5 place-items-center rounded border border-slate-300 bg-white transition-colors data-[state=checked]:border-indigo-600 data-[state=checked]:bg-indigo-600"
+          >
+            <span data-part="indicator" class="text-xs text-white data-[state=unchecked]:hidden">✓</span>
+          </span>
+          <span data-part="label" class="text-sm font-medium">I agree to the terms</span>
         </label>
       </section>
     </main>
