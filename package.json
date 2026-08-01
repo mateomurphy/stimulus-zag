@@ -55,6 +55,7 @@
     "@zag-js/core": "^1.43.0",
     "@zag-js/dialog": "^1.43.0",
     "@zag-js/menu": "^1.43.0",
+    "@zag-js/pin-input": "^1.43.0",
     "@zag-js/popover": "^1.43.0",
     "@zag-js/progress": "^1.43.0",
     "@zag-js/radio-group": "^1.43.0",

@@ -36,6 +36,7 @@
           "@zag-js/avatar": "https://esm.sh/@zag-js/avatar@1.43.0?external=@zag-js/core",
           "@zag-js/toggle-group": "https://esm.sh/@zag-js/toggle-group@1.43.0?external=@zag-js/core",
           "@zag-js/rating-group": "https://esm.sh/@zag-js/rating-group@1.43.0?external=@zag-js/core",
+          "@zag-js/pin-input": "https://esm.sh/@zag-js/pin-input@1.43.0?external=@zag-js/core",
           "zigzag": "../dist/index.js"
         }
       }
@@ -414,6 +415,27 @@
               class="grid h-full w-full place-items-center rounded-full bg-slate-200 text-sm font-semibold text-slate-600"
             >GH</span>
           </div>
+        </div>
+      </section>
+
+      <!-- Pin Input -->
+      <section class="space-y-4">
+        <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Pin Input</h2>
+
+        <div
+          data-controller="zigzag-pin-input"
+          data-part="root"
+          data-zigzag-pin-input-otp-value="true"
+          class="space-y-1"
+        >
+          <label data-part="label" class="text-sm font-medium">Verification code</label>
+          <div data-part="control" class="flex gap-2">
+            <input data-part="input" class="h-12 w-10 rounded-lg border border-slate-300 text-center text-lg focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200" />
+            <input data-part="input" class="h-12 w-10 rounded-lg border border-slate-300 text-center text-lg focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200" />
+            <input data-part="input" class="h-12 w-10 rounded-lg border border-slate-300 text-center text-lg focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200" />
+            <input data-part="input" class="h-12 w-10 rounded-lg border border-slate-300 text-center text-lg focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200" />
+          </div>
+          <input data-part="hidden-input" />
         </div>
       </section>
 

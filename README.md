@@ -16,6 +16,7 @@ else).
 [Checkbox](#checkbox--zigzag-checkbox) ·
 [Collapsible](#collapsible--zigzag-collapsible) ·
 [Dialog](#dialog--zigzag-dialog) · [Menu](#menu--zigzag-menu) ·
+[Pin Input](#pin-input--zigzag-pin-input) ·
 [Popover](#popover--zigzag-popover) ·
 [Progress](#progress--zigzag-progress) ·
 [Radio Group](#radio-group--zigzag-radio-group) ·
@@ -280,6 +281,50 @@ A modal dialog. Zag handles the focus trap, scroll lock, and dismissal
 **Events:** emits `zigzag-dialog:change` — `detail` is `{ open }`.
 
 **Programmatic control:** `open()`, `close()`, `isOpen`.
+
+### Pin Input — `zigzag-pin-input`
+
+A row of single-character fields for PINs / one-time codes. The field count is
+taken from the number of `input` parts you render.
+
+```html
+<div data-controller="zigzag-pin-input" data-part="root"
+     data-zigzag-pin-input-otp-value="true">
+  <label data-part="label">Verification code</label>
+  <div data-part="control" class="flex gap-2">
+    <input data-part="input" class="h-12 w-10 rounded border text-center" />
+    <input data-part="input" class="h-12 w-10 rounded border text-center" />
+    <input data-part="input" class="h-12 w-10 rounded border text-center" />
+    <input data-part="input" class="h-12 w-10 rounded border text-center" />
+  </div>
+  <input data-part="hidden-input" />
+</div>
+```
+
+**Parts:** `root`, `label`, `control`, `input`, `hidden-input`.
+
+**Values (options):**
+
+| Attribute                                       | Type    | Default     | Description                              |
+| ----------------------------------------------- | ------- | ----------- | ---------------------------------------- |
+| `data-zigzag-pin-input-value-value`             | Array   | `[]`        | Initial characters (JSON).               |
+| `data-zigzag-pin-input-count-value`             | Number  | (from DOM)  | Field count; defaults to the # of inputs.|
+| `data-zigzag-pin-input-type-value`              | String  | `"numeric"` | `"numeric"`, `"alphanumeric"`, `"alphabetic"`. |
+| `data-zigzag-pin-input-otp-value`               | Boolean | `false`     | Set `autocomplete="one-time-code"`.      |
+| `data-zigzag-pin-input-mask-value`              | Boolean | `false`     | Mask entered characters (password style).|
+| `data-zigzag-pin-input-placeholder-value`       | String  | `"○"`       | Placeholder character.                   |
+| `data-zigzag-pin-input-name-value`              | String  | `""`        | `name` of the hidden input (for forms).  |
+| `data-zigzag-pin-input-blur-on-complete-value`  | Boolean | `false`     | Blur the last field when complete.       |
+| `data-zigzag-pin-input-select-on-focus-value`   | Boolean | `false`     | Select the field's content on focus.     |
+| `data-zigzag-pin-input-disabled-value`          | Boolean | `false`     | Disable the input.                       |
+| `data-zigzag-pin-input-required-value`          | Boolean | `false`     | Mark the field required.                 |
+| `data-zigzag-pin-input-invalid-value`           | Boolean | `false`     | Mark the field invalid.                  |
+| `data-zigzag-pin-input-read-only-value`         | Boolean | `false`     | Read-only.                               |
+
+**Events:** emits `zigzag-pin-input:change` (`{ value, valueAsString }`) on each
+keystroke and `zigzag-pin-input:complete` (same detail) when all fields are filled.
+
+**Programmatic control:** `value` (getter), `setValue(value)`, `clear()`, `focus()`.
 
 ### Popover — `zigzag-popover`
 
