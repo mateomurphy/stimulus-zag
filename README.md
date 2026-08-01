@@ -16,6 +16,7 @@ else).
 [Collapsible](#collapsible--zigzag-collapsible) ·
 [Dialog](#dialog--zigzag-dialog) · [Menu](#menu--zigzag-menu) ·
 [Popover](#popover--zigzag-popover) ·
+[Progress](#progress--zigzag-progress) ·
 [Radio Group](#radio-group--zigzag-radio-group) ·
 [Switch](#switch--zigzag-switch) · [Tabs](#tabs--zigzag-tabs) ·
 [Tooltip](#tooltip--zigzag-tooltip). More follow the same pattern — see
@@ -294,6 +295,38 @@ that a tooltip can't hold.
 **Events:** emits `zigzag-popover:change` — `detail` is `{ open }`.
 
 **Programmatic control:** `open()`, `close()`, `isOpen`.
+
+### Progress — `zigzag-progress`
+
+A linear or circular progress bar. The value is controlled — drive it from your
+app as work completes.
+
+```html
+<div data-controller="zigzag-progress" data-part="root"
+     data-zigzag-progress-value-value="40">
+  <span data-part="label">Uploading…</span>
+  <span data-part="value-text"></span>
+  <div data-part="track" class="h-2 overflow-hidden rounded bg-slate-200">
+    <div data-part="range" class="h-full bg-indigo-600 transition-all"></div>
+  </div>
+</div>
+```
+
+**Parts:** `root`, `label`, `value-text`, `track`, `range`, `circle`,
+`circle-track`, `circle-range`. (The last three are for a circular bar.)
+
+**Values (options):**
+
+| Attribute                                    | Type    | Default        | Description                          |
+| -------------------------------------------- | ------- | -------------- | ------------------------------------ |
+| `data-zigzag-progress-value-value`           | Number  | `0`            | Current value (controlled).          |
+| `data-zigzag-progress-min-value`             | Number  | `0`            | Minimum value.                       |
+| `data-zigzag-progress-max-value`             | Number  | `100`          | Maximum value.                       |
+| `data-zigzag-progress-orientation-value`     | String  | `"horizontal"` | `"horizontal"` or `"vertical"`.      |
+| `data-zigzag-progress-indeterminate-value`   | Boolean | `false`        | Show the indeterminate state.        |
+
+**Programmatic control:** `value` (getter), `percent` (getter), `set(value)`
+(pass `null` for indeterminate).
 
 ### Radio Group — `zigzag-radio-group`
 

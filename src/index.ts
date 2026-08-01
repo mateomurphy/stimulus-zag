@@ -5,6 +5,7 @@ import { CollapsibleController } from "./controllers/collapsible_controller"
 import { DialogController } from "./controllers/dialog_controller"
 import { MenuController } from "./controllers/menu_controller"
 import { PopoverController } from "./controllers/popover_controller"
+import { ProgressController } from "./controllers/progress_controller"
 import { RadioGroupController } from "./controllers/radio_group_controller"
 import { SwitchController } from "./controllers/switch_controller"
 import { TabsController } from "./controllers/tabs_controller"
@@ -28,6 +29,7 @@ export {
   DialogController,
   MenuController,
   PopoverController,
+  ProgressController,
   RadioGroupController,
   SwitchController,
   TabsController,
@@ -45,6 +47,7 @@ export const controllers: Record<string, ControllerConstructor> = {
   "zigzag-dialog": DialogController,
   "zigzag-menu": MenuController,
   "zigzag-popover": PopoverController,
+  "zigzag-progress": ProgressController,
   "zigzag-radio-group": RadioGroupController,
   "zigzag-switch": SwitchController,
   "zigzag-tabs": TabsController,

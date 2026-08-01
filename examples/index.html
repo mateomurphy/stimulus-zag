@@ -32,6 +32,7 @@
           "@zag-js/popover": "https://esm.sh/@zag-js/popover@1.43.0?external=@zag-js/core",
           "@zag-js/tooltip": "https://esm.sh/@zag-js/tooltip@1.43.0?external=@zag-js/core",
           "@zag-js/radio-group": "https://esm.sh/@zag-js/radio-group@1.43.0?external=@zag-js/core",
+          "@zag-js/progress": "https://esm.sh/@zag-js/progress@1.43.0?external=@zag-js/core",
           "zigzag": "../dist/index.js"
         }
       }
@@ -352,6 +353,30 @@
             </span>
             <span data-part="item-text" class="text-sm">Pro — $12/mo</span>
           </label>
+        </div>
+      </section>
+
+      <!-- Progress -->
+      <section class="space-y-4">
+        <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Progress</h2>
+
+        <div
+          data-controller="zigzag-progress"
+          data-part="root"
+          data-zigzag-progress-value-value="65"
+          class="space-y-1"
+        >
+          <div class="flex items-center justify-between text-sm">
+            <span data-part="label" class="font-medium">Uploading files</span>
+            <span data-part="value-text" class="text-slate-500"></span>
+          </div>
+          <div data-part="track" class="h-2 overflow-hidden rounded-full bg-slate-200">
+            <div
+              data-part="range"
+              class="h-full rounded-full bg-indigo-600 transition-all"
+              style="width: var(--percent, 0%)"
+            ></div>
+          </div>
         </div>
       </section>
 
