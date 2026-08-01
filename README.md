@@ -16,6 +16,7 @@ else).
 [Checkbox](#checkbox--zigzag-checkbox) ·
 [Collapsible](#collapsible--zigzag-collapsible) ·
 [Dialog](#dialog--zigzag-dialog) · [Menu](#menu--zigzag-menu) ·
+[Pagination](#pagination--zigzag-pagination) ·
 [Pin Input](#pin-input--zigzag-pin-input) ·
 [Popover](#popover--zigzag-popover) ·
 [Progress](#progress--zigzag-progress) ·
@@ -281,6 +282,49 @@ A modal dialog. Zag handles the focus trap, scroll lock, and dismissal
 **Events:** emits `zigzag-dialog:change` — `detail` is `{ open }`.
 
 **Programmatic control:** `open()`, `close()`, `isOpen`.
+
+### Pagination — `zigzag-pagination`
+
+Page navigation. Unlike the other components, the page buttons are **dynamic** —
+Zag decides which page numbers and ellipses to show. You provide `<template>`s
+and Zigzag stamps them into the list as the page changes.
+
+```html
+<nav data-controller="zigzag-pagination" data-part="root"
+     data-zigzag-pagination-count-value="200"
+     data-zigzag-pagination-page-size-value="20">
+  <button data-part="prev-trigger" class="...">Prev</button>
+  <ul data-zigzag-pagination-target="list" class="flex gap-1">
+    <template data-zigzag-pagination-target="pageTemplate">
+      <li><button data-part="item"
+                  class="... data-[selected]:bg-indigo-600 data-[selected]:text-white"></button></li>
+    </template>
+    <template data-zigzag-pagination-target="ellipsisTemplate">
+      <li><span data-part="ellipsis" class="px-2">…</span></li>
+    </template>
+  </ul>
+  <button data-part="next-trigger" class="...">Next</button>
+</nav>
+```
+
+**Parts:** `root`, `prev-trigger`, `next-trigger`, `first-trigger`,
+`last-trigger`, `item`, `ellipsis`.
+
+**Targets:** `list` (where items render), `pageTemplate`, `ellipsisTemplate`.
+
+**Values (options):**
+
+| Attribute                                     | Type   | Default | Description                          |
+| --------------------------------------------- | ------ | ------- | ------------------------------------ |
+| `data-zigzag-pagination-count-value`          | Number | `0`     | Total number of items.               |
+| `data-zigzag-pagination-page-size-value`      | Number | `10`    | Items per page.                      |
+| `data-zigzag-pagination-page-value`           | Number | `1`     | Current page (also drives updates).  |
+| `data-zigzag-pagination-sibling-count-value`  | Number | `1`     | Page buttons shown around the current.|
+
+**Events:** emits `zigzag-pagination:change` — `detail` is `{ page, pageSize }`.
+
+**Programmatic control:** `page` (getter), `totalPages` (getter), `setPage(page)`,
+`next()`, `previous()`.
 
 ### Pin Input — `zigzag-pin-input`
 

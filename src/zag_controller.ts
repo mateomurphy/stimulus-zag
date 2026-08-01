@@ -117,6 +117,10 @@ export abstract class ZagController<Api = ZagApi> extends Controller<HTMLElement
     const api = this.connectApi(this.instance.service, normalizeProps)
     this.api = api
 
+    // Let subclasses sync any dynamic child elements (e.g. pagination's page
+    // buttons) before we spread props, so collection parts pick them up.
+    this.prepare(api)
+
     const parts = (this.constructor as typeof ZagController).parts as PartsMap<Api>
     for (const [name, config] of Object.entries(parts)) {
       const elements = this.findParts(name)
@@ -128,6 +132,13 @@ export abstract class ZagController<Api = ZagApi> extends Controller<HTMLElement
       }
     }
   }
+
+  /**
+   * Hook for subclasses to build or reconcile dynamic child elements before the
+   * base spreads props each render. Receives the freshly connected api. Default
+   * is a no-op; most components author their parts statically in HTML.
+   */
+  protected prepare(_api: Api): void {}
 
   /**
    * Find the elements for a given part. Matches `[data-part="<name>"]` within
