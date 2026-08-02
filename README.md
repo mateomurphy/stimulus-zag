@@ -36,7 +36,8 @@ else).
 [Tags Input](#tags-input--zigzag-tags-input) ·
 [Toast](#toast--zigzag-toast) ·
 [Toggle Group](#toggle-group--zigzag-toggle-group) ·
-[Tooltip](#tooltip--zigzag-tooltip). More follow the same pattern — see
+[Tooltip](#tooltip--zigzag-tooltip) ·
+[Tree View](#tree-view--zigzag-tree-view). More follow the same pattern — see
 [Adding a component](#adding-a-component).
 
 ## Installation
@@ -1175,6 +1176,49 @@ region.dispatchEvent(new CustomEvent("zigzag-toast:create", { detail: { title: "
 **Imperative API:** `create(options)`, `success(options)`, `error(options)`,
 `info(options)`, `warning(options)` (each returns the toast id), `dismiss(id?)`,
 and `count`. Options: `{ title, description, type, duration, id }`.
+
+### Tree View — `zigzag-tree-view`
+
+A file-tree style hierarchy, authored as nested markup. Each node is a `branch`
+(has children) or an `item` (leaf), carrying `data-value`; a branch's children
+live in its `branch-content`. Zigzag builds the Zag tree collection from the
+structure.
+
+```html
+<div data-controller="zigzag-tree-view" data-part="root">
+  <div data-part="tree">
+    <div data-part="branch" data-value="src">
+      <div data-part="branch-control">
+        <span data-part="branch-indicator">▸</span>
+        <span data-part="branch-text">src</span>
+      </div>
+      <div data-part="branch-content">
+        <div data-part="item" data-value="index"><span data-part="item-text">index.ts</span></div>
+      </div>
+    </div>
+    <div data-part="item" data-value="readme"><span data-part="item-text">README.md</span></div>
+  </div>
+</div>
+```
+
+**Parts:** `root`, `label`, `tree`, `branch`, `branch-control`,
+`branch-trigger`, `branch-content`, `branch-text`, `branch-indicator`,
+`branch-indent-guide`, `item`, `item-text`, `item-indicator`.
+
+**Values (options):**
+
+| Attribute                                     | Type    | Default    | Description                        |
+| --------------------------------------------- | ------- | ---------- | ---------------------------------- |
+| `data-zigzag-tree-view-expanded-value`        | Array   | `[]`       | Branch values expanded by default. |
+| `data-zigzag-tree-view-selected-value`        | Array   | `[]`       | Node values selected by default.   |
+| `data-zigzag-tree-view-selection-mode-value`  | String  | `"single"` | `"single"` or `"multiple"`.        |
+| `data-zigzag-tree-view-expand-on-click-value` | Boolean | `true`     | Expand a branch by clicking it.    |
+
+**Events:** emits `zigzag-tree-view:expanded-change` (`{ expandedValue }`) and
+`:selection-change` (`{ selectedValue }`).
+
+**Programmatic control:** `expanded` (getter), `selected` (getter),
+`expand(values?)`, `collapse(values?)`, `select(values)`.
 
 ### Toggle Group — `zigzag-toggle-group`
 
