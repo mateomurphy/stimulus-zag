@@ -29,6 +29,7 @@ else).
 [Pin Input](#pin-input--zigzag-pin-input) ·
 [Popover](#popover--zigzag-popover) ·
 [Progress](#progress--zigzag-progress) ·
+[QR Code](#qr-code--zigzag-qr-code) ·
 [Radio Group](#radio-group--zigzag-radio-group) ·
 [Rating Group](#rating-group--zigzag-rating-group) ·
 [Select](#select--zigzag-select) ·
@@ -744,6 +745,31 @@ app as work completes.
 
 **Programmatic control:** `value` (getter), `percent` (getter), `set(value)`
 (pass `null` for indeterminate).
+
+### QR Code — `zigzag-qr-code`
+
+Renders a QR code as SVG for any value.
+
+```html
+<div data-controller="zigzag-qr-code" data-part="root"
+     data-zigzag-qr-code-value-value="https://example.com" class="h-32 w-32">
+  <svg data-part="frame" class="h-full w-full"><path data-part="pattern" /></svg>
+  <div data-part="overlay"><img src="/logo.png" class="h-8 w-8" /></div>
+</div>
+```
+
+**Parts:** `root`, `frame`, `pattern`, `overlay`, `download-trigger`.
+
+**Values (options):**
+
+| Attribute                             | Type   | Default | Description                 |
+| ------------------------------------- | ------ | ------- | --------------------------- |
+| `data-zigzag-qr-code-value-value`     | String | `""`    | The value to encode.        |
+| `data-zigzag-qr-code-pixel-size-value`| Number | `10`    | Size of each QR module.     |
+
+**Events:** emits `zigzag-qr-code:change` — `detail` is `{ value }`.
+
+**Programmatic control:** `value` (getter), `setValue(value)`.
 
 ### Radio Group — `zigzag-radio-group`
 

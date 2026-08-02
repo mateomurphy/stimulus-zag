@@ -18,6 +18,7 @@ import { PaginationController } from "./controllers/pagination_controller"
 import { PinInputController } from "./controllers/pin_input_controller"
 import { PopoverController } from "./controllers/popover_controller"
 import { ProgressController } from "./controllers/progress_controller"
+import { QrCodeController } from "./controllers/qr_code_controller"
 import { RadioGroupController } from "./controllers/radio_group_controller"
 import { RatingGroupController } from "./controllers/rating_group_controller"
 import { SelectController } from "./controllers/select_controller"
@@ -62,6 +63,7 @@ export {
   PinInputController,
   PopoverController,
   ProgressController,
+  QrCodeController,
   RadioGroupController,
   RatingGroupController,
   SelectController,
@@ -100,6 +102,7 @@ export const controllers: Record<string, ControllerConstructor> = {
   "zigzag-pin-input": PinInputController,
   "zigzag-popover": PopoverController,
   "zigzag-progress": ProgressController,
+  "zigzag-qr-code": QrCodeController,
   "zigzag-radio-group": RadioGroupController,
   "zigzag-rating-group": RatingGroupController,
   "zigzag-select": SelectController,

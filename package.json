@@ -69,6 +69,7 @@
     "@zag-js/pin-input": "^1.43.0",
     "@zag-js/popover": "^1.43.0",
     "@zag-js/progress": "^1.43.0",
+    "@zag-js/qr-code": "^1.43.0",
     "@zag-js/radio-group": "^1.43.0",
     "@zag-js/rating-group": "^1.43.0",
     "@zag-js/select": "^1.43.0",
