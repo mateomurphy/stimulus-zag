@@ -38,6 +38,7 @@ else).
 [Splitter](#splitter--zigzag-splitter) ·
 [Switch](#switch--zigzag-switch) · [Tabs](#tabs--zigzag-tabs) ·
 [Tags Input](#tags-input--zigzag-tags-input) ·
+[Timer](#timer--zigzag-timer) ·
 [Toast](#toast--zigzag-toast) ·
 [Toggle Group](#toggle-group--zigzag-toggle-group) ·
 [Tooltip](#tooltip--zigzag-tooltip) ·
@@ -1261,6 +1262,44 @@ pagination) you provide a `<template>` and Zigzag stamps one out per value.
 
 **Programmatic control:** `value` (getter), `setValue(string[])`, `add(value)`,
 `clear()`.
+
+### Timer — `zigzag-timer`
+
+A timer / countdown. Segments carry `data-type` (`days`/`hours`/`minutes`/
+`seconds`); action triggers carry `data-action`.
+
+```html
+<div data-controller="zigzag-timer" data-part="root"
+     data-zigzag-timer-target-ms-value="60000"
+     data-zigzag-timer-countdown-value="true">
+  <div data-part="area">
+    <div data-part="item" data-type="minutes"><span data-part="item-value"></span></div>
+    <span data-part="separator">:</span>
+    <div data-part="item" data-type="seconds"><span data-part="item-value"></span></div>
+  </div>
+  <div data-part="control">
+    <button data-part="action-trigger" data-action="start">Start</button>
+    <button data-part="action-trigger" data-action="reset">Reset</button>
+  </div>
+</div>
+```
+
+**Parts:** `root`, `area`, `control`, `item`, `item-value`, `item-label`,
+`action-trigger`, `separator`.
+
+**Values (options):**
+
+| Attribute                             | Type    | Default | Description                       |
+| ------------------------------------- | ------- | ------- | --------------------------------- |
+| `data-zigzag-timer-start-ms-value`    | Number  | `0`     | Starting time in ms.              |
+| `data-zigzag-timer-target-ms-value`   | Number  | `0`     | Target time in ms (for countdown).|
+| `data-zigzag-timer-countdown-value`   | Boolean | `false` | Count down instead of up.         |
+| `data-zigzag-timer-interval-value`    | Number  | `1000`  | Tick interval (ms).               |
+| `data-zigzag-timer-auto-start-value`  | Boolean | `false` | Start automatically.              |
+
+**Events:** emits `zigzag-timer:tick` and `zigzag-timer:complete`.
+
+**Programmatic control:** `running` (getter), `start()`, `pause()`, `resume()`, `reset()`.
 
 ### Toast — `zigzag-toast`
 
