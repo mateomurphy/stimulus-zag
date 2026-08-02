@@ -4,6 +4,7 @@
  * it can react to VitePress's own light/dark theme variables.
  */
 .demo {
+  position: relative;
   margin: 16px 0;
   padding: 28px 24px;
   border: 1px solid var(--vp-c-divider);
@@ -11,6 +12,48 @@
   background:
     linear-gradient(var(--vp-c-bg-soft), var(--vp-c-bg-soft)) padding-box,
     repeating-conic-gradient(var(--vp-c-bg-alt) 0% 25%, transparent 0% 50%) 0 / 16px 16px;
+}
+
+/* Copy-markup button, top-right of each demo card. */
+.demo-copy {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--vp-c-text-2);
+  background: var(--vp-c-bg);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 6px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.demo:hover .demo-copy,
+.demo-copy:focus-visible {
+  opacity: 1;
+}
+
+.demo-copy:hover {
+  color: var(--vp-c-text-1);
+  border-color: var(--vp-c-brand-1);
+}
+
+.demo-copy[data-copied="true"] {
+  opacity: 1;
+  color: var(--vp-c-brand-1);
+  border-color: var(--vp-c-brand-1);
+}
+
+/* Keep the button visible on touch devices, which have no hover. */
+@media (hover: none) {
+  .demo-copy {
+    opacity: 1;
+  }
 }
 
 /* The demos are authored with light-surface Tailwind classes (bg-white, etc.),
