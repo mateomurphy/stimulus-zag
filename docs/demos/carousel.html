@@ -1,0 +1,17 @@
+<div data-controller="zag-carousel" data-part="root" data-zag-carousel-loop-value="true" class="max-w-md space-y-3">
+          <div class="relative">
+            <div data-part="item-group" class="flex overflow-hidden rounded-lg">
+              <div data-part="item" class="grid h-40 min-w-full place-items-center bg-indigo-500 text-2xl font-bold text-white">Slide 1</div>
+              <div data-part="item" class="grid h-40 min-w-full place-items-center bg-emerald-500 text-2xl font-bold text-white">Slide 2</div>
+              <div data-part="item" class="grid h-40 min-w-full place-items-center bg-amber-500 text-2xl font-bold text-white">Slide 3</div>
+            </div>
+            <div data-part="control" class="pointer-events-none absolute inset-0 flex items-center justify-between px-2">
+              <button data-part="prev-trigger" class="pointer-events-auto grid h-8 w-8 place-items-center rounded-full bg-white/80 shadow hover:bg-white">‹</button>
+              <button data-part="next-trigger" class="pointer-events-auto grid h-8 w-8 place-items-center rounded-full bg-white/80 shadow hover:bg-white">›</button>
+            </div>
+          </div>
+          <div data-part="indicator-group" data-zag-carousel-target="indicators" class="flex justify-center gap-2"></div>
+          <template data-zag-carousel-target="indicatorTemplate">
+            <button data-part="indicator" class="h-2 w-2 rounded-full bg-slate-300 data-[current]:bg-indigo-600"></button>
+          </template>
+        </div>

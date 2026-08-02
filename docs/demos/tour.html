@@ -1,0 +1,36 @@
+<div class="flex items-center gap-3">
+  <button
+    id="tour-target-save"
+    class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-900"
+  >
+    Save
+  </button>
+  <button
+    data-demo-tour-start
+    id="tour-target-start"
+    class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700"
+  >
+    Start the tour
+  </button>
+</div>
+
+<div
+  data-controller="zag-tour"
+  data-zag-tour-steps-value='[
+    {"id":"s1","target":"#tour-target-save","title":"Save your work","description":"Everything you do is saved here."},
+    {"id":"s2","target":"#tour-target-start","title":"Replay anytime","description":"Start this tour again whenever you like."}
+  ]'
+>
+  <div data-part="backdrop" hidden class="fixed inset-0 z-40 bg-slate-900/40"></div>
+  <div data-part="positioner" class="z-50 [--tour-z-index:50]">
+    <div data-part="content" hidden class="w-64 space-y-2 rounded-lg bg-white p-4 shadow-xl">
+      <p data-part="title" class="text-sm font-semibold text-slate-900"></p>
+      <p data-part="description" class="text-sm text-slate-600"></p>
+      <p data-part="progress-text" class="text-xs text-slate-400"></p>
+      <div class="flex justify-end gap-2 pt-1">
+        <button data-part="action-trigger" data-action="prev" class="rounded border border-slate-300 px-2 py-1 text-xs text-slate-900">Back</button>
+        <button data-part="action-trigger" data-action="next" class="rounded bg-indigo-600 px-2 py-1 text-xs text-white">Next</button>
+      </div>
+    </div>
+  </div>
+</div>
