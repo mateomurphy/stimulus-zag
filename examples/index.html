@@ -138,11 +138,11 @@
             >▾</span>
           </button>
 
-          <div data-part="positioner" class="z-50">
+          <div data-part="positioner">
             <div
               data-part="content"
               hidden
-              class="min-w-44 rounded-lg border border-slate-200 bg-white p-1 shadow-lg focus:outline-none"
+              class="z-50 min-w-44 rounded-lg border border-slate-200 bg-white p-1 shadow-lg focus:outline-none"
             >
               <button
                 data-part="item"
@@ -285,9 +285,9 @@
           <div
             data-part="backdrop"
             hidden
-            class="fixed inset-0 bg-slate-900/50 transition-opacity"
+            class="fixed inset-0 z-50 bg-slate-900/50 transition-opacity"
           ></div>
-          <div data-part="positioner" hidden class="fixed inset-0 grid place-items-center p-4">
+          <div data-part="positioner" hidden class="fixed inset-0 z-50 grid place-items-center p-4">
             <div
               data-part="content"
               hidden
@@ -535,8 +535,8 @@
             <span class="h-5 w-5 rounded border border-slate-300" style="background: var(--value, #6366f1)"></span>
             <span data-part="value-text"></span>
           </button>
-          <div data-part="positioner" class="z-50">
-            <div data-part="content" hidden class="mt-1 w-56 space-y-3 rounded-lg border border-slate-200 bg-white p-3 shadow-lg">
+          <div data-part="positioner">
+            <div data-part="content" hidden class="z-50 mt-1 w-56 space-y-3 rounded-lg border border-slate-200 bg-white p-3 shadow-lg">
               <div data-part="area" class="relative h-40 w-full rounded">
                 <div data-part="area-background" class="absolute inset-0 rounded"></div>
                 <div data-part="area-thumb" class="absolute h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow"></div>
@@ -561,8 +561,8 @@
             <input data-part="input" placeholder="YYYY-MM-DD" class="rounded-l-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-200" />
             <button data-part="trigger" class="rounded-r-lg border border-l-0 border-slate-300 bg-white px-3 hover:bg-slate-50" aria-label="Open calendar">📅</button>
           </div>
-          <div data-part="positioner" class="z-50">
-            <div data-part="content" hidden class="mt-1 rounded-lg border border-slate-200 bg-white p-3 shadow-lg">
+          <div data-part="positioner">
+            <div data-part="content" hidden class="z-50 mt-1 rounded-lg border border-slate-200 bg-white p-3 shadow-lg">
               <div data-part="view-control" class="mb-2 flex items-center justify-between">
                 <button data-part="prev-trigger" class="rounded px-2 py-1 hover:bg-slate-100" aria-label="Previous month">‹</button>
                 <button data-part="view-trigger" class="rounded px-2 py-1 text-sm font-medium hover:bg-slate-100"><span data-part="range-text"></span></button>
@@ -595,8 +595,8 @@
             <input data-part="input" placeholder="Type to filter…" class="w-full rounded-l-lg px-3 py-2 text-sm focus:outline-none" />
             <button data-part="trigger" class="px-2 text-slate-400" aria-label="Toggle">▾</button>
           </div>
-          <div data-part="positioner" class="z-50">
-            <ul data-part="content" hidden class="max-h-60 w-[var(--reference-width)] overflow-auto rounded-lg border border-slate-200 bg-white p-1 shadow-lg focus:outline-none">
+          <div data-part="positioner">
+            <ul data-part="content" hidden class="z-50 max-h-60 w-[var(--reference-width)] overflow-auto rounded-lg border border-slate-200 bg-white p-1 shadow-lg focus:outline-none">
               <li data-part="item" data-value="apple" class="cursor-pointer rounded-md px-3 py-2 text-sm data-[highlighted]:bg-indigo-500 data-[highlighted]:text-white"><span data-part="item-text">Apple</span></li>
               <li data-part="item" data-value="banana" class="cursor-pointer rounded-md px-3 py-2 text-sm data-[highlighted]:bg-indigo-500 data-[highlighted]:text-white"><span data-part="item-text">Banana</span></li>
               <li data-part="item" data-value="cherry" class="cursor-pointer rounded-md px-3 py-2 text-sm data-[highlighted]:bg-indigo-500 data-[highlighted]:text-white"><span data-part="item-text">Cherry</span></li>
@@ -624,11 +624,11 @@
             <span data-part="value-text" class="text-slate-700">Pick a fruit</span>
             <span data-part="indicator" class="text-slate-400 transition-transform data-[state=open]:rotate-180">▾</span>
           </button>
-          <div data-part="positioner" class="z-50">
+          <div data-part="positioner">
             <ul
               data-part="content"
               hidden
-              class="max-h-60 w-[var(--reference-width)] overflow-auto rounded-lg border border-slate-200 bg-white p-1 shadow-lg focus:outline-none"
+              class="z-50 max-h-60 w-[var(--reference-width)] overflow-auto rounded-lg border border-slate-200 bg-white p-1 shadow-lg focus:outline-none"
             >
               <li data-part="item" data-value="apple" class="flex cursor-pointer items-center justify-between rounded-md px-3 py-2 text-sm data-[highlighted]:bg-indigo-500 data-[highlighted]:text-white">
                 <span data-part="item-text">Apple</span>
@@ -775,11 +775,11 @@
           >
             Shipping details
           </button>
-          <div data-part="positioner" class="z-50">
+          <div data-part="positioner">
             <div
               data-part="content"
               hidden
-              class="w-64 rounded-lg border border-slate-200 bg-white p-4 shadow-lg focus:outline-none"
+              class="z-50 w-64 rounded-lg border border-slate-200 bg-white p-4 shadow-lg focus:outline-none"
             >
               <div class="flex items-start justify-between">
                 <h3 data-part="title" class="text-sm font-semibold">Shipping</h3>
@@ -880,8 +880,8 @@
             <input data-part="input" placeholder="HH:MM" class="rounded-l-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-200" />
             <button data-part="trigger" class="rounded-r-lg border border-l-0 border-slate-300 bg-white px-3 hover:bg-slate-50" aria-label="Open time picker">🕐</button>
           </div>
-          <div data-part="positioner" class="z-50">
-            <div data-part="content" hidden class="mt-1 flex h-48 gap-1 overflow-hidden rounded-lg border border-slate-200 bg-white p-1 shadow-lg">
+          <div data-part="positioner">
+            <div data-part="content" hidden class="z-50 mt-1 flex h-48 gap-1 overflow-hidden rounded-lg border border-slate-200 bg-white p-1 shadow-lg">
               <div data-part="column" data-unit="hour" class="flex flex-col gap-0.5 overflow-y-auto"></div>
               <div data-part="column" data-unit="minute" class="flex flex-col gap-0.5 overflow-y-auto"></div>
               <div data-part="column" data-unit="period" class="flex flex-col gap-0.5"></div>
@@ -1024,7 +1024,7 @@
           data-zag-tour-steps-value='[{"id":"s1","target":"#toast-success","title":"Notifications","description":"Trigger a toast from here."},{"id":"s2","target":"#start-tour","title":"Tours","description":"And replay this tour anytime."}]'
         >
           <div data-part="backdrop" hidden class="fixed inset-0 z-40 bg-slate-900/40"></div>
-          <div data-part="positioner" class="z-50">
+          <div data-part="positioner" class="z-50 [--tour-z-index:50]">
             <div data-part="content" hidden class="w-64 space-y-2 rounded-lg bg-white p-4 shadow-xl">
               <p data-part="title" class="text-sm font-semibold"></p>
               <p data-part="description" class="text-sm text-slate-600"></p>
@@ -1093,8 +1093,8 @@
 
         <span data-controller="zag-hover-card" data-zag-hover-card-open-delay-value="200" class="relative inline-block">
           <a data-part="trigger" href="#" class="font-medium text-indigo-600 underline">@ada</a>
-          <div data-part="positioner" class="z-50">
-            <div data-part="content" hidden class="w-64 rounded-lg border border-slate-200 bg-white p-4 shadow-lg">
+          <div data-part="positioner">
+            <div data-part="content" hidden class="z-50 w-64 rounded-lg border border-slate-200 bg-white p-4 shadow-lg">
               <div class="flex items-center gap-3">
                 <span class="grid h-10 w-10 place-items-center rounded-full bg-indigo-100 font-semibold text-indigo-700">AL</span>
                 <div>
@@ -1122,11 +1122,11 @@
           >
             Hover or focus me
           </button>
-          <div data-part="positioner" class="z-50">
+          <div data-part="positioner">
             <div
               data-part="content"
               hidden
-              class="rounded bg-slate-900 px-2 py-1 text-xs font-medium text-white shadow"
+              class="z-50 rounded bg-slate-900 px-2 py-1 text-xs font-medium text-white shadow"
             >
               Saves your changes (⌘S)
             </div>

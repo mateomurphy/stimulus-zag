@@ -12,7 +12,7 @@ type MenuApi = menu.Api
  *     Options <span data-part="indicator">▾</span>
  *   </button>
  *   <div data-part="positioner">
- *     <div data-part="content" class="...">
+ *     <div data-part="content" hidden class="z-50 ...">
  *       <button data-part="item" data-value="edit"   class="...">Edit</button>
  *       <button data-part="item" data-value="dup"    class="...">Duplicate</button>
  *       <hr    data-part="separator" class="..." />

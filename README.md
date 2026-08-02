@@ -381,8 +381,8 @@ and swatches. Channel parts read `data-channel` (on the part or a containing
 <div data-controller="zag-color-picker" data-part="root"
      data-zag-color-picker-value-value="#6366f1">
   <button data-part="trigger"><span data-part="value-text"></span></button>
-  <div data-part="positioner" class="z-50">
-    <div data-part="content" hidden class="rounded-lg border bg-white p-3 shadow-lg">
+  <div data-part="positioner">
+    <div data-part="content" hidden class="z-50 rounded-lg border bg-white p-3 shadow-lg">
       <div data-part="area" class="relative h-40 w-full rounded">
         <div data-part="area-background" class="absolute inset-0 rounded"></div>
         <div data-part="area-thumb" class="h-3 w-3 rounded-full ring-2 ring-white"></div>
@@ -437,8 +437,8 @@ client-side as you type (case-insensitive label match), hiding non-matches.
     <input data-part="input" class="..." />
     <button data-part="trigger">▾</button>
   </div>
-  <div data-part="positioner" class="z-50">
-    <ul data-part="content" hidden class="...">
+  <div data-part="positioner">
+    <ul data-part="content" hidden class="z-50 ...">
       <li data-part="item" data-value="apple" class="... data-[highlighted]:bg-indigo-500">
         <span data-part="item-text">Apple</span>
       </li>
@@ -487,8 +487,8 @@ the month from Zag's calendar model and re-applies today/selected/disabled state
     <input data-part="input" />
     <button data-part="trigger">📅</button>
   </div>
-  <div data-part="positioner" class="z-50">
-    <div data-part="content" hidden class="rounded-lg border bg-white p-3 shadow-lg">
+  <div data-part="positioner">
+    <div data-part="content" hidden class="z-50 rounded-lg border bg-white p-3 shadow-lg">
       <div data-part="view-control" class="flex items-center justify-between">
         <button data-part="prev-trigger">‹</button>
         <button data-part="view-trigger"><span data-part="range-text"></span></button>
@@ -555,8 +555,8 @@ A modal dialog. Zag handles the focus trap, scroll lock, and dismissal
   <button data-part="trigger" class="...">Delete account</button>
 
   <!-- `hidden` keeps the dialog shut before the controller connects. -->
-  <div data-part="backdrop" hidden class="fixed inset-0 bg-black/50"></div>
-  <div data-part="positioner" hidden class="fixed inset-0 grid place-items-center p-4">
+  <div data-part="backdrop" hidden class="fixed inset-0 z-50 bg-black/50"></div>
+  <div data-part="positioner" hidden class="fixed inset-0 z-50 grid place-items-center p-4">
     <div data-part="content" hidden
          class="w-full max-w-md rounded-xl bg-white p-6 shadow-xl">
       <h2 data-part="title" class="text-lg font-semibold">Are you sure?</h2>
@@ -726,8 +726,8 @@ that a tooltip can't hold.
 ```html
 <div data-controller="zag-popover">
   <button data-part="trigger" class="...">Details</button>
-  <div data-part="positioner" class="z-50">
-    <div data-part="content" hidden class="rounded-lg border bg-white p-4 shadow-lg">
+  <div data-part="positioner">
+    <div data-part="content" hidden class="z-50 rounded-lg border bg-white p-4 shadow-lg">
       <h3 data-part="title" class="font-semibold">Shipping</h3>
       <p data-part="description" class="mt-1 text-sm text-slate-600">Ships in 1–2 days.</p>
       <button data-part="close-trigger" class="...">×</button>
@@ -903,8 +903,8 @@ hidden select.
     <span data-part="value-text">Pick one</span>
     <span data-part="indicator">▾</span>
   </button>
-  <div data-part="positioner" class="z-50">
-    <ul data-part="content" hidden class="...">
+  <div data-part="positioner">
+    <ul data-part="content" hidden class="z-50 ...">
       <li data-part="item" data-value="apple" class="... data-[highlighted]:bg-indigo-500">
         <span data-part="item-text">Apple</span>
         <span data-part="item-indicator">✓</span>
@@ -1183,8 +1183,8 @@ hovercards), with open/close delays.
 ```html
 <span data-controller="zag-hover-card" class="relative inline-block">
   <a data-part="trigger" href="/users/ada">@ada</a>
-  <div data-part="positioner" class="z-50">
-    <div data-part="content" hidden class="rounded-lg border bg-white p-4 shadow-lg">
+  <div data-part="positioner">
+    <div data-part="content" hidden class="z-50 rounded-lg border bg-white p-4 shadow-lg">
       …profile preview…
     </div>
   </div>
@@ -1220,9 +1220,9 @@ A dropdown menu with full keyboard support, typeahead, and positioning.
     <span data-part="indicator" class="data-[state=open]:rotate-180">▾</span>
   </button>
 
-  <div data-part="positioner" class="z-50">
+  <div data-part="positioner">
     <div data-part="content" hidden
-         class="rounded-lg border bg-white p-1 shadow-lg">
+         class="z-50 rounded-lg border bg-white p-1 shadow-lg">
       <button data-part="item" data-value="edit"
               class="data-[highlighted]:bg-indigo-500 data-[highlighted]:text-white">Edit</button>
       <button data-part="item" data-value="duplicate">Duplicate</button>
@@ -1319,7 +1319,7 @@ so you mark each column with `data-unit` and provide a cell `<template>`.
     <button data-part="trigger">🕐</button>
   </div>
   <div data-part="positioner">
-    <div data-part="content" hidden class="flex">
+    <div data-part="content" hidden class="z-50 flex">
       <div data-part="column" data-unit="hour"></div>
       <div data-part="column" data-unit="minute"></div>
       <div data-part="column" data-unit="period"></div>
@@ -1454,9 +1454,9 @@ target in turn.
        {"id":"s1","target":"#save","title":"Save","description":"Save your work here."},
        {"id":"s2","target":"#share","title":"Share","description":"Share with your team."}
      ]'>
-  <div data-part="backdrop" hidden class="fixed inset-0 bg-black/50"></div>
+  <div data-part="backdrop" hidden class="fixed inset-0 z-40 bg-black/50"></div>
   <div data-part="spotlight"></div>
-  <div data-part="positioner">
+  <div data-part="positioner" class="[--tour-z-index:50]">
     <div data-part="content" hidden class="rounded-lg bg-white p-4 shadow-xl">
       <p data-part="title" class="font-semibold"></p>
       <p data-part="description" class="text-sm"></p>
@@ -1570,9 +1570,9 @@ A tooltip that appears on hover/focus after a delay.
 ```html
 <span data-controller="zag-tooltip" class="relative inline-block">
   <button data-part="trigger" class="...">Save</button>
-  <div data-part="positioner" class="z-50">
+  <div data-part="positioner">
     <div data-part="content" hidden
-         class="rounded bg-slate-900 px-2 py-1 text-xs text-white">
+         class="z-50 rounded bg-slate-900 px-2 py-1 text-xs text-white">
       Saves your changes (⌘S)
     </div>
   </div>
@@ -1641,6 +1641,32 @@ your CSS:
   display: none !important;
 }
 ```
+
+### Stack popups with `z-*` on the content, not the positioner
+
+Every floating component — menu, select, combobox, popover, tooltip, hover card,
+and the three pickers — positions itself with Zag's popper, which writes an
+**inline** `z-index: var(--z-index)` onto the positioner. Inline wins, so a
+`z-50` class on the positioner never applies; worse, `--z-index` resolves to
+`auto` unless something defines it, and the popup then paints in document order
+— underneath any control further down the page.
+
+Zag fills that variable in for you by copying the **content's** computed
+`z-index` up to the positioner. So put the class on the content:
+
+```html
+<div data-part="positioner">
+  <div data-part="content" hidden class="z-50 rounded-lg border bg-white shadow-lg">…</div>
+</div>
+```
+
+Two components sit outside that rule:
+
+- **Dialog** — Zag sets no `z-index` on its backdrop or positioner, so style
+  those directly (`class="fixed inset-0 z-50 …"`).
+- **Tour** — its positioner derives `--z-index` from
+  `calc(var(--tour-layer) + var(--tour-z-index))`, so define the base layer:
+  `class="[--tour-z-index:50]"`.
 
 See [`examples/index.html`](examples/index.html) for a complete, styled page.
 Run it with:

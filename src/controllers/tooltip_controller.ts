@@ -10,7 +10,7 @@ type TooltipApi = tooltip.Api
  * <span data-controller="zag-tooltip" class="relative inline-block">
  *   <button data-part="trigger" class="...">Hover me</button>
  *   <div data-part="positioner">
- *     <div data-part="content" hidden class="...">Helpful hint</div>
+ *     <div data-part="content" hidden class="z-50 ...">Helpful hint</div>
  *   </div>
  * </span>
  * ```

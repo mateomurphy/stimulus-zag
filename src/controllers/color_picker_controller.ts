@@ -16,7 +16,7 @@ type ColorPickerApi = colorPicker.Api
  *      data-zag-color-picker-value-value="#6366f1">
  *   <button data-part="trigger"><span data-part="value-text"></span></button>
  *   <div data-part="positioner">
- *     <div data-part="content" hidden>
+ *     <div data-part="content" hidden class="z-50">
  *       <div data-part="area"><div data-part="area-background"></div><div data-part="area-thumb"></div></div>
  *       <div data-part="channel-slider" data-channel="hue">
  *         <div data-part="channel-slider-track"></div>

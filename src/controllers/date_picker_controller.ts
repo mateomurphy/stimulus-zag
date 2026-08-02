@@ -18,7 +18,7 @@ type DatePickerApi = datePicker.Api
  *     <button data-part="trigger">📅</button>
  *   </div>
  *   <div data-part="positioner">
- *     <div data-part="content" hidden>
+ *     <div data-part="content" hidden class="z-50">
  *       <div data-part="view-control">
  *         <button data-part="prev-trigger">‹</button>
  *         <button data-part="view-trigger"><span data-part="range-text"></span></button>

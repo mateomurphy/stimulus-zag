@@ -24,7 +24,7 @@ interface StepConfig {
  *      ]'>
  *   <div data-part="backdrop"></div>
  *   <div data-part="spotlight"></div>
- *   <div data-part="positioner">
+ *   <div data-part="positioner" class="[--tour-z-index:50]">
  *     <div data-part="content">
  *       <p data-part="title"></p>
  *       <p data-part="description"></p>

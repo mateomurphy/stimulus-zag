@@ -25,7 +25,7 @@ interface Option {
  *     <span data-part="indicator">▾</span>
  *   </button>
  *   <div data-part="positioner">
- *     <ul data-part="content">
+ *     <ul data-part="content" hidden class="z-50">
  *       <li data-part="item" data-value="apple">
  *         <span data-part="item-text">Apple</span>
  *         <span data-part="item-indicator">✓</span>

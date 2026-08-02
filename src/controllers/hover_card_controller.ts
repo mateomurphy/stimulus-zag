@@ -11,7 +11,7 @@ type HoverCardApi = hoverCard.Api
  * <span data-controller="zag-hover-card" class="relative inline-block">
  *   <a data-part="trigger" href="/users/ada">@ada</a>
  *   <div data-part="positioner">
- *     <div data-part="content" hidden class="...">…profile…</div>
+ *     <div data-part="content" hidden class="z-50 ...">…profile…</div>
  *   </div>
  * </span>
  * ```
