@@ -9,9 +9,13 @@ type TimerApi = timer.Api
  * Time segments carry `data-type` (`days`/`hours`/`minutes`/`seconds`); action
  * triggers carry `data-action` (`start`/`pause`/`resume`/`reset`).
  *
+ * A countdown runs from `start-ms` down to `target-ms` (0 by default), so a
+ * one-minute countdown sets `start-ms`, not `target-ms` — leave `start-ms` at 0
+ * and it has already reached its target and completes on the first tick.
+ *
  * ```html
  * <div data-controller="zag-timer" data-part="root"
- *      data-zag-timer-target-ms-value="60000"
+ *      data-zag-timer-start-ms-value="60000"
  *      data-zag-timer-countdown-value="true">
  *   <div data-part="area">
  *     <div data-part="item" data-type="minutes"><span data-part="item-value"></span></div>

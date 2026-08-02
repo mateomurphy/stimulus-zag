@@ -1366,9 +1366,13 @@ so you mark each column with `data-unit` and provide a cell `<template>`.
 A timer / countdown. Segments carry `data-type` (`days`/`hours`/`minutes`/
 `seconds`); action triggers carry `data-action`.
 
+A countdown runs from `start-ms` **down to** `target-ms` (0 by default), so a
+one-minute countdown sets `start-ms`. Leaving `start-ms` at 0 means the timer has
+already reached its target and completes on the first tick.
+
 ```html
 <div data-controller="zag-timer" data-part="root"
-     data-zag-timer-target-ms-value="60000"
+     data-zag-timer-start-ms-value="60000"
      data-zag-timer-countdown-value="true">
   <div data-part="area">
     <div data-part="item" data-type="minutes"><span data-part="item-value"></span></div>
@@ -1389,8 +1393,8 @@ A timer / countdown. Segments carry `data-type` (`days`/`hours`/`minutes`/
 
 | Attribute                             | Type    | Default | Description                       |
 | ------------------------------------- | ------- | ------- | --------------------------------- |
-| `data-zag-timer-start-ms-value`    | Number  | `0`     | Starting time in ms.              |
-| `data-zag-timer-target-ms-value`   | Number  | `0`     | Target time in ms (for countdown).|
+| `data-zag-timer-start-ms-value`    | Number  | `0`     | Time to start from, in ms. A countdown counts down from this. |
+| `data-zag-timer-target-ms-value`   | Number  | `0`     | Time to stop at, in ms.           |
 | `data-zag-timer-countdown-value`   | Boolean | `false` | Count down instead of up.         |
 | `data-zag-timer-interval-value`    | Number  | `1000`  | Tick interval (ms).               |
 | `data-zag-timer-auto-start-value`  | Boolean | `false` | Start automatically.              |
