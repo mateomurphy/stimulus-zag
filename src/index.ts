@@ -10,6 +10,7 @@ import { ComboboxController } from "./controllers/combobox_controller"
 import { DatePickerController } from "./controllers/date_picker_controller"
 import { DialogController } from "./controllers/dialog_controller"
 import { EditableController } from "./controllers/editable_controller"
+import { FileUploadController } from "./controllers/file_upload_controller"
 import { HoverCardController } from "./controllers/hover_card_controller"
 import { MenuController } from "./controllers/menu_controller"
 import { NumberInputController } from "./controllers/number_input_controller"
@@ -53,6 +54,7 @@ export {
   DatePickerController,
   DialogController,
   EditableController,
+  FileUploadController,
   HoverCardController,
   MenuController,
   NumberInputController,
@@ -90,6 +92,7 @@ export const controllers: Record<string, ControllerConstructor> = {
   "zigzag-date-picker": DatePickerController,
   "zigzag-dialog": DialogController,
   "zigzag-editable": EditableController,
+  "zigzag-file-upload": FileUploadController,
   "zigzag-hover-card": HoverCardController,
   "zigzag-menu": MenuController,
   "zigzag-number-input": NumberInputController,

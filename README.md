@@ -22,6 +22,7 @@ else).
 [Date Picker](#date-picker--zigzag-date-picker) ·
 [Dialog](#dialog--zigzag-dialog) ·
 [Editable](#editable--zigzag-editable) ·
+[File Upload](#file-upload--zigzag-file-upload) ·
 [Hover Card](#hover-card--zigzag-hover-card) · [Menu](#menu--zigzag-menu) ·
 [Number Input](#number-input--zigzag-number-input) ·
 [Pagination](#pagination--zigzag-pagination) ·
@@ -1023,6 +1024,50 @@ submit/cancel.
 
 **Programmatic control:** `value` (getter), `editing` (getter), `setValue(v)`,
 `edit()`, `submit()`, `cancel()`.
+
+### File Upload — `zigzag-file-upload`
+
+Drag-and-drop file upload. The accepted-file list is dynamic, so you provide an
+`<template>` for one item and Zigzag stamps one out per file.
+
+```html
+<div data-controller="zigzag-file-upload" data-part="root"
+     data-zigzag-file-upload-max-files-value="5"
+     data-zigzag-file-upload-accept-value="image/*">
+  <div data-part="dropzone">Drop files here</div>
+  <button data-part="trigger">Choose files</button>
+  <input data-part="hidden-input" />
+  <ul data-part="item-group"></ul>
+  <template data-zigzag-file-upload-target="itemTemplate">
+    <li data-part="item">
+      <span data-part="item-name"></span>
+      <span data-part="item-size-text"></span>
+      <button data-part="item-delete-trigger">×</button>
+    </li>
+  </template>
+</div>
+```
+
+**Parts:** `root`, `label`, `dropzone`, `trigger`, `clear-trigger`,
+`hidden-input`, `item-group`, `item`, `item-name`, `item-size-text`,
+`item-preview`, `item-delete-trigger`.
+
+**Values (options):**
+
+| Attribute                                      | Type    | Default | Description                        |
+| ---------------------------------------------- | ------- | ------- | ---------------------------------- |
+| `data-zigzag-file-upload-accept-value`         | String  | `""`    | Accepted MIME types / extensions.  |
+| `data-zigzag-file-upload-max-files-value`      | Number  | `1`     | Maximum number of files.           |
+| `data-zigzag-file-upload-max-file-size-value`  | Number  | `0`     | Max file size in bytes (0 = none). |
+| `data-zigzag-file-upload-directory-value`      | Boolean | `false` | Allow directory selection.         |
+| `data-zigzag-file-upload-name-value`           | String  | `""`    | `name` for form submission.        |
+| `data-zigzag-file-upload-disabled-value`       | Boolean | `false` | Disable uploads.                   |
+| `data-zigzag-file-upload-required-value`       | Boolean | `false` | Mark required.                     |
+
+**Events:** emits `zigzag-file-upload:change` (`{ acceptedFiles, rejectedFiles }`)
+and `:reject`.
+
+**Programmatic control:** `files` (getter), `setFiles(File[])`, `clear()`, `open()`.
 
 ### Hover Card — `zigzag-hover-card`
 
