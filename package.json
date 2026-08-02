@@ -1,0 +1,99 @@
+{
+  "name": "stimulus-zag",
+  "version": "0.1.0",
+  "description": "Headless, accessible UI components for Rails + Stimulus, powered by Zag.js. Bring your own Tailwind styles.",
+  "keywords": [
+    "stimulus",
+    "zag",
+    "zag-js",
+    "rails",
+    "hotwire",
+    "tailwind",
+    "headless",
+    "accessible",
+    "ui-components"
+  ],
+  "license": "MIT",
+  "author": "",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mateomurphy/stimulus-zag.git"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "module": "./dist/index.js",
+  "main": "./dist/index.cjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "@hotwired/stimulus": ">=3"
+  },
+  "dependencies": {
+    "@internationalized/date": "^3.12.3",
+    "@zag-js/accordion": "^1.43.0",
+    "@zag-js/angle-slider": "^1.43.0",
+    "@zag-js/avatar": "^1.43.0",
+    "@zag-js/carousel": "^1.43.0",
+    "@zag-js/checkbox": "^1.43.0",
+    "@zag-js/clipboard": "^1.43.0",
+    "@zag-js/collapsible": "^1.43.0",
+    "@zag-js/color-picker": "^1.43.0",
+    "@zag-js/combobox": "^1.43.0",
+    "@zag-js/core": "^1.43.0",
+    "@zag-js/date-picker": "^1.43.0",
+    "@zag-js/dialog": "^1.43.0",
+    "@zag-js/editable": "^1.43.0",
+    "@zag-js/file-upload": "^1.43.0",
+    "@zag-js/hover-card": "^1.43.0",
+    "@zag-js/menu": "^1.43.0",
+    "@zag-js/number-input": "^1.43.0",
+    "@zag-js/pagination": "^1.43.0",
+    "@zag-js/pin-input": "^1.43.0",
+    "@zag-js/popover": "^1.43.0",
+    "@zag-js/progress": "^1.43.0",
+    "@zag-js/qr-code": "^1.43.0",
+    "@zag-js/radio-group": "^1.43.0",
+    "@zag-js/rating-group": "^1.43.0",
+    "@zag-js/select": "^1.43.0",
+    "@zag-js/signature-pad": "^1.43.0",
+    "@zag-js/slider": "^1.43.0",
+    "@zag-js/splitter": "^1.43.0",
+    "@zag-js/switch": "^1.43.0",
+    "@zag-js/tabs": "^1.43.0",
+    "@zag-js/tags-input": "^1.43.0",
+    "@zag-js/time-picker": "^1.22.1",
+    "@zag-js/timer": "^1.43.0",
+    "@zag-js/toast": "^1.43.0",
+    "@zag-js/toggle-group": "^1.43.0",
+    "@zag-js/tooltip": "^1.43.0",
+    "@zag-js/tour": "^1.43.0",
+    "@zag-js/tree-view": "^1.43.0",
+    "@zag-js/vanilla": "^1.43.0"
+  },
+  "devDependencies": {
+    "@hotwired/stimulus": "^3.2.2",
+    "happy-dom": "^20.11.1",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.10"
+  }
+}
