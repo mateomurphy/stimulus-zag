@@ -1,5 +1,23 @@
 @tailwind base;
 @tailwind components;
+
+/*
+ * Tailwind's `border` / `divide-*` utilities only set a border *width*;
+ * preflight is what normally sets `border-style: solid` globally. Preflight is
+ * disabled here so it doesn't reset the VitePress theme, so without this a
+ * `border` renders nothing (a `none` style forces the computed width to 0).
+ * Restore just that reset, scoped to the demo previews and placed before
+ * `@tailwind utilities` so the width utilities still win — matching how the
+ * demos look in a real Tailwind app.
+ */
+.demo-preview *,
+.demo-preview ::before,
+.demo-preview ::after {
+  border-width: 0;
+  border-style: solid;
+  border-color: #e2e8f0;
+}
+
 @tailwind utilities;
 
 /*
