@@ -36,6 +36,22 @@ stimulus-zag is distributed as an npm package, so it works with any modern Rails
 setup that bundles JavaScript — `jsbundling-rails` (esbuild/rollup), `vite_rails`,
 Webpacker, etc. `@hotwired/stimulus` is a peer dependency.
 
+**Using importmap-rails?** Add the companion gem instead — it ships a
+self-contained bundle so you don't have to pin every `@zag-js/*` package:
+
+```ruby
+# Gemfile
+gem "stimulus-zag"
+```
+
+```sh
+bundle install
+bin/rails generate stimulus_zag:install
+```
+
+See the [Rails guide](https://mateomurphy.github.io/stimulus-zag/guide/rails) for
+details.
+
 ## Setup
 
 Register the controllers on your Stimulus application:
