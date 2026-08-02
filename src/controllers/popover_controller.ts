@@ -10,7 +10,7 @@ type PopoverApi = popover.Api
  * <div data-controller="zag-popover">
  *   <button data-part="trigger" class="...">Details</button>
  *   <div data-part="positioner">
- *     <div data-part="content" class="... data-[state=closed]:hidden">
+ *     <div data-part="content" hidden class="...">
  *       <h3 data-part="title">Title</h3>
  *       <p data-part="description">Body…</p>
  *       <button data-part="close-trigger">×</button>

@@ -6,12 +6,15 @@ type DialogApi = dialog.Api
 /**
  * Headless modal dialog — focus trap, scroll lock, and dismissal handled by Zag.
  *
+ * Author the overlay parts with the `hidden` attribute so the dialog stays shut
+ * before the controller connects; Zag clears it on open.
+ *
  * ```html
  * <div data-controller="zag-dialog">
  *   <button data-part="trigger" class="...">Open</button>
- *   <div data-part="backdrop" class="fixed inset-0 bg-black/50 data-[state=closed]:hidden"></div>
- *   <div data-part="positioner" class="fixed inset-0 grid place-items-center">
- *     <div data-part="content" class="rounded-lg bg-white p-6 data-[state=closed]:hidden">
+ *   <div data-part="backdrop" hidden class="fixed inset-0 bg-black/50"></div>
+ *   <div data-part="positioner" hidden class="fixed inset-0 grid place-items-center">
+ *     <div data-part="content" hidden class="rounded-lg bg-white p-6">
  *       <h2 data-part="title">Title</h2>
  *       <p data-part="description">Description</p>
  *       <button data-part="close-trigger">Close</button>
@@ -44,7 +47,16 @@ export class DialogController extends ZagController<DialogApi> {
   static parts: PartsMap<DialogApi> = {
     trigger: (api) => api.getTriggerProps(),
     backdrop: (api) => api.getBackdropProps(),
-    positioner: (api) => api.getPositionerProps(),
+    // Zag leaves the positioner permanently rendered (it only kills pointer
+    // events while closed), but authors typically make it `fixed inset-0`. Add
+    // `hidden`/`data-state` so the closed state can be authored in the markup —
+    // otherwise a full-screen positioner swallows every click on the page until
+    // the controller connects.
+    positioner: (api) => ({
+      ...api.getPositionerProps(),
+      hidden: !api.open,
+      "data-state": api.open ? "open" : "closed",
+    }),
     content: (api) => api.getContentProps(),
     title: (api) => api.getTitleProps(),
     description: (api) => api.getDescriptionProps(),

@@ -12,7 +12,7 @@ type CheckboxApi = checkbox.Api
  *        data-zag-checkbox-name-value="terms">
  *   <input data-part="hidden-input" />
  *   <span data-part="control" class="... data-[state=checked]:bg-indigo-600">
- *     <span data-part="indicator" class="data-[state=unchecked]:hidden">✓</span>
+ *     <span data-part="indicator" hidden>✓</span>
  *   </span>
  *   <span data-part="label">I agree to the terms</span>
  * </label>

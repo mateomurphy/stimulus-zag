@@ -11,7 +11,7 @@ type CollapsibleApi = collapsible.Api
  *   <button data-part="trigger" class="...">
  *     Details <span data-part="indicator" class="data-[state=open]:rotate-180">▾</span>
  *   </button>
- *   <div data-part="content" class="data-[state=closed]:hidden">…</div>
+ *   <div data-part="content" hidden>…</div>
  * </div>
  * ```
  *

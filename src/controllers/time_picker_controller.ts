@@ -17,7 +17,7 @@ type TimePickerApi = timePicker.Api
  *     <button data-part="trigger">🕐</button>
  *   </div>
  *   <div data-part="positioner">
- *     <div data-part="content" class="flex data-[state=closed]:hidden">
+ *     <div data-part="content" hidden class="flex">
  *       <div data-part="column" data-unit="hour"></div>
  *       <div data-part="column" data-unit="minute"></div>
  *       <div data-part="column" data-unit="period"></div>

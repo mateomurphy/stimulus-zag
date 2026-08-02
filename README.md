@@ -120,7 +120,7 @@ One or more collapsible sections, with roving-focus keyboard navigation.
         <span data-part="item-indicator" class="data-[state=open]:rotate-180">▾</span>
       </button>
     </h3>
-    <div data-part="item-content" class="data-[state=closed]:hidden pb-3">
+    <div data-part="item-content" hidden class="pb-3">
       Ships in 1–2 business days.
     </div>
   </div>
@@ -254,7 +254,7 @@ A checkbox (with a real hidden input for form submission). Supports an
   <input data-part="hidden-input" />
   <span data-part="control"
         class="grid h-5 w-5 place-items-center rounded border data-[state=checked]:bg-indigo-600">
-    <span data-part="indicator" class="text-white data-[state=unchecked]:hidden">✓</span>
+    <span data-part="indicator" hidden class="text-white">✓</span>
   </span>
   <span data-part="label">I agree to the terms</span>
 </label>
@@ -320,7 +320,7 @@ more" sections, etc.).
   <button data-part="trigger" class="...">
     Details <span data-part="indicator" class="data-[state=open]:rotate-180">▾</span>
   </button>
-  <div data-part="content" class="data-[state=closed]:hidden">…</div>
+  <div data-part="content" hidden>…</div>
 </div>
 ```
 
@@ -382,7 +382,7 @@ and swatches. Channel parts read `data-channel` (on the part or a containing
      data-zag-color-picker-value-value="#6366f1">
   <button data-part="trigger"><span data-part="value-text"></span></button>
   <div data-part="positioner" class="z-50">
-    <div data-part="content" class="rounded-lg border bg-white p-3 shadow-lg data-[state=closed]:hidden">
+    <div data-part="content" hidden class="rounded-lg border bg-white p-3 shadow-lg">
       <div data-part="area" class="relative h-40 w-full rounded">
         <div data-part="area-background" class="absolute inset-0 rounded"></div>
         <div data-part="area-thumb" class="h-3 w-3 rounded-full ring-2 ring-white"></div>
@@ -438,7 +438,7 @@ client-side as you type (case-insensitive label match), hiding non-matches.
     <button data-part="trigger">▾</button>
   </div>
   <div data-part="positioner" class="z-50">
-    <ul data-part="content" class="... data-[state=closed]:hidden">
+    <ul data-part="content" hidden class="...">
       <li data-part="item" data-value="apple" class="... data-[highlighted]:bg-indigo-500">
         <span data-part="item-text">Apple</span>
       </li>
@@ -488,7 +488,7 @@ the month from Zag's calendar model and re-applies today/selected/disabled state
     <button data-part="trigger">📅</button>
   </div>
   <div data-part="positioner" class="z-50">
-    <div data-part="content" class="rounded-lg border bg-white p-3 shadow-lg data-[state=closed]:hidden">
+    <div data-part="content" hidden class="rounded-lg border bg-white p-3 shadow-lg">
       <div data-part="view-control" class="flex items-center justify-between">
         <button data-part="prev-trigger">‹</button>
         <button data-part="view-trigger"><span data-part="range-text"></span></button>
@@ -554,10 +554,11 @@ A modal dialog. Zag handles the focus trap, scroll lock, and dismissal
 <div data-controller="zag-dialog">
   <button data-part="trigger" class="...">Delete account</button>
 
-  <div data-part="backdrop" class="fixed inset-0 bg-black/50 data-[state=closed]:hidden"></div>
-  <div data-part="positioner" class="fixed inset-0 grid place-items-center p-4">
-    <div data-part="content"
-         class="w-full max-w-md rounded-xl bg-white p-6 shadow-xl data-[state=closed]:hidden">
+  <!-- `hidden` keeps the dialog shut before the controller connects. -->
+  <div data-part="backdrop" hidden class="fixed inset-0 bg-black/50"></div>
+  <div data-part="positioner" hidden class="fixed inset-0 grid place-items-center p-4">
+    <div data-part="content" hidden
+         class="w-full max-w-md rounded-xl bg-white p-6 shadow-xl">
       <h2 data-part="title" class="text-lg font-semibold">Are you sure?</h2>
       <p data-part="description" class="mt-2 text-sm text-slate-600">This can't be undone.</p>
       <div class="mt-6 flex justify-end gap-2">
@@ -726,7 +727,7 @@ that a tooltip can't hold.
 <div data-controller="zag-popover">
   <button data-part="trigger" class="...">Details</button>
   <div data-part="positioner" class="z-50">
-    <div data-part="content" class="rounded-lg border bg-white p-4 shadow-lg data-[state=closed]:hidden">
+    <div data-part="content" hidden class="rounded-lg border bg-white p-4 shadow-lg">
       <h3 data-part="title" class="font-semibold">Shipping</h3>
       <p data-part="description" class="mt-1 text-sm text-slate-600">Ships in 1–2 days.</p>
       <button data-part="close-trigger" class="...">×</button>
@@ -903,7 +904,7 @@ hidden select.
     <span data-part="indicator">▾</span>
   </button>
   <div data-part="positioner" class="z-50">
-    <ul data-part="content" class="... data-[state=closed]:hidden">
+    <ul data-part="content" hidden class="...">
       <li data-part="item" data-value="apple" class="... data-[highlighted]:bg-indigo-500">
         <span data-part="item-text">Apple</span>
         <span data-part="item-indicator">✓</span>
@@ -1183,7 +1184,7 @@ hovercards), with open/close delays.
 <span data-controller="zag-hover-card" class="relative inline-block">
   <a data-part="trigger" href="/users/ada">@ada</a>
   <div data-part="positioner" class="z-50">
-    <div data-part="content" class="rounded-lg border bg-white p-4 shadow-lg data-[state=closed]:hidden">
+    <div data-part="content" hidden class="rounded-lg border bg-white p-4 shadow-lg">
       …profile preview…
     </div>
   </div>
@@ -1220,8 +1221,8 @@ A dropdown menu with full keyboard support, typeahead, and positioning.
   </button>
 
   <div data-part="positioner" class="z-50">
-    <div data-part="content"
-         class="rounded-lg border bg-white p-1 shadow-lg data-[state=closed]:hidden">
+    <div data-part="content" hidden
+         class="rounded-lg border bg-white p-1 shadow-lg">
       <button data-part="item" data-value="edit"
               class="data-[highlighted]:bg-indigo-500 data-[highlighted]:text-white">Edit</button>
       <button data-part="item" data-value="duplicate">Duplicate</button>
@@ -1318,7 +1319,7 @@ so you mark each column with `data-unit` and provide a cell `<template>`.
     <button data-part="trigger">🕐</button>
   </div>
   <div data-part="positioner">
-    <div data-part="content" class="flex data-[state=closed]:hidden">
+    <div data-part="content" hidden class="flex">
       <div data-part="column" data-unit="hour"></div>
       <div data-part="column" data-unit="minute"></div>
       <div data-part="column" data-unit="period"></div>
@@ -1453,10 +1454,10 @@ target in turn.
        {"id":"s1","target":"#save","title":"Save","description":"Save your work here."},
        {"id":"s2","target":"#share","title":"Share","description":"Share with your team."}
      ]'>
-  <div data-part="backdrop" class="fixed inset-0 bg-black/50"></div>
+  <div data-part="backdrop" hidden class="fixed inset-0 bg-black/50"></div>
   <div data-part="spotlight"></div>
   <div data-part="positioner">
-    <div data-part="content" class="rounded-lg bg-white p-4 shadow-xl">
+    <div data-part="content" hidden class="rounded-lg bg-white p-4 shadow-xl">
       <p data-part="title" class="font-semibold"></p>
       <p data-part="description" class="text-sm"></p>
       <p data-part="progress-text" class="text-xs text-slate-400"></p>
@@ -1570,8 +1571,8 @@ A tooltip that appears on hover/focus after a delay.
 <span data-controller="zag-tooltip" class="relative inline-block">
   <button data-part="trigger" class="...">Save</button>
   <div data-part="positioner" class="z-50">
-    <div data-part="content"
-         class="rounded bg-slate-900 px-2 py-1 text-xs text-white data-[state=closed]:hidden">
+    <div data-part="content" hidden
+         class="rounded bg-slate-900 px-2 py-1 text-xs text-white">
       Saves your changes (⌘S)
     </div>
   </div>
@@ -1607,8 +1608,38 @@ perfectly with Tailwind's arbitrary-variant syntax:
 - `data-[disabled]` — disabled items
 
 ```html
-<div data-part="content"
-     class="transition data-[state=closed]:opacity-0 data-[state=closed]:hidden">
+<div data-part="content" class="transition data-[state=closed]:opacity-0">
+```
+
+### Hide collapsed parts before the controller connects
+
+Those `data-*` attributes only exist once the controller has connected. Between
+first paint and that moment, a part styled purely with
+`data-[state=closed]:hidden` has no `data-state` yet — so it renders **open**.
+For a menu that's a brief flash; for a dialog whose backdrop and positioner are
+`fixed inset-0`, it's a modal nobody can dismiss and a page nobody can click.
+
+So author the collapsed state with the plain `hidden` attribute instead. Zag
+already drives `hidden` on every part that can be shown or hidden — content,
+backdrop, indicators — so it clears the attribute on open and restores it on
+close:
+
+```html
+<div data-part="content" hidden class="rounded-lg border bg-white p-4 shadow-lg">
+```
+
+Parts that start open (the selected tab panel, a tree branch listed in
+`expanded-value`) should be authored without it.
+
+One caveat: `hidden` gets its `display: none` from the browser's own stylesheet,
+so **any** author rule that sets `display` outranks it — a part classed `flex`
+or `grid` stays visible while hidden. Make the attribute authoritative once, in
+your CSS:
+
+```css
+[hidden] {
+  display: none !important;
+}
 ```
 
 See [`examples/index.html`](examples/index.html) for a complete, styled page.

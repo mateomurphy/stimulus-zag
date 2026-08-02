@@ -9,6 +9,19 @@
     <script src="https://cdn.tailwindcss.com"></script>
 
     <!--
+      Zag drives the `hidden` attribute on every part it shows and hides, and the
+      markup below authors it too so nothing renders open before Stimulus
+      connects. But `hidden` comes from the UA stylesheet, so ANY author rule
+      that sets `display` beats it — a part classed `flex` or `grid` stays
+      visible while hidden. This makes the attribute authoritative again.
+    -->
+    <style>
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+
+    <!--
       Import map. In a real Rails app you'd resolve these through
       jsbundling/esbuild/vite (or importmap-rails). Here we pull the runtime
       deps from esm.sh and load the locally-built library from ../dist.
@@ -128,7 +141,8 @@
           <div data-part="positioner" class="z-50">
             <div
               data-part="content"
-              class="min-w-44 rounded-lg border border-slate-200 bg-white p-1 shadow-lg focus:outline-none data-[state=closed]:hidden"
+              hidden
+              class="min-w-44 rounded-lg border border-slate-200 bg-white p-1 shadow-lg focus:outline-none"
             >
               <button
                 data-part="item"
@@ -186,7 +200,8 @@
             </h3>
             <div
               data-part="item-content"
-              class="pb-4 text-sm text-slate-600 data-[state=closed]:hidden"
+              hidden
+              class="pb-4 text-sm text-slate-600"
             >
               Orders ship within 1–2 business days and arrive in about a week.
             </div>
@@ -208,7 +223,8 @@
             </h3>
             <div
               data-part="item-content"
-              class="pb-4 text-sm text-slate-600 data-[state=closed]:hidden"
+              hidden
+              class="pb-4 text-sm text-slate-600"
             >
               Returns are free within 30 days, no questions asked.
             </div>
@@ -246,7 +262,7 @@
           <div data-part="content" data-value="account" class="pt-4 text-sm text-slate-600">
             Manage your profile and password.
           </div>
-          <div data-part="content" data-value="billing" class="pt-4 text-sm text-slate-600">
+          <div data-part="content" data-value="billing" hidden class="pt-4 text-sm text-slate-600">
             Update your plan and payment method.
           </div>
         </div>
@@ -264,14 +280,18 @@
             Delete account
           </button>
 
+          <!-- `hidden` keeps the dialog shut before the controller connects;
+               Zag clears it on open. -->
           <div
             data-part="backdrop"
-            class="fixed inset-0 bg-slate-900/50 transition-opacity data-[state=closed]:hidden"
+            hidden
+            class="fixed inset-0 bg-slate-900/50 transition-opacity"
           ></div>
-          <div data-part="positioner" class="fixed inset-0 grid place-items-center p-4">
+          <div data-part="positioner" hidden class="fixed inset-0 grid place-items-center p-4">
             <div
               data-part="content"
-              class="w-full max-w-md rounded-xl bg-white p-6 shadow-xl focus:outline-none data-[state=closed]:hidden"
+              hidden
+              class="w-full max-w-md rounded-xl bg-white p-6 shadow-xl focus:outline-none"
             >
               <h2 data-part="title" class="text-lg font-semibold">Delete account?</h2>
               <p data-part="description" class="mt-2 text-sm text-slate-600">
@@ -314,7 +334,7 @@
               aria-hidden="true"
             >▾</span>
           </button>
-          <div data-part="content" class="pt-3 text-sm text-slate-600 data-[state=closed]:hidden">
+          <div data-part="content" hidden class="pt-3 text-sm text-slate-600">
             These settings are for power users and rarely need changing.
           </div>
         </div>
@@ -330,7 +350,7 @@
           data-zag-switch-name-value="notifications"
           class="flex cursor-pointer items-center gap-3"
         >
-          <input data-part="hidden-input" />
+          <input data-part="hidden-input" class="sr-only" />
           <span
             data-part="control"
             class="relative inline-flex h-6 w-11 shrink-0 items-center rounded-full bg-slate-300 transition-colors data-[state=checked]:bg-indigo-600"
@@ -354,12 +374,12 @@
           data-zag-checkbox-name-value="terms"
           class="flex cursor-pointer items-center gap-3"
         >
-          <input data-part="hidden-input" />
+          <input data-part="hidden-input" class="sr-only" />
           <span
             data-part="control"
             class="grid h-5 w-5 place-items-center rounded border border-slate-300 bg-white transition-colors data-[state=checked]:border-indigo-600 data-[state=checked]:bg-indigo-600"
           >
-            <span data-part="indicator" class="text-xs text-white data-[state=unchecked]:hidden">✓</span>
+            <span data-part="indicator" hidden class="text-xs text-white">✓</span>
           </span>
           <span data-part="label" class="text-sm font-medium">I agree to the terms</span>
         </label>
@@ -378,7 +398,7 @@
         >
           <span data-part="label" class="text-sm font-medium">Choose a plan</span>
           <label data-part="item" data-value="basic" class="flex cursor-pointer items-center gap-3">
-            <input data-part="item-hidden-input" />
+            <input data-part="item-hidden-input" class="sr-only" />
             <span
               data-part="item-control"
               class="grid h-4 w-4 place-items-center rounded-full border border-slate-300 data-[state=checked]:border-indigo-600"
@@ -388,7 +408,7 @@
             <span data-part="item-text" class="text-sm">Basic — $0/mo</span>
           </label>
           <label data-part="item" data-value="pro" class="flex cursor-pointer items-center gap-3">
-            <input data-part="item-hidden-input" />
+            <input data-part="item-hidden-input" class="sr-only" />
             <span
               data-part="item-control"
               class="grid h-4 w-4 place-items-center rounded-full border border-slate-300 data-[state=checked]:border-indigo-600"
@@ -516,7 +536,7 @@
             <span data-part="value-text"></span>
           </button>
           <div data-part="positioner" class="z-50">
-            <div data-part="content" class="mt-1 w-56 space-y-3 rounded-lg border border-slate-200 bg-white p-3 shadow-lg data-[state=closed]:hidden">
+            <div data-part="content" hidden class="mt-1 w-56 space-y-3 rounded-lg border border-slate-200 bg-white p-3 shadow-lg">
               <div data-part="area" class="relative h-40 w-full rounded">
                 <div data-part="area-background" class="absolute inset-0 rounded"></div>
                 <div data-part="area-thumb" class="absolute h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow"></div>
@@ -528,7 +548,7 @@
               <input data-part="channel-input" data-channel="hex" class="w-full rounded border border-slate-300 px-2 py-1 text-sm focus:outline-none" />
             </div>
           </div>
-          <input data-part="hidden-input" />
+          <input data-part="hidden-input" class="sr-only" />
         </div>
       </section>
 
@@ -542,7 +562,7 @@
             <button data-part="trigger" class="rounded-r-lg border border-l-0 border-slate-300 bg-white px-3 hover:bg-slate-50" aria-label="Open calendar">📅</button>
           </div>
           <div data-part="positioner" class="z-50">
-            <div data-part="content" class="mt-1 rounded-lg border border-slate-200 bg-white p-3 shadow-lg data-[state=closed]:hidden">
+            <div data-part="content" hidden class="mt-1 rounded-lg border border-slate-200 bg-white p-3 shadow-lg">
               <div data-part="view-control" class="mb-2 flex items-center justify-between">
                 <button data-part="prev-trigger" class="rounded px-2 py-1 hover:bg-slate-100" aria-label="Previous month">‹</button>
                 <button data-part="view-trigger" class="rounded px-2 py-1 text-sm font-medium hover:bg-slate-100"><span data-part="range-text"></span></button>
@@ -576,7 +596,7 @@
             <button data-part="trigger" class="px-2 text-slate-400" aria-label="Toggle">▾</button>
           </div>
           <div data-part="positioner" class="z-50">
-            <ul data-part="content" class="max-h-60 w-[var(--reference-width)] overflow-auto rounded-lg border border-slate-200 bg-white p-1 shadow-lg focus:outline-none data-[state=closed]:hidden">
+            <ul data-part="content" hidden class="max-h-60 w-[var(--reference-width)] overflow-auto rounded-lg border border-slate-200 bg-white p-1 shadow-lg focus:outline-none">
               <li data-part="item" data-value="apple" class="cursor-pointer rounded-md px-3 py-2 text-sm data-[highlighted]:bg-indigo-500 data-[highlighted]:text-white"><span data-part="item-text">Apple</span></li>
               <li data-part="item" data-value="banana" class="cursor-pointer rounded-md px-3 py-2 text-sm data-[highlighted]:bg-indigo-500 data-[highlighted]:text-white"><span data-part="item-text">Banana</span></li>
               <li data-part="item" data-value="cherry" class="cursor-pointer rounded-md px-3 py-2 text-sm data-[highlighted]:bg-indigo-500 data-[highlighted]:text-white"><span data-part="item-text">Cherry</span></li>
@@ -607,23 +627,24 @@
           <div data-part="positioner" class="z-50">
             <ul
               data-part="content"
-              class="max-h-60 w-[var(--reference-width)] overflow-auto rounded-lg border border-slate-200 bg-white p-1 shadow-lg focus:outline-none data-[state=closed]:hidden"
+              hidden
+              class="max-h-60 w-[var(--reference-width)] overflow-auto rounded-lg border border-slate-200 bg-white p-1 shadow-lg focus:outline-none"
             >
               <li data-part="item" data-value="apple" class="flex cursor-pointer items-center justify-between rounded-md px-3 py-2 text-sm data-[highlighted]:bg-indigo-500 data-[highlighted]:text-white">
                 <span data-part="item-text">Apple</span>
-                <span data-part="item-indicator" class="data-[state=unchecked]:hidden">✓</span>
+                <span data-part="item-indicator" hidden>✓</span>
               </li>
               <li data-part="item" data-value="banana" class="flex cursor-pointer items-center justify-between rounded-md px-3 py-2 text-sm data-[highlighted]:bg-indigo-500 data-[highlighted]:text-white">
                 <span data-part="item-text">Banana</span>
-                <span data-part="item-indicator" class="data-[state=unchecked]:hidden">✓</span>
+                <span data-part="item-indicator" hidden>✓</span>
               </li>
               <li data-part="item" data-value="cherry" class="flex cursor-pointer items-center justify-between rounded-md px-3 py-2 text-sm data-[highlighted]:bg-indigo-500 data-[highlighted]:text-white">
                 <span data-part="item-text">Cherry</span>
-                <span data-part="item-indicator" class="data-[state=unchecked]:hidden">✓</span>
+                <span data-part="item-indicator" hidden>✓</span>
               </li>
             </ul>
           </div>
-          <select data-part="hidden-select"></select>
+          <select data-part="hidden-select" class="sr-only"></select>
         </div>
       </section>
 
@@ -646,7 +667,7 @@
               data-part="thumb"
               class="h-4 w-4 rounded-full bg-white shadow ring-1 ring-slate-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
             >
-              <input data-part="hidden-input" />
+              <input data-part="hidden-input" class="sr-only" />
             </div>
           </div>
         </div>
@@ -739,7 +760,7 @@
             <input data-part="input" class="h-12 w-10 rounded-lg border border-slate-300 text-center text-lg focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200" />
             <input data-part="input" class="h-12 w-10 rounded-lg border border-slate-300 text-center text-lg focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200" />
           </div>
-          <input data-part="hidden-input" />
+          <input data-part="hidden-input" class="sr-only" />
         </div>
       </section>
 
@@ -757,7 +778,8 @@
           <div data-part="positioner" class="z-50">
             <div
               data-part="content"
-              class="w-64 rounded-lg border border-slate-200 bg-white p-4 shadow-lg focus:outline-none data-[state=closed]:hidden"
+              hidden
+              class="w-64 rounded-lg border border-slate-200 bg-white p-4 shadow-lg focus:outline-none"
             >
               <div class="flex items-start justify-between">
                 <h3 data-part="title" class="text-sm font-semibold">Shipping</h3>
@@ -794,7 +816,7 @@
             <span data-part="item" class="cursor-pointer text-2xl text-slate-300 data-[highlighted]:text-yellow-400">★</span>
             <span data-part="item" class="cursor-pointer text-2xl text-slate-300 data-[highlighted]:text-yellow-400">★</span>
           </div>
-          <input data-part="hidden-input" />
+          <input data-part="hidden-input" class="sr-only" />
         </div>
       </section>
 
@@ -822,7 +844,7 @@
             </template>
             <input data-part="input" placeholder="Add tag…" class="flex-1 bg-transparent text-sm focus:outline-none" />
           </div>
-          <input data-part="hidden-input" />
+          <input data-part="hidden-input" class="sr-only" />
         </div>
       </section>
 
@@ -859,7 +881,7 @@
             <button data-part="trigger" class="rounded-r-lg border border-l-0 border-slate-300 bg-white px-3 hover:bg-slate-50" aria-label="Open time picker">🕐</button>
           </div>
           <div data-part="positioner" class="z-50">
-            <div data-part="content" class="mt-1 flex h-48 gap-1 overflow-hidden rounded-lg border border-slate-200 bg-white p-1 shadow-lg data-[state=closed]:hidden">
+            <div data-part="content" hidden class="mt-1 flex h-48 gap-1 overflow-hidden rounded-lg border border-slate-200 bg-white p-1 shadow-lg">
               <div data-part="column" data-unit="hour" class="flex flex-col gap-0.5 overflow-y-auto"></div>
               <div data-part="column" data-unit="minute" class="flex flex-col gap-0.5 overflow-y-auto"></div>
               <div data-part="column" data-unit="period" class="flex flex-col gap-0.5"></div>
@@ -928,7 +950,7 @@
             <div data-part="guide" class="pointer-events-none absolute inset-x-4 bottom-8 border-b border-dashed border-slate-300"></div>
           </div>
           <button data-part="clear-trigger" class="rounded-lg border border-slate-300 px-3 py-1.5 text-sm hover:bg-slate-50">Clear</button>
-          <input data-part="hidden-input" />
+          <input data-part="hidden-input" class="sr-only" />
           <template data-zag-signature-pad-target="pathTemplate">
             <path data-part="segment-path" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
           </template>
@@ -944,7 +966,7 @@
             <div data-part="thumb" class="absolute h-4 w-4 rounded-full border-2 border-white bg-indigo-600 shadow"></div>
           </div>
           <span data-part="value-text" class="text-sm font-medium tabular-nums"></span>
-          <input data-part="hidden-input" />
+          <input data-part="hidden-input" class="sr-only" />
         </div>
       </section>
 
@@ -966,7 +988,7 @@
             Drag files here, or
             <button data-part="trigger" class="font-medium text-indigo-600 hover:underline">browse</button>
           </div>
-          <input data-part="hidden-input" />
+          <input data-part="hidden-input" class="sr-only" />
           <ul data-part="item-group" class="space-y-1"></ul>
           <template data-zag-file-upload-target="itemTemplate">
             <li data-part="item" class="flex items-center justify-between rounded border border-slate-200 px-3 py-2 text-sm">
@@ -1001,9 +1023,9 @@
           data-controller="zag-tour"
           data-zag-tour-steps-value='[{"id":"s1","target":"#toast-success","title":"Notifications","description":"Trigger a toast from here."},{"id":"s2","target":"#start-tour","title":"Tours","description":"And replay this tour anytime."}]'
         >
-          <div data-part="backdrop" class="fixed inset-0 z-40 bg-slate-900/40"></div>
+          <div data-part="backdrop" hidden class="fixed inset-0 z-40 bg-slate-900/40"></div>
           <div data-part="positioner" class="z-50">
-            <div data-part="content" class="w-64 space-y-2 rounded-lg bg-white p-4 shadow-xl">
+            <div data-part="content" hidden class="w-64 space-y-2 rounded-lg bg-white p-4 shadow-xl">
               <p data-part="title" class="text-sm font-semibold"></p>
               <p data-part="description" class="text-sm text-slate-600"></p>
               <p data-part="progress-text" class="text-xs text-slate-400"></p>
@@ -1072,7 +1094,7 @@
         <span data-controller="zag-hover-card" data-zag-hover-card-open-delay-value="200" class="relative inline-block">
           <a data-part="trigger" href="#" class="font-medium text-indigo-600 underline">@ada</a>
           <div data-part="positioner" class="z-50">
-            <div data-part="content" class="w-64 rounded-lg border border-slate-200 bg-white p-4 shadow-lg data-[state=closed]:hidden">
+            <div data-part="content" hidden class="w-64 rounded-lg border border-slate-200 bg-white p-4 shadow-lg">
               <div class="flex items-center gap-3">
                 <span class="grid h-10 w-10 place-items-center rounded-full bg-indigo-100 font-semibold text-indigo-700">AL</span>
                 <div>
@@ -1103,7 +1125,8 @@
           <div data-part="positioner" class="z-50">
             <div
               data-part="content"
-              class="rounded bg-slate-900 px-2 py-1 text-xs font-medium text-white shadow data-[state=closed]:hidden"
+              hidden
+              class="rounded bg-slate-900 px-2 py-1 text-xs font-medium text-white shadow"
             >
               Saves your changes (⌘S)
             </div>
