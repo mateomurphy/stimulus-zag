@@ -1,0 +1,11 @@
+<div data-controller="zag-signature-pad" data-part="root" class="w-full max-w-md space-y-2">
+  <div data-part="control" class="relative h-40 touch-none rounded-lg border border-slate-300 bg-white">
+    <svg data-part="segment" class="h-full w-full text-slate-900"></svg>
+    <div data-part="guide" class="pointer-events-none absolute inset-x-4 bottom-8 border-b border-dashed border-slate-300"></div>
+  </div>
+  <button data-part="clear-trigger" class="rounded-lg border border-slate-300 px-3 py-1.5 text-sm hover:bg-slate-50">Clear</button>
+  <input data-part="hidden-input" class="sr-only">
+  <template data-zag-signature-pad-target="pathTemplate">
+    <path data-part="segment-path" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    </path></template>
+</div>

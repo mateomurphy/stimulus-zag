@@ -1,0 +1,27 @@
+<div data-controller="zag-date-picker" data-part="root" class="relative inline-block">
+  <div data-part="control" class="flex">
+    <input data-part="input" placeholder="YYYY-MM-DD" class="rounded-l-lg bg-white border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-200">
+    <button data-part="trigger" class="rounded-r-lg border border-l-0 border-slate-300 px-3 hover:bg-slate-50" aria-label="Open calendar">📅</button>
+  </div>
+  <div data-part="positioner">
+    <div data-part="content" hidden class="z-50 mt-1 rounded-lg border border-slate-200 bg-white p-3 shadow-lg">
+      <div data-part="view-control" class="mb-2 flex items-center justify-between">
+        <button data-part="prev-trigger" class="rounded px-2 py-1 hover:bg-slate-100" aria-label="Previous month">‹</button>
+        <button data-part="view-trigger" class="rounded px-2 py-1 text-sm font-medium hover:bg-slate-100"><span data-part="range-text"></span></button>
+        <button data-part="next-trigger" class="rounded px-2 py-1 hover:bg-slate-100" aria-label="Next month">›</button>
+      </div>
+      <div data-part="table">
+        <div data-part="table-head"><div data-zag-date-picker-target="weekdays" role="row" class="grid grid-cols-7 text-center"></div></div>
+        <div data-part="table-body" data-zag-date-picker-target="weeks" class="mt-1"></div>
+      </div>
+    </div>
+  </div>
+
+  <template data-zag-date-picker-target="weekdayTemplate"><span role="columnheader" class="py-1 text-xs font-medium text-slate-400"></span></template>
+  <template data-zag-date-picker-target="dayRowTemplate"><div data-part="table-row" role="row" class="grid grid-cols-7"></div></template>
+  <template data-zag-date-picker-target="dayCellTemplate">
+    <div data-part="table-cell" class="p-0.5 text-center">
+      <button data-part="table-cell-trigger" class="h-9 w-9 rounded-full text-sm hover:bg-slate-100 data-[selected]:bg-indigo-600 data-[selected]:text-white data-[today]:font-bold data-[outside-range]:text-slate-500 data-[disabled]:opacity-30"></button>
+    </div>
+  </template>
+</div>

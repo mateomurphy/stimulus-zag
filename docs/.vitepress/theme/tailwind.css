@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+
+/*
+ * Tailwind's `border` / `divide-*` utilities only set a border *width*;
+ * preflight is what normally sets `border-style: solid` globally. Preflight is
+ * disabled here so it doesn't reset the VitePress theme, so without this a
+ * `border` renders nothing (a `none` style forces the computed width to 0).
+ * Restore just that reset, scoped to the demo previews and placed before
+ * `@tailwind utilities` so the width utilities still win — matching how the
+ * demos look in a real Tailwind app.
+ */
+.demo-preview *,
+.demo-preview ::before,
+.demo-preview ::after {
+  border-width: 0;
+  border-style: solid;
+  border-color: #e2e8f0;
+}
+
+/*
+ * Isolate the demos from VitePress's content styles. `.vp-doc <el>` selectors
+ * (specificity 0,1,1) style headings, lists, links, tables, paragraphs, etc.,
+ * and beat a bare utility (0,1,0). Reset those element defaults inside the demo
+ * preview so the demos are styled purely by their own classes.
+ *
+ * These selectors are 0,2,0 (two classes; `:where()` adds nothing), so they beat
+ * `.vp-doc` — and Tailwind utilities, scoped to `.demo-preview` via the config's
+ * `important` option, are also 0,2,0 but emitted later by `@tailwind utilities`,
+ * so a utility a demo *does* set wins the tie.
+ */
+.vp-doc .demo-preview :where(h1, h2, h3, h4, h5, h6) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+.vp-doc .demo-preview :where(p, figure, blockquote, dl, dd, fieldset) {
+  margin: 0;
+}
+.vp-doc .demo-preview :where(ul, ol) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.vp-doc .demo-preview :where(li, li + li) {
+  margin: 0;
+}
+.vp-doc .demo-preview :where(a) {
+  color: inherit;
+  font-weight: inherit;
+  text-decoration: inherit;
+}
+.vp-doc .demo-preview :where(blockquote) {
+  border: 0;
+  padding: 0;
+  color: inherit;
+}
+.vp-doc .demo-preview :where(table) {
+  display: table;
+  width: auto;
+  margin: 0;
+  overflow: visible;
+  border-collapse: collapse;
+}
+.vp-doc .demo-preview :where(tr) {
+  background: transparent;
+  border: 0;
+}
+.vp-doc .demo-preview :where(th, td) {
+  padding: 0;
+  border: 0;
+}
+.vp-doc .demo-preview :where(hr) {
+  margin: 0;
+  border: 0;
+}
+.vp-doc .demo-preview :where(code) {
+  margin: 0;
+  padding: 0;
+  font-size: inherit;
+  color: inherit;
+  background: transparent;
+  border-radius: 0;
+}
+
+@tailwind utilities;
+
+/*
+ * Zag toggles the `hidden` attribute on parts it shows and hides. `hidden`
+ * comes from the UA stylesheet, so any Tailwind `display` utility (flex, grid…)
+ * would beat it and leave a hidden part visible. Make the attribute win.
+ */
+[hidden] {
+  display: none !important;
+}
