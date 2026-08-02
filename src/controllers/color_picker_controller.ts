@@ -42,6 +42,8 @@ type ColorPickerApi = colorPicker.Api
  * (`value` is a hex string).
  */
 export class ColorPickerController extends ZagController<ColorPickerApi> {
+  static identifier = "zag-color-picker"
+
   static values = {
     value: { type: String, default: "#000000" },
     format: { type: String, default: "rgba" },

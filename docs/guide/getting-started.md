@@ -21,28 +21,23 @@ const application = Application.start()
 registerStimulusZag(application)
 ```
 
-Or, to keep your bundle small, register only what you use:
+Or, when you bundle your JavaScript, register only what you use so the rest
+tree-shakes away. The `register` helper reads each controller's identifier:
 
 ```js
 import { Application } from "@hotwired/stimulus"
-import { MenuController } from "stimulus-zag"
+import { register, MenuController } from "stimulus-zag"
 
 const application = Application.start()
-application.register("zag-menu", MenuController)
+register(application, MenuController)
 ```
 
-### With importmap-rails
+### Rails
 
-If your Rails app uses `importmap-rails`, pin the package and the Zag machines
-it needs, then register in your Stimulus entrypoint:
-
-```rb
-# config/importmap.rb
-pin "stimulus-zag", to: "https://ga.jspm.io/npm:stimulus-zag/dist/index.js"
-```
-
-Bundlers (esbuild, Vite, Webpacker) work with the plain `import` above and are
-the smoother path if you already have one.
+Using **importmap-rails** or **esbuild / jsbundling**? See the
+[Rails guide](/guide/rails) — the companion gem removes the need to pin every
+Zag package for importmap apps, and there's a bundle-size breakdown for
+selective registration.
 
 ## Add a component
 

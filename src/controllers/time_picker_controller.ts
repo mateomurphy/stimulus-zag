@@ -30,6 +30,8 @@ type TimePickerApi = timePicker.Api
  * Emits `zag-time-picker:change` with `detail` `{ value }` (`"HH:mm"`).
  */
 export class TimePickerController extends ZagController<TimePickerApi> {
+  static identifier = "zag-time-picker"
+
   static targets = ["cellTemplate"]
 
   static values = {

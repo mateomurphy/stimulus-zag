@@ -27,6 +27,8 @@ const SVG_NAMESPACE = "http://www.w3.org/2000/svg"
  * Emits `zag-signature-pad:draw-end` with `detail` `{ paths }`.
  */
 export class SignaturePadController extends ZagController<SignaturePadApi> {
+  static identifier = "zag-signature-pad"
+
   static targets = ["pathTemplate"]
 
   static values = {

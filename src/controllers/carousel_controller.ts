@@ -30,6 +30,8 @@ type CarouselApi = carousel.Api
  * Emits `zag-carousel:change` with `detail` `{ page }`.
  */
 export class CarouselController extends ZagController<CarouselApi> {
+  static identifier = "zag-carousel"
+
   static targets = ["indicators", "indicatorTemplate"]
 
   static values = {

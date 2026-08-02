@@ -23,6 +23,8 @@ type ClipboardApi = clipboard.Api
  * Emits `zag-clipboard:copy` with `detail` `{ copied }`.
  */
 export class ClipboardController extends ZagController<ClipboardApi> {
+  static identifier = "zag-clipboard"
+
   static values = {
     value: { type: String, default: "" },
     timeout: { type: Number, default: 3000 },

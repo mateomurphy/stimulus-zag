@@ -65,12 +65,18 @@ const application = Application.start()
 registerStimulusZag(application)
 ```
 
-Prefer to register only what you use (better tree-shaking):
+When you bundle your JS (esbuild, Vite, Webpacker), register only what you use so
+the rest tree-shakes away — the `register` helper reads each controller's
+identifier:
 
 ```js
-import { MenuController } from "stimulus-zag"
-application.register("zag-menu", MenuController)
+import { register, MenuController, DialogController } from "stimulus-zag"
+register(application, MenuController, DialogController)
 ```
+
+Registering all 37 is ~731 KB bundled; Menu + Dialog is ~131 KB. See the
+[Rails guide](https://mateomurphy.github.io/stimulus-zag/guide/rails) for the
+importmap gem and a full size breakdown.
 
 ## The `data-part` convention
 

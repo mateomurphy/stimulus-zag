@@ -20,6 +20,8 @@ type AvatarApi = avatar.Api
  * (`"loaded"` or `"error"`).
  */
 export class AvatarController extends ZagController<AvatarApi> {
+  static identifier = "zag-avatar"
+
   static parts: PartsMap<AvatarApi> = {
     root: (api) => api.getRootProps(),
     image: (api) => api.getImageProps(),

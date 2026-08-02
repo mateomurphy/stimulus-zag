@@ -17,6 +17,8 @@ type QrCodeApi = qrCode.Api
  * Emits `zag-qr-code:change` with `detail` `{ value }`.
  */
 export class QrCodeController extends ZagController<QrCodeApi> {
+  static identifier = "zag-qr-code"
+
   static values = {
     value: { type: String, default: "" },
     encoding: { type: Object, default: {} },

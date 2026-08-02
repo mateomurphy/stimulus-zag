@@ -25,6 +25,8 @@ type PinInputApi = pinInput.Api
  * keystroke, and `zag-pin-input:complete` when all fields are filled.
  */
 export class PinInputController extends ZagController<PinInputApi> {
+  static identifier = "zag-pin-input"
+
   static values = {
     value: { type: Array, default: [] as string[] },
     count: { type: Number, default: 0 },

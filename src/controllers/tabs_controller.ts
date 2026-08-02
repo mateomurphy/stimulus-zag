@@ -22,6 +22,8 @@ type TabsApi = tabs.Api
  * Emits `zag-tabs:change` with `detail` `{ value }`.
  */
 export class TabsController extends ZagController<TabsApi> {
+  static identifier = "zag-tabs"
+
   static values = {
     value: { type: String, default: "" },
     orientation: { type: String, default: "horizontal" },

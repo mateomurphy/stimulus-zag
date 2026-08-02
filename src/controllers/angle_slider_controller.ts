@@ -21,6 +21,8 @@ type AngleSliderApi = angleSlider.Api
  * Emits `zag-angle-slider:change` with `detail` `{ value }` (degrees).
  */
 export class AngleSliderController extends ZagController<AngleSliderApi> {
+  static identifier = "zag-angle-slider"
+
   static values = {
     value: { type: Number, default: 0 },
     step: { type: Number, default: 1 },

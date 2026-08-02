@@ -21,6 +21,8 @@ type SwitchApi = zagSwitch.Api
  * Emits `zag-switch:change` with `detail` `{ checked }`.
  */
 export class SwitchController extends ZagController<SwitchApi> {
+  static identifier = "zag-switch"
+
   static values = {
     checked: { type: Boolean, default: false },
     disabled: { type: Boolean, default: false },

@@ -22,6 +22,8 @@ type CheckboxApi = checkbox.Api
  * `"indeterminate"`).
  */
 export class CheckboxController extends ZagController<CheckboxApi> {
+  static identifier = "zag-checkbox"
+
   static values = {
     checked: { type: Boolean, default: false },
     disabled: { type: Boolean, default: false },

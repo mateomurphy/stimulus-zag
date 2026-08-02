@@ -18,6 +18,8 @@ type ToggleGroupApi = toggleGroup.Api
  * Emits `zag-toggle-group:change` with `detail` `{ value: string[] }`.
  */
 export class ToggleGroupController extends ZagController<ToggleGroupApi> {
+  static identifier = "zag-toggle-group"
+
   static values = {
     value: { type: Array, default: [] as string[] },
     multiple: { type: Boolean, default: false },

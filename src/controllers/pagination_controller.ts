@@ -30,6 +30,8 @@ type PaginationApi = pagination.Api
  * Emits `zag-pagination:change` with `detail` `{ page, pageSize }`.
  */
 export class PaginationController extends ZagController<PaginationApi> {
+  static identifier = "zag-pagination"
+
   static targets = ["list", "pageTemplate", "ellipsisTemplate"]
 
   static values = {

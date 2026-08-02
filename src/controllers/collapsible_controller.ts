@@ -18,6 +18,8 @@ type CollapsibleApi = collapsible.Api
  * Emits `zag-collapsible:change` with `detail` `{ open }`.
  */
 export class CollapsibleController extends ZagController<CollapsibleApi> {
+  static identifier = "zag-collapsible"
+
   static values = {
     open: { type: Boolean, default: false },
     disabled: { type: Boolean, default: false },

@@ -29,6 +29,8 @@ type FileUploadApi = fileUpload.Api
  * Emits `zag-file-upload:change` with `detail` `{ acceptedFiles, rejectedFiles }`.
  */
 export class FileUploadController extends ZagController<FileUploadApi> {
+  static identifier = "zag-file-upload"
+
   static targets = ["itemTemplate"]
 
   static values = {

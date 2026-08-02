@@ -6,9 +6,37 @@ it — pick the one that matches how your app handles JavaScript.
 ## With a bundler (esbuild, Vite, Webpacker)
 
 If your app uses `jsbundling-rails`, `vite_rails`, or similar, install the npm
-package and register the controllers — see
-[Getting started](/guide/getting-started). This gives you the smallest bundle,
-because unused components tree-shake away.
+package:
+
+```sh
+npm install stimulus-zag @hotwired/stimulus
+```
+
+You *can* register everything with `registerStimulusZag(application)`, but that
+pulls in all 37 components. Since you're bundling, register only what you use —
+the package is side-effect-free, so a bundler drops the rest. Use the `register`
+helper, which reads each controller's built-in identifier so you don't repeat
+the `zag-*` strings:
+
+```js
+// app/javascript/controllers/index.js
+import { application } from "./application"
+import { register, MenuController, DialogController } from "stimulus-zag"
+
+register(application, MenuController, DialogController)
+```
+
+The difference is large. Bundled with esbuild (`@hotwired/stimulus` external,
+minified):
+
+| What you register | Bundle |
+| --- | --- |
+| Everything (`registerStimulusZag`) | ~731 KB |
+| Menu + Dialog + Tabs | ~131 KB |
+| Menu only | ~95 KB |
+
+So import components as you adopt them and the bundle grows only with what you
+actually use.
 
 ## With importmap-rails (the gem)
 

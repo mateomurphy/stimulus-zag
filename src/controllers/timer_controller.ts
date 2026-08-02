@@ -32,6 +32,8 @@ type TimerApi = timer.Api
  * Emits `zag-timer:tick` and `zag-timer:complete`.
  */
 export class TimerController extends ZagController<TimerApi> {
+  static identifier = "zag-timer"
+
   static values = {
     startMs: { type: Number, default: 0 },
     targetMs: { type: Number, default: 0 },

@@ -18,6 +18,8 @@ type TooltipApi = tooltip.Api
  * Emits `zag-tooltip:change` with `detail` `{ open }`.
  */
 export class TooltipController extends ZagController<TooltipApi> {
+  static identifier = "zag-tooltip"
+
   static values = {
     open: { type: Boolean, default: false },
     openDelay: { type: Number, default: 1000 },

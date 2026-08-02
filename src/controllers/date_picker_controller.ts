@@ -44,6 +44,8 @@ type DatePickerApi = datePicker.Api
  * strings and Zag DateValues).
  */
 export class DatePickerController extends ZagController<DatePickerApi> {
+  static identifier = "zag-date-picker"
+
   static targets = ["weekdays", "weekdayTemplate", "weeks", "dayRowTemplate", "dayCellTemplate"]
 
   static values = {

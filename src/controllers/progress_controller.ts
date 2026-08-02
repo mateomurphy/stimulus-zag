@@ -21,6 +21,8 @@ type ProgressApi = progress.Api
  * `set()`) as work progresses. Set `indeterminate` for an unknown-length task.
  */
 export class ProgressController extends ZagController<ProgressApi> {
+  static identifier = "zag-progress"
+
   static values = {
     value: { type: Number, default: 0 },
     min: { type: Number, default: 0 },
