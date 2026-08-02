@@ -14,6 +14,12 @@
     repeating-conic-gradient(var(--vp-c-bg-alt) 0% 25%, transparent 0% 50%) 0 / 16px 16px;
 }
 
+/* The demos are authored with light-surface Tailwind classes, so give any
+   input a white background (the UA field background otherwise varies by theme). */
+.demo-preview input {
+  background-color: #fff;
+}
+
 /* Copy-markup button, top-right of each demo card. */
 .demo-copy {
   position: absolute;
