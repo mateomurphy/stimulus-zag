@@ -79,6 +79,12 @@ export abstract class ZagController<Api = ZagApi> extends Controller<HTMLElement
 
   connect(): void {
     this.instance = new VanillaMachine(this.machine, () => this.buildProps())
+    // `start()` synchronously runs the machine's entry actions and effects, and
+    // several of them look parts up by the id Zag assigns through `getXxxProps`
+    // (the carousel measures its item-group's scroll snap points and observes
+    // the slides that way). Spread once first so those ids are on the DOM before
+    // the machine goes looking for them.
+    this.render()
     this.instance.start()
     this.unsubscribe = this.instance.subscribe(() => this.render())
     this.render()

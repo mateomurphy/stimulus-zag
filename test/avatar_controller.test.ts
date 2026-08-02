@@ -10,7 +10,19 @@ const FIXTURE = `
 `
 
 let mounted: MountResult<AvatarController>
-const setup = (html = FIXTURE) => mount<AvatarController>(html, "zag-avatar", AvatarController)
+
+/**
+ * Zag checks `img.complete` when it starts and resolves the status right away
+ * for an already-decoded image. happy-dom never loads anything yet reports
+ * `complete`, so pin it to `false` to model an image still in flight.
+ */
+const pending = (root: HTMLElement) => {
+  const image = root.querySelector<HTMLImageElement>('[data-part="image"]')!
+  Object.defineProperty(image, "complete", { value: false, configurable: true })
+}
+
+const setup = (html = FIXTURE) =>
+  mount<AvatarController>(html, "zag-avatar", AvatarController, pending)
 
 const part = (root: HTMLElement, name: string) =>
   root.querySelector<HTMLElement>(`[data-part="${name}"]`)!

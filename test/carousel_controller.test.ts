@@ -18,8 +18,53 @@ const FIXTURE = `
   </div>
 `
 
+const SLIDE_WIDTH = 300
+const SLIDE_HEIGHT = 100
+
+/**
+ * happy-dom has no layout, so every rect is 0×0 and Zag measures a single scroll
+ * snap point (one page, no navigation). Fake enough geometry for three slides in
+ * a one-slide-wide viewport, and make `scrollTo` move `scrollLeft` the way a
+ * browser would.
+ */
+function fakeLayout(root: HTMLElement): void {
+  const group = root.querySelector<HTMLElement>('[data-part="item-group"]')!
+  const items = Array.from(root.querySelectorAll<HTMLElement>('[data-part="item"]'))
+
+  setRect(group, 0, SLIDE_WIDTH)
+  define(group, "scrollWidth", SLIDE_WIDTH * items.length)
+  define(group, "scrollHeight", SLIDE_HEIGHT)
+  define(group, "scrollLeft", 0, true)
+  group.scrollTo = ((options: ScrollToOptions) => {
+    group.scrollLeft = options.left ?? group.scrollLeft
+  }) as HTMLElement["scrollTo"]
+
+  items.forEach((item, index) => setRect(item, index * SLIDE_WIDTH, SLIDE_WIDTH))
+}
+
+function setRect(element: HTMLElement, left: number, width: number): void {
+  define(element, "offsetWidth", width)
+  define(element, "offsetHeight", SLIDE_HEIGHT)
+  element.getBoundingClientRect = () =>
+    ({
+      x: left,
+      y: 0,
+      left,
+      right: left + width,
+      top: 0,
+      bottom: SLIDE_HEIGHT,
+      width,
+      height: SLIDE_HEIGHT,
+    }) as DOMRect
+}
+
+function define(element: HTMLElement, property: string, value: unknown, writable = false): void {
+  Object.defineProperty(element, property, { value, writable, configurable: true })
+}
+
 let mounted: MountResult<CarouselController>
-const setup = (html = FIXTURE) => mount<CarouselController>(html, "zag-carousel", CarouselController)
+const setup = (html = FIXTURE) =>
+  mount<CarouselController>(html, "zag-carousel", CarouselController, fakeLayout)
 
 afterEach(() => mounted?.teardown())
 

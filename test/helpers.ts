@@ -17,15 +17,21 @@ export interface MountResult<T extends Controller = Controller> {
 /**
  * Render `html` into the document, start a Stimulus app with `controllerClass`
  * registered under `identifier`, and return the connected controller instance.
+ *
+ * `beforeStart` runs after the fixture is in the document but before Stimulus
+ * connects, for tests that need to observe the very first render (controllers
+ * spread props and machines run their entry actions during `connect`).
  */
 export async function mount<T extends Controller>(
   html: string,
   identifier: string,
   controllerClass: ControllerConstructor,
+  beforeStart?: (root: HTMLElement) => void,
 ): Promise<MountResult<T>> {
   const root = document.createElement("div")
   root.innerHTML = html.trim()
   document.body.appendChild(root)
+  beforeStart?.(root)
 
   const application = Application.start(root)
   application.register(identifier, controllerClass)
