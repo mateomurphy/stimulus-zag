@@ -65,4 +65,20 @@ describe("ToastController", () => {
 
     expect(roots(mounted.root)[0]!.querySelector('[data-part="title"]')?.textContent).toBe("Via event")
   })
+
+  it("dismisses a toast when its close-trigger is clicked", async () => {
+    mounted = await setup()
+
+    mounted.controller.create({ title: "Bye", duration: 100000 })
+    await tick()
+    expect(roots(mounted.root)).toHaveLength(1)
+
+    const close = roots(mounted.root)[0]!.querySelector<HTMLElement>('[data-part="close-trigger"]')!
+    close.click()
+    // Wait past the toast's remove delay (200ms) for the exit + removal.
+    await new Promise((resolve) => setTimeout(resolve, 400))
+
+    expect(mounted.controller.count).toBe(0)
+    expect(roots(mounted.root)).toHaveLength(0)
+  })
 })

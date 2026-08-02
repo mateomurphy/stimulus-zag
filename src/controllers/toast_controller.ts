@@ -211,18 +211,26 @@ export class ToastController extends Controller<HTMLElement> {
     this.spreadPart(entry.element, "root", api.getRootProps())
     const title = this.findPart(entry.element, "title")
     if (title) {
-      title.textContent = String(api.title ?? "")
+      // Zag's toast machine watches the root for childList/characterData
+      // mutations to measure height; writing textContent replaces child nodes
+      // and would notify the group, re-render, and loop. Only write on change.
+      this.setText(title, String(api.title ?? ""))
       spreadProps(title, api.getTitleProps(), "zag-toast")
     }
     const description = this.findPart(entry.element, "description")
     if (description) {
-      description.textContent = String(api.description ?? "")
+      this.setText(description, String(api.description ?? ""))
       spreadProps(description, api.getDescriptionProps(), "zag-toast")
     }
     const close = this.findPart(entry.element, "close-trigger")
     if (close) spreadProps(close, api.getCloseTriggerProps(), "zag-toast")
     const action = this.findPart(entry.element, "action-trigger")
     if (action) spreadProps(action, api.getActionTriggerProps(), "zag-toast")
+  }
+
+  /** Write text only when it actually changes, to avoid spurious DOM mutations. */
+  private setText(el: HTMLElement, text: string): void {
+    if (el.textContent !== text) el.textContent = text
   }
 
   private spreadPart(root: HTMLElement, part: string, props: Record<string, unknown>): void {
