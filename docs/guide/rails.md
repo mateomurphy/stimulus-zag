@@ -91,10 +91,74 @@ vendored pin. You can then drop the gem if you only wanted it for delivery.
 ## Registering a subset
 
 However you install it, you can register only the controllers you use instead of
-all 37:
+all 37. The `register` helper reads each controller's built-in identifier:
 
 ```js
-import { MenuController, DialogController } from "stimulus-zag"
-application.register("zag-menu", MenuController)
-application.register("zag-dialog", DialogController)
+import { register, MenuController, DialogController } from "stimulus-zag"
+register(application, MenuController, DialogController)
+```
+
+When you bundle (esbuild, Vite, Webpacker), this also keeps the bundle small —
+the components you don't import tree-shake away.
+
+## Testing an unpublished build
+
+To try a local build in your app before anything is published to npm or
+RubyGems, use whichever install path matches your app.
+
+### esbuild / jsbundling (npm)
+
+Pack a tarball from the library repo and install it — this mirrors a real
+install and, importantly, dedupes the `@zag-js/*` packages into a single copy
+(loading two copies of a Zag machine breaks state updates):
+
+```sh
+# in the stimulus-zag repo
+npm run build          # dist/ must exist before packing
+npm pack               # → stimulus-zag-0.1.0.tgz
+```
+
+```sh
+# in your Rails app
+npm install /absolute/path/to/stimulus-zag-0.1.0.tgz
+```
+
+Wire it up as usual, then rebuild your JS:
+
+```js
+// app/javascript/controllers/index.js
+import { application } from "./application"
+import { register, MenuController } from "stimulus-zag"
+register(application, MenuController)
+```
+
+To pick up a library change, re-run `npm run build && npm pack` and
+`npm install …tgz` again.
+
+::: warning Avoid `npm link` for this package
+`npm link` (and `"stimulus-zag": "file:../path"`) resolves `@zag-js/*` from the
+library's own `node_modules` while your app has its own — two copies of each
+machine, which causes subtle "state won't update" bugs. Prefer the tarball. If
+you need link-style live reload, alias `@zag-js/*` in your bundler to your app's
+copy so there's only one.
+:::
+
+### importmap-rails (the gem)
+
+Point a `path:` gem at the repo. Build the JS first so the vendored bundle
+exists:
+
+```sh
+# in the stimulus-zag repo
+npm run build
+```
+
+```ruby
+# your app's Gemfile
+gem "stimulus-zag", path: "/absolute/path/to/stimulus-zag"
+```
+
+```sh
+bundle install
+bin/rails generate stimulus_zag:install
 ```
