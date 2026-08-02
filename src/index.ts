@@ -23,6 +23,7 @@ import { QrCodeController } from "./controllers/qr_code_controller"
 import { RadioGroupController } from "./controllers/radio_group_controller"
 import { RatingGroupController } from "./controllers/rating_group_controller"
 import { SelectController } from "./controllers/select_controller"
+import { SignaturePadController } from "./controllers/signature_pad_controller"
 import { SliderController } from "./controllers/slider_controller"
 import { SplitterController } from "./controllers/splitter_controller"
 import { SwitchController } from "./controllers/switch_controller"
@@ -70,6 +71,7 @@ export {
   RadioGroupController,
   RatingGroupController,
   SelectController,
+  SignaturePadController,
   SliderController,
   SplitterController,
   SwitchController,
@@ -111,6 +113,7 @@ export const controllers: Record<string, ControllerConstructor> = {
   "zigzag-radio-group": RadioGroupController,
   "zigzag-rating-group": RatingGroupController,
   "zigzag-select": SelectController,
+  "zigzag-signature-pad": SignaturePadController,
   "zigzag-slider": SliderController,
   "zigzag-splitter": SplitterController,
   "zigzag-switch": SwitchController,

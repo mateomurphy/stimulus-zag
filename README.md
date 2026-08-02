@@ -34,6 +34,7 @@ else).
 [Radio Group](#radio-group--zigzag-radio-group) ·
 [Rating Group](#rating-group--zigzag-rating-group) ·
 [Select](#select--zigzag-select) ·
+[Signature Pad](#signature-pad--zigzag-signature-pad) ·
 [Slider](#slider--zigzag-slider) ·
 [Splitter](#splitter--zigzag-splitter) ·
 [Switch](#switch--zigzag-switch) · [Tabs](#tabs--zigzag-tabs) ·
@@ -935,6 +936,45 @@ hidden select.
 
 **Programmatic control:** `value` (getter), `valueAsString` (getter),
 `setValue(string[])`, `clear()`, `open()`, `close()`, `isOpen`.
+
+### Signature Pad — `zigzag-signature-pad`
+
+Draw a signature with a pointer and capture it as SVG paths / a data URL.
+Committed strokes are dynamic, so you provide an `<template>` for a path.
+
+```html
+<div data-controller="zigzag-signature-pad" data-part="root">
+  <label data-part="label">Signature</label>
+  <div data-part="control" class="relative h-40 rounded border">
+    <svg data-part="segment" class="h-full w-full"></svg>
+    <div data-part="guide"></div>
+  </div>
+  <button data-part="clear-trigger">Clear</button>
+  <input data-part="hidden-input" />
+  <template data-zigzag-signature-pad-target="pathTemplate">
+    <path data-part="segment-path" fill="none" stroke="currentColor" stroke-width="2" />
+  </template>
+</div>
+```
+
+**Parts:** `root`, `label`, `control`, `segment`, `segment-path`, `guide`,
+`clear-trigger`, `hidden-input`.
+
+**Values (options):**
+
+| Attribute                                    | Type    | Default | Description                     |
+| -------------------------------------------- | ------- | ------- | ------------------------------- |
+| `data-zigzag-signature-pad-paths-value`      | Array   | `[]`    | Initial stroke paths (JSON).    |
+| `data-zigzag-signature-pad-name-value`       | String  | `""`    | `name` for form submission.     |
+| `data-zigzag-signature-pad-disabled-value`   | Boolean | `false` | Disable drawing.                |
+| `data-zigzag-signature-pad-read-only-value`  | Boolean | `false` | Read-only.                      |
+| `data-zigzag-signature-pad-required-value`   | Boolean | `false` | Mark required.                  |
+
+**Events:** emits `zigzag-signature-pad:draw-end` — `detail` is `{ paths }`. The
+hidden input is populated with the signature as a PNG data URL on each stroke.
+
+**Programmatic control:** `isEmpty` (getter), `paths` (getter), `clear()`,
+`toDataUrl(type?)` (returns a Promise).
 
 ### Slider — `zigzag-slider`
 

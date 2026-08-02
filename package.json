@@ -74,6 +74,7 @@
     "@zag-js/radio-group": "^1.43.0",
     "@zag-js/rating-group": "^1.43.0",
     "@zag-js/select": "^1.43.0",
+    "@zag-js/signature-pad": "^1.43.0",
     "@zag-js/slider": "^1.43.0",
     "@zag-js/splitter": "^1.43.0",
     "@zag-js/switch": "^1.43.0",

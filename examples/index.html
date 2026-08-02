@@ -57,6 +57,7 @@
           "@zag-js/qr-code": "https://esm.sh/@zag-js/qr-code@1.43.0?external=@zag-js/core",
           "@zag-js/angle-slider": "https://esm.sh/@zag-js/angle-slider@1.43.0?external=@zag-js/core",
           "@zag-js/timer": "https://esm.sh/@zag-js/timer@1.43.0?external=@zag-js/core",
+          "@zag-js/signature-pad": "https://esm.sh/@zag-js/signature-pad@1.43.0?external=@zag-js/core",
           "zigzag": "../dist/index.js"
         }
       }
@@ -883,6 +884,23 @@
               </div>
               <button data-part="close-trigger" class="text-slate-400 hover:text-slate-600" aria-label="Dismiss">×</button>
             </div>
+          </template>
+        </div>
+      </section>
+
+      <!-- Signature Pad -->
+      <section class="space-y-4">
+        <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Signature Pad</h2>
+
+        <div data-controller="zigzag-signature-pad" data-part="root" class="max-w-md space-y-2">
+          <div data-part="control" class="relative h-40 touch-none rounded-lg border border-slate-300 bg-white">
+            <svg data-part="segment" class="h-full w-full text-slate-900"></svg>
+            <div data-part="guide" class="pointer-events-none absolute inset-x-4 bottom-8 border-b border-dashed border-slate-300"></div>
+          </div>
+          <button data-part="clear-trigger" class="rounded-lg border border-slate-300 px-3 py-1.5 text-sm hover:bg-slate-50">Clear</button>
+          <input data-part="hidden-input" />
+          <template data-zigzag-signature-pad-target="pathTemplate">
+            <path data-part="segment-path" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
           </template>
         </div>
       </section>
