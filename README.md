@@ -39,6 +39,7 @@ else).
 [Splitter](#splitter--zigzag-splitter) ·
 [Switch](#switch--zigzag-switch) · [Tabs](#tabs--zigzag-tabs) ·
 [Tags Input](#tags-input--zigzag-tags-input) ·
+[Time Picker](#time-picker--zigzag-time-picker) ·
 [Timer](#timer--zigzag-timer) ·
 [Toast](#toast--zigzag-toast) ·
 [Toggle Group](#toggle-group--zigzag-toggle-group) ·
@@ -1303,6 +1304,53 @@ pagination) you provide a `<template>` and Zigzag stamps one out per value.
 
 **Programmatic control:** `value` (getter), `setValue(string[])`, `add(value)`,
 `clear()`.
+
+### Time Picker — `zigzag-time-picker`
+
+A time picker with hour/minute/(second)/period columns. Column cells are dynamic,
+so you mark each column with `data-unit` and provide a cell `<template>`.
+
+```html
+<div data-controller="zigzag-time-picker" data-part="root">
+  <div data-part="control">
+    <input data-part="input" />
+    <button data-part="trigger">🕐</button>
+  </div>
+  <div data-part="positioner">
+    <div data-part="content" class="flex data-[state=closed]:hidden">
+      <div data-part="column" data-unit="hour"></div>
+      <div data-part="column" data-unit="minute"></div>
+      <div data-part="column" data-unit="period"></div>
+    </div>
+  </div>
+  <template data-zigzag-time-picker-target="cellTemplate">
+    <button data-part="cell" class="... data-[state=checked]:bg-indigo-600"></button>
+  </template>
+</div>
+```
+
+**Parts:** `root`, `label`, `control`, `input`, `trigger`, `clear-trigger`,
+`positioner`, `content`, `column`, `cell`, `spacer`.
+
+**Targets:** `cellTemplate`. Columns carry `data-unit`
+(`hour`/`minute`/`second`/`period`).
+
+**Values (options):**
+
+| Attribute                                     | Type    | Default | Description                     |
+| --------------------------------------------- | ------- | ------- | ------------------------------- |
+| `data-zigzag-time-picker-value-value`         | String  | `""`    | Initial time (`"HH:mm"`).       |
+| `data-zigzag-time-picker-allow-seconds-value` | Boolean | `false` | Include a seconds column.       |
+| `data-zigzag-time-picker-open-value`          | Boolean | `false` | Open by default.                |
+| `data-zigzag-time-picker-name-value`          | String  | `""`    | `name` for form submission.     |
+| `data-zigzag-time-picker-disabled-value`      | Boolean | `false` | Disable the picker.             |
+| `data-zigzag-time-picker-read-only-value`     | Boolean | `false` | Read-only.                      |
+
+**Events:** emits `zigzag-time-picker:change` (`{ value }`, 24-hour) and
+`:open-change`.
+
+**Programmatic control:** `value` (getter, 24-hour `HH:mm:ss`), `setValue(time)`,
+`open()`, `close()`, `isOpen`.
 
 ### Timer — `zigzag-timer`
 

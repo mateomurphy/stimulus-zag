@@ -31,6 +31,7 @@ import { TabsController } from "./controllers/tabs_controller"
 import { TourController } from "./controllers/tour_controller"
 import { TreeViewController } from "./controllers/tree_view_controller"
 import { TagsInputController } from "./controllers/tags_input_controller"
+import { TimePickerController } from "./controllers/time_picker_controller"
 import { TimerController } from "./controllers/timer_controller"
 import { ToastController } from "./controllers/toast_controller"
 import { ToggleGroupController } from "./controllers/toggle_group_controller"
@@ -78,6 +79,7 @@ export {
   SwitchController,
   TabsController,
   TagsInputController,
+  TimePickerController,
   TimerController,
   ToastController,
   ToggleGroupController,
@@ -121,6 +123,7 @@ export const controllers: Record<string, ControllerConstructor> = {
   "zigzag-switch": SwitchController,
   "zigzag-tabs": TabsController,
   "zigzag-tags-input": TagsInputController,
+  "zigzag-time-picker": TimePickerController,
   "zigzag-timer": TimerController,
   "zigzag-toast": ToastController,
   "zigzag-toggle-group": ToggleGroupController,

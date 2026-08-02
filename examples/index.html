@@ -59,6 +59,7 @@
           "@zag-js/timer": "https://esm.sh/@zag-js/timer@1.43.0?external=@zag-js/core",
           "@zag-js/signature-pad": "https://esm.sh/@zag-js/signature-pad@1.43.0?external=@zag-js/core",
           "@zag-js/tour": "https://esm.sh/@zag-js/tour@1.43.0?external=@zag-js/core",
+          "@zag-js/time-picker": "https://esm.sh/@zag-js/time-picker@1.22.1",
           "zigzag": "../dist/index.js"
         }
       }
@@ -844,6 +845,28 @@
           <div data-part="indicator-group" data-zigzag-carousel-target="indicators" class="flex justify-center gap-2"></div>
           <template data-zigzag-carousel-target="indicatorTemplate">
             <button data-part="indicator" class="h-2 w-2 rounded-full bg-slate-300 data-[current]:bg-indigo-600"></button>
+          </template>
+        </div>
+      </section>
+
+      <!-- Time Picker -->
+      <section class="space-y-4">
+        <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Time Picker</h2>
+
+        <div data-controller="zigzag-time-picker" data-part="root" data-zigzag-time-picker-value-value="09:30" class="relative inline-block">
+          <div data-part="control" class="flex">
+            <input data-part="input" placeholder="HH:MM" class="rounded-l-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-200" />
+            <button data-part="trigger" class="rounded-r-lg border border-l-0 border-slate-300 bg-white px-3 hover:bg-slate-50" aria-label="Open time picker">🕐</button>
+          </div>
+          <div data-part="positioner" class="z-50">
+            <div data-part="content" class="mt-1 flex h-48 gap-1 overflow-hidden rounded-lg border border-slate-200 bg-white p-1 shadow-lg data-[state=closed]:hidden">
+              <div data-part="column" data-unit="hour" class="flex flex-col gap-0.5 overflow-y-auto"></div>
+              <div data-part="column" data-unit="minute" class="flex flex-col gap-0.5 overflow-y-auto"></div>
+              <div data-part="column" data-unit="period" class="flex flex-col gap-0.5"></div>
+            </div>
+          </div>
+          <template data-zigzag-time-picker-target="cellTemplate">
+            <button data-part="cell" class="rounded px-3 py-1 text-sm hover:bg-slate-100 data-[state=checked]:bg-indigo-600 data-[state=checked]:text-white"></button>
           </template>
         </div>
       </section>

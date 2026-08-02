@@ -80,6 +80,7 @@
     "@zag-js/switch": "^1.43.0",
     "@zag-js/tabs": "^1.43.0",
     "@zag-js/tags-input": "^1.43.0",
+    "@zag-js/time-picker": "^1.22.1",
     "@zag-js/timer": "^1.43.0",
     "@zag-js/toast": "^1.43.0",
     "@zag-js/toggle-group": "^1.43.0",
