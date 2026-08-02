@@ -9,6 +9,10 @@ const tailwindConfig = {
   // Preflight would reset VitePress's own theme styles; the demos only need
   // Tailwind's utilities, so leave the docs typography alone.
   corePlugins: { preflight: false },
+  // All demo markup lives inside `.demo-preview`. Prefixing every utility with
+  // that selector raises their specificity (0,2,0) so they win over VitePress's
+  // `.vp-doc <el>` content styles (0,1,1) that otherwise bleed into the demos.
+  important: ".demo-preview",
   theme: { extend: {} },
   plugins: [],
 }

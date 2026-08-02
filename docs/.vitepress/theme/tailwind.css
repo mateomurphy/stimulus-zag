@@ -18,6 +18,74 @@
   border-color: #e2e8f0;
 }
 
+/*
+ * Isolate the demos from VitePress's content styles. `.vp-doc <el>` selectors
+ * (specificity 0,1,1) style headings, lists, links, tables, paragraphs, etc.,
+ * and beat a bare utility (0,1,0). Reset those element defaults inside the demo
+ * preview so the demos are styled purely by their own classes.
+ *
+ * These selectors are 0,2,0 (two classes; `:where()` adds nothing), so they beat
+ * `.vp-doc` — and Tailwind utilities, scoped to `.demo-preview` via the config's
+ * `important` option, are also 0,2,0 but emitted later by `@tailwind utilities`,
+ * so a utility a demo *does* set wins the tie.
+ */
+.vp-doc .demo-preview :where(h1, h2, h3, h4, h5, h6) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+.vp-doc .demo-preview :where(p, figure, blockquote, dl, dd, fieldset) {
+  margin: 0;
+}
+.vp-doc .demo-preview :where(ul, ol) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.vp-doc .demo-preview :where(li, li + li) {
+  margin: 0;
+}
+.vp-doc .demo-preview :where(a) {
+  color: inherit;
+  font-weight: inherit;
+  text-decoration: inherit;
+}
+.vp-doc .demo-preview :where(blockquote) {
+  border: 0;
+  padding: 0;
+  color: inherit;
+}
+.vp-doc .demo-preview :where(table) {
+  display: table;
+  width: auto;
+  margin: 0;
+  overflow: visible;
+  border-collapse: collapse;
+}
+.vp-doc .demo-preview :where(tr) {
+  background: transparent;
+  border: 0;
+}
+.vp-doc .demo-preview :where(th, td) {
+  padding: 0;
+  border: 0;
+}
+.vp-doc .demo-preview :where(hr) {
+  margin: 0;
+  border: 0;
+}
+.vp-doc .demo-preview :where(code) {
+  margin: 0;
+  padding: 0;
+  font-size: inherit;
+  color: inherit;
+  background: transparent;
+  border-radius: 0;
+}
+
 @tailwind utilities;
 
 /*
