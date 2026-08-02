@@ -1,6 +1,7 @@
 import type { Application, ControllerConstructor } from "@hotwired/stimulus"
 import { AccordionController } from "./controllers/accordion_controller"
 import { AvatarController } from "./controllers/avatar_controller"
+import { CarouselController } from "./controllers/carousel_controller"
 import { CheckboxController } from "./controllers/checkbox_controller"
 import { ClipboardController } from "./controllers/clipboard_controller"
 import { CollapsibleController } from "./controllers/collapsible_controller"
@@ -41,6 +42,7 @@ export {
 export {
   AccordionController,
   AvatarController,
+  CarouselController,
   CheckboxController,
   ClipboardController,
   CollapsibleController,
@@ -75,6 +77,7 @@ export {
 export const controllers: Record<string, ControllerConstructor> = {
   "zigzag-accordion": AccordionController,
   "zigzag-avatar": AvatarController,
+  "zigzag-carousel": CarouselController,
   "zigzag-checkbox": CheckboxController,
   "zigzag-clipboard": ClipboardController,
   "zigzag-collapsible": CollapsibleController,

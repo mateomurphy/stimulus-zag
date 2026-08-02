@@ -13,6 +13,7 @@ else).
 
 **Components:** [Accordion](#accordion--zigzag-accordion) ·
 [Avatar](#avatar--zigzag-avatar) ·
+[Carousel](#carousel--zigzag-carousel) ·
 [Checkbox](#checkbox--zigzag-checkbox) ·
 [Clipboard](#clipboard--zigzag-clipboard) ·
 [Collapsible](#collapsible--zigzag-collapsible) ·
@@ -153,6 +154,50 @@ fails.
 
 **Events:** emits `zigzag-avatar:status` — `detail` is `{ status }`
 (`"loaded"` or `"error"`).
+
+### Carousel — `zigzag-carousel`
+
+A slide gallery with prev/next, indicators, and optional autoplay. Slides are
+authored as `item` parts (index from DOM order drives `slideCount`); indicators
+are dynamic, so you provide a `<template>` and Zigzag stamps one per page.
+
+```html
+<div data-controller="zigzag-carousel" data-part="root">
+  <div data-part="control">
+    <button data-part="prev-trigger">‹</button>
+    <button data-part="next-trigger">›</button>
+  </div>
+  <div data-part="item-group">
+    <div data-part="item"><img src="1.jpg" /></div>
+    <div data-part="item"><img src="2.jpg" /></div>
+  </div>
+  <div data-part="indicator-group" data-zigzag-carousel-target="indicators"></div>
+  <template data-zigzag-carousel-target="indicatorTemplate">
+    <button data-part="indicator" class="... data-[current]:bg-indigo-600"></button>
+  </template>
+</div>
+```
+
+**Parts:** `root`, `control`, `prev-trigger`, `next-trigger`, `item-group`,
+`item`, `indicator-group`, `indicator`, `autoplay-trigger`, `progress-text`.
+
+**Targets:** `indicators`, `indicatorTemplate`.
+
+**Values (options):**
+
+| Attribute                                     | Type    | Default        | Description                     |
+| --------------------------------------------- | ------- | -------------- | ------------------------------- |
+| `data-zigzag-carousel-page-value`             | Number  | `0`            | Initial page.                   |
+| `data-zigzag-carousel-slides-per-page-value`  | Number  | `1`            | Slides shown per page.          |
+| `data-zigzag-carousel-orientation-value`      | String  | `"horizontal"` | `"horizontal"` or `"vertical"`. |
+| `data-zigzag-carousel-spacing-value`          | String  | `"0px"`        | Gap between slides.             |
+| `data-zigzag-carousel-loop-value`             | Boolean | `false`        | Loop past the ends.             |
+| `data-zigzag-carousel-allow-mouse-drag-value` | Boolean | `false`        | Drag to scroll with a mouse.    |
+| `data-zigzag-carousel-autoplay-value`         | Boolean | `false`        | Auto-advance slides.            |
+
+**Events:** emits `zigzag-carousel:change` — `detail` is `{ page }`.
+
+**Programmatic control:** `page` (getter), `next()`, `previous()`, `scrollTo(page)`.
 
 ### Checkbox — `zigzag-checkbox`
 
