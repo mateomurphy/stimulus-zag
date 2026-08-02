@@ -1,0 +1,12 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Zag toggles the `hidden` attribute on parts it shows and hides. `hidden`
+ * comes from the UA stylesheet, so any Tailwind `display` utility (flex, grid…)
+ * would beat it and leave a hidden part visible. Make the attribute win.
+ */
+[hidden] {
+  display: none !important;
+}

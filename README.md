@@ -12,6 +12,9 @@ else).
 - **Complete** — **37 components** wrapping the full Zag.js catalog.
 - **Tiny** — the library itself is a thin adapter; Zag machines are shared deps.
 
+📖 **Documentation with live demos:** <https://mateomurphy.github.io/stimulus-zag/>
+(built with VitePress — run it locally with `npm run docs:dev`).
+
 **Components (37):** [Accordion](#accordion--zag-accordion) ·
 [Angle Slider](#angle-slider--zag-angle-slider) ·
 [Avatar](#avatar--zag-avatar) ·

@@ -1,0 +1,31 @@
+/*
+ * Live-demo showcase container. Kept in plain CSS (not Tailwind utilities) so
+ * it renders identically whether or not Tailwind's preflight is enabled, and so
+ * it can react to VitePress's own light/dark theme variables.
+ */
+.demo {
+  margin: 16px 0;
+  padding: 28px 24px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  background:
+    linear-gradient(var(--vp-c-bg-soft), var(--vp-c-bg-soft)) padding-box,
+    repeating-conic-gradient(var(--vp-c-bg-alt) 0% 25%, transparent 0% 50%) 0 / 16px 16px;
+}
+
+/* The demos are authored with light-surface Tailwind classes (bg-white, etc.),
+   so give the preview a light canvas even in dark mode for legibility. */
+.demo-preview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 16px;
+  min-height: 48px;
+}
+
+/* Pair a demo immediately followed by its source code block into one card. */
+.demo + div[class*="language-"] {
+  margin-top: -8px;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
