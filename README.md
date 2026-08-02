@@ -32,6 +32,7 @@ else).
 [Rating Group](#rating-group--zigzag-rating-group) ·
 [Select](#select--zigzag-select) ·
 [Slider](#slider--zigzag-slider) ·
+[Splitter](#splitter--zigzag-splitter) ·
 [Switch](#switch--zigzag-switch) · [Tabs](#tabs--zigzag-tabs) ·
 [Tags Input](#tags-input--zigzag-tags-input) ·
 [Toast](#toast--zigzag-toast) ·
@@ -914,6 +915,34 @@ thumb order maps to value order.
 and `zigzag-slider:change-end` when dragging stops.
 
 **Programmatic control:** `value` (getter), `setValue(number[])`.
+
+### Splitter — `zigzag-splitter`
+
+Resizable split panels. Panels carry `data-panel-id`; resize triggers carry
+`data-id` naming the two adjacent panels (`"a:b"`). The `panels` config is
+derived from the DOM.
+
+```html
+<div data-controller="zigzag-splitter" data-part="root"
+     data-zigzag-splitter-size-value="[50,50]" class="flex h-64">
+  <div data-part="panel" data-panel-id="a">A</div>
+  <div data-part="resize-trigger" data-id="a:b" class="w-1 cursor-col-resize bg-slate-200"></div>
+  <div data-part="panel" data-panel-id="b">B</div>
+</div>
+```
+
+**Parts:** `root`, `panel`, `resize-trigger`, `resize-trigger-indicator`.
+
+**Values (options):**
+
+| Attribute                                | Type   | Default        | Description                     |
+| ---------------------------------------- | ------ | -------------- | ------------------------------- |
+| `data-zigzag-splitter-size-value`        | Array  | `[]`           | Initial panel sizes (%) (JSON). |
+| `data-zigzag-splitter-orientation-value` | String | `"horizontal"` | `"horizontal"` or `"vertical"`. |
+
+**Events:** emits `zigzag-splitter:resize` — `detail` is `{ size }`.
+
+**Programmatic control:** `sizes` (getter), `setSizes(number[])`.
 
 ### Switch — `zigzag-switch`
 

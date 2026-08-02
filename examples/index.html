@@ -52,6 +52,7 @@
           "@zag-js/toast": "https://esm.sh/@zag-js/toast@1.43.0?external=@zag-js/core",
           "@zag-js/carousel": "https://esm.sh/@zag-js/carousel@1.43.0?external=@zag-js/core",
           "@zag-js/tree-view": "https://esm.sh/@zag-js/tree-view@1.43.0?external=@zag-js/core",
+          "@zag-js/splitter": "https://esm.sh/@zag-js/splitter@1.43.0?external=@zag-js/core",
           "zigzag": "../dist/index.js"
         }
       }
@@ -861,6 +862,17 @@
               <button data-part="close-trigger" class="text-slate-400 hover:text-slate-600" aria-label="Dismiss">×</button>
             </div>
           </template>
+        </div>
+      </section>
+
+      <!-- Splitter -->
+      <section class="space-y-4">
+        <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Splitter</h2>
+
+        <div data-controller="zigzag-splitter" data-part="root" data-zigzag-splitter-size-value="[40,60]" class="flex h-40 overflow-hidden rounded-lg border border-slate-200">
+          <div data-part="panel" data-panel-id="a" class="grid place-items-center bg-slate-50 text-sm text-slate-600">Sidebar</div>
+          <div data-part="resize-trigger" data-id="a:b" class="w-1.5 cursor-col-resize bg-slate-200 hover:bg-indigo-400 data-[focus]:bg-indigo-500"></div>
+          <div data-part="panel" data-panel-id="b" class="grid place-items-center bg-white text-sm text-slate-600">Content</div>
         </div>
       </section>
 

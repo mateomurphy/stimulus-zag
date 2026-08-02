@@ -21,6 +21,7 @@ import { RadioGroupController } from "./controllers/radio_group_controller"
 import { RatingGroupController } from "./controllers/rating_group_controller"
 import { SelectController } from "./controllers/select_controller"
 import { SliderController } from "./controllers/slider_controller"
+import { SplitterController } from "./controllers/splitter_controller"
 import { SwitchController } from "./controllers/switch_controller"
 import { TabsController } from "./controllers/tabs_controller"
 import { TreeViewController } from "./controllers/tree_view_controller"
@@ -63,6 +64,7 @@ export {
   RatingGroupController,
   SelectController,
   SliderController,
+  SplitterController,
   SwitchController,
   TabsController,
   TagsInputController,
@@ -99,6 +101,7 @@ export const controllers: Record<string, ControllerConstructor> = {
   "zigzag-rating-group": RatingGroupController,
   "zigzag-select": SelectController,
   "zigzag-slider": SliderController,
+  "zigzag-splitter": SplitterController,
   "zigzag-switch": SwitchController,
   "zigzag-tabs": TabsController,
   "zigzag-tags-input": TagsInputController,
