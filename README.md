@@ -43,6 +43,7 @@ else).
 [Toast](#toast--zigzag-toast) ·
 [Toggle Group](#toggle-group--zigzag-toggle-group) ·
 [Tooltip](#tooltip--zigzag-tooltip) ·
+[Tour](#tour--zigzag-tour) ·
 [Tree View](#tree-view--zigzag-tree-view). More follow the same pattern — see
 [Adding a component](#adding-a-component).
 
@@ -1390,6 +1391,53 @@ region.dispatchEvent(new CustomEvent("zigzag-toast:create", { detail: { title: "
 **Imperative API:** `create(options)`, `success(options)`, `error(options)`,
 `info(options)`, `warning(options)` (each returns the toast id), `dismiss(id?)`,
 and `count`. Options: `{ title, description, type, duration, id }`.
+
+### Tour — `zigzag-tour`
+
+A product tour / onboarding walkthrough. Steps are configured as JSON (each with
+a CSS `target`); Zigzag positions a single reused content popover over each
+target in turn.
+
+```html
+<div data-controller="zigzag-tour"
+     data-zigzag-tour-steps-value='[
+       {"id":"s1","target":"#save","title":"Save","description":"Save your work here."},
+       {"id":"s2","target":"#share","title":"Share","description":"Share with your team."}
+     ]'>
+  <div data-part="backdrop" class="fixed inset-0 bg-black/50"></div>
+  <div data-part="spotlight"></div>
+  <div data-part="positioner">
+    <div data-part="content" class="rounded-lg bg-white p-4 shadow-xl">
+      <p data-part="title" class="font-semibold"></p>
+      <p data-part="description" class="text-sm"></p>
+      <p data-part="progress-text" class="text-xs text-slate-400"></p>
+      <button data-part="action-trigger" data-action="prev">Back</button>
+      <button data-part="action-trigger" data-action="next">Next</button>
+      <button data-part="close-trigger">×</button>
+    </div>
+  </div>
+</div>
+```
+
+**Parts:** `backdrop`, `spotlight`, `positioner`, `content`, `title`,
+`description`, `progress-text`, `arrow`, `arrow-tip`, `action-trigger`,
+`close-trigger`. Action triggers carry `data-action`
+(`next`/`prev`/`dismiss`/`skip`).
+
+**Values (options):**
+
+| Attribute                                          | Type    | Default | Description                        |
+| -------------------------------------------------- | ------- | ------- | ---------------------------------- |
+| `data-zigzag-tour-steps-value`                     | Array   | `[]`    | Steps (JSON, each with a `target`).|
+| `data-zigzag-tour-close-on-escape-value`           | Boolean | `true`  | Close on Escape.                   |
+| `data-zigzag-tour-close-on-interact-outside-value` | Boolean | `false` | Close on outside click.            |
+| `data-zigzag-tour-prevent-interaction-value`       | Boolean | `false` | Block interaction with the page.   |
+
+**Events:** emits `zigzag-tour:status-change` and `:step-change`. Start with the
+`zigzag-tour:start` event on the element, or the controller's `start()`.
+
+**Programmatic control:** `open` (getter), `stepId` (getter), `start(id?)`,
+`next()`, `prev()`.
 
 ### Tree View — `zigzag-tree-view`
 

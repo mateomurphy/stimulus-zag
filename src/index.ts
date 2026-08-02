@@ -28,6 +28,7 @@ import { SliderController } from "./controllers/slider_controller"
 import { SplitterController } from "./controllers/splitter_controller"
 import { SwitchController } from "./controllers/switch_controller"
 import { TabsController } from "./controllers/tabs_controller"
+import { TourController } from "./controllers/tour_controller"
 import { TreeViewController } from "./controllers/tree_view_controller"
 import { TagsInputController } from "./controllers/tags_input_controller"
 import { TimerController } from "./controllers/timer_controller"
@@ -81,6 +82,7 @@ export {
   ToastController,
   ToggleGroupController,
   TooltipController,
+  TourController,
   TreeViewController,
 }
 
@@ -123,6 +125,7 @@ export const controllers: Record<string, ControllerConstructor> = {
   "zigzag-toast": ToastController,
   "zigzag-toggle-group": ToggleGroupController,
   "zigzag-tooltip": TooltipController,
+  "zigzag-tour": TourController,
   "zigzag-tree-view": TreeViewController,
 }
 

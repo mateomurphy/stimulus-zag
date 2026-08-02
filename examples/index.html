@@ -58,6 +58,7 @@
           "@zag-js/angle-slider": "https://esm.sh/@zag-js/angle-slider@1.43.0?external=@zag-js/core",
           "@zag-js/timer": "https://esm.sh/@zag-js/timer@1.43.0?external=@zag-js/core",
           "@zag-js/signature-pad": "https://esm.sh/@zag-js/signature-pad@1.43.0?external=@zag-js/core",
+          "@zag-js/tour": "https://esm.sh/@zag-js/tour@1.43.0?external=@zag-js/core",
           "zigzag": "../dist/index.js"
         }
       }
@@ -85,6 +86,12 @@
       )
       document.getElementById("toast-error")?.addEventListener("click", () =>
         toast({ type: "error", title: "Something went wrong", description: "Please try again." }),
+      )
+
+      // Start the tour when its button is clicked.
+      const tourRegion = document.querySelector('[data-controller~="zigzag-tour"]')
+      document.getElementById("start-tour")?.addEventListener("click", () =>
+        tourRegion?.dispatchEvent(new CustomEvent("zigzag-tour:start")),
       )
     </script>
   </head>
@@ -958,6 +965,31 @@
           <div data-part="panel" data-panel-id="a" class="grid place-items-center bg-slate-50 text-sm text-slate-600">Sidebar</div>
           <div data-part="resize-trigger" data-id="a:b" class="w-1.5 cursor-col-resize bg-slate-200 hover:bg-indigo-400 data-[focus]:bg-indigo-500"></div>
           <div data-part="panel" data-panel-id="b" class="grid place-items-center bg-white text-sm text-slate-600">Content</div>
+        </div>
+      </section>
+
+      <!-- Tour -->
+      <section class="space-y-4">
+        <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Tour</h2>
+
+        <button id="start-tour" class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700">Start the tour</button>
+
+        <div
+          data-controller="zigzag-tour"
+          data-zigzag-tour-steps-value='[{"id":"s1","target":"#toast-success","title":"Notifications","description":"Trigger a toast from here."},{"id":"s2","target":"#start-tour","title":"Tours","description":"And replay this tour anytime."}]'
+        >
+          <div data-part="backdrop" class="fixed inset-0 z-40 bg-slate-900/40"></div>
+          <div data-part="positioner" class="z-50">
+            <div data-part="content" class="w-64 space-y-2 rounded-lg bg-white p-4 shadow-xl">
+              <p data-part="title" class="text-sm font-semibold"></p>
+              <p data-part="description" class="text-sm text-slate-600"></p>
+              <p data-part="progress-text" class="text-xs text-slate-400"></p>
+              <div class="flex justify-end gap-2 pt-1">
+                <button data-part="action-trigger" data-action="prev" class="rounded border border-slate-300 px-2 py-1 text-xs">Back</button>
+                <button data-part="action-trigger" data-action="next" class="rounded bg-indigo-600 px-2 py-1 text-xs text-white">Next</button>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
