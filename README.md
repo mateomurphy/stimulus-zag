@@ -9,9 +9,10 @@ else).
 - **Accessible by default** — all the WAI-ARIA details are handled by Zag.js.
 - **Headless** — zero opinions about styling. Author plain HTML, add classes.
 - **Rails-native DX** — plain `data-controller` / `data-part` attributes, no JSX.
+- **Complete** — **37 components** wrapping the full Zag.js catalog.
 - **Tiny** — the library itself is a thin adapter; Zag machines are shared deps.
 
-**Components:** [Accordion](#accordion--zigzag-accordion) ·
+**Components (37):** [Accordion](#accordion--zigzag-accordion) ·
 [Angle Slider](#angle-slider--zigzag-angle-slider) ·
 [Avatar](#avatar--zigzag-avatar) ·
 [Carousel](#carousel--zigzag-carousel) ·
