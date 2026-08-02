@@ -384,11 +384,11 @@ and swatches. Channel parts read `data-channel` (on the part or a containing
   <div data-part="positioner">
     <div data-part="content" hidden class="z-50 rounded-lg border bg-white p-3 shadow-lg">
       <div data-part="area" class="relative h-40 w-full rounded">
-        <div data-part="area-background" class="absolute inset-0 rounded"></div>
+        <div data-part="area-background" class="h-full w-full rounded"></div>
         <div data-part="area-thumb" class="h-3 w-3 rounded-full ring-2 ring-white"></div>
       </div>
       <div data-part="channel-slider" data-channel="hue" class="relative mt-3 h-3 rounded-full">
-        <div data-part="channel-slider-track" class="absolute inset-0 rounded-full"></div>
+        <div data-part="channel-slider-track" class="h-full w-full rounded-full"></div>
         <div data-part="channel-slider-thumb" class="h-3 w-3 rounded-full ring-2 ring-white"></div>
       </div>
       <input data-part="channel-input" data-channel="hex" class="mt-3 w-full rounded border px-2 py-1" />
@@ -403,6 +403,13 @@ and swatches. Channel parts read `data-channel` (on the part or a containing
 `channel-slider-track`, `channel-slider-thumb`, `channel-input`, `swatch-group`,
 `swatch`, `swatch-trigger`, `swatch-indicator`, `eye-dropper-trigger`,
 `hidden-input`.
+
+> **Sizing the gradients:** Zag sets `position: relative` inline on
+> `area-background` and `channel-slider-track`, so make them fill their parent
+> with `h-full w-full` — an `absolute inset-0` would be defeated by that inline
+> `position` and the element would collapse to zero height, showing no color.
+> Give the `area` and `channel-slider` wrappers an explicit height (e.g. `h-40`,
+> `h-3`).
 
 **Values (options):**
 

@@ -11,15 +11,24 @@ type ColorPickerApi = colorPicker.Api
  * containing `data-part="channel-slider"`). Swatches read their color from
  * `data-value`.
  *
+ * Zag sets `position: relative` inline on `area-background` and
+ * `channel-slider-track`, so fill their (explicitly sized) wrappers with
+ * `h-full w-full` — `absolute inset-0` would be overridden by that inline
+ * `position` and the gradient element would collapse to zero height, showing no
+ * color.
+ *
  * ```html
  * <div data-controller="zag-color-picker" data-part="root"
  *      data-zag-color-picker-value-value="#6366f1">
  *   <button data-part="trigger"><span data-part="value-text"></span></button>
  *   <div data-part="positioner">
  *     <div data-part="content" hidden class="z-50">
- *       <div data-part="area"><div data-part="area-background"></div><div data-part="area-thumb"></div></div>
- *       <div data-part="channel-slider" data-channel="hue">
- *         <div data-part="channel-slider-track"></div>
+ *       <div data-part="area" class="relative h-40 w-full">
+ *         <div data-part="area-background" class="h-full w-full"></div>
+ *         <div data-part="area-thumb"></div>
+ *       </div>
+ *       <div data-part="channel-slider" data-channel="hue" class="relative h-3">
+ *         <div data-part="channel-slider-track" class="h-full w-full"></div>
  *         <div data-part="channel-slider-thumb"></div>
  *       </div>
  *       <input data-part="channel-input" data-channel="hex" />
