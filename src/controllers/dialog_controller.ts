@@ -26,6 +26,8 @@ type DialogApi = dialog.Api
  * Emits `zag-dialog:change` with `detail` `{ open }` whenever it opens or closes.
  */
 export class DialogController extends ZagController<DialogApi> {
+  static identifier = "zag-dialog"
+
   static values = {
     open: { type: Boolean, default: false },
     role: { type: String, default: "dialog" },

@@ -142,3 +142,9 @@ vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 .vite/
 .vscode/settings.json
+
+# Ruby / gem
+/Gemfile.lock
+/pkg/
+/.bundle/
+*.gem

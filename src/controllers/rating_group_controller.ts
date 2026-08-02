@@ -26,6 +26,8 @@ type RatingGroupApi = rating.Api
  * `zag-rating-group:change` with `detail` `{ value }`.
  */
 export class RatingGroupController extends ZagController<RatingGroupApi> {
+  static identifier = "zag-rating-group"
+
   static values = {
     value: { type: Number, default: 0 },
     count: { type: Number, default: 5 },

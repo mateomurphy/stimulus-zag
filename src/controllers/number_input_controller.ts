@@ -21,6 +21,8 @@ type NumberInputApi = numberInput.Api
  * Emits `zag-number-input:change` with `detail` `{ value, valueAsNumber }`.
  */
 export class NumberInputController extends ZagController<NumberInputApi> {
+  static identifier = "zag-number-input"
+
   static values = {
     value: { type: Number, default: 0 },
     min: { type: Number, default: Number.MIN_SAFE_INTEGER },

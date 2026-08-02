@@ -27,6 +27,8 @@ type SliderApi = slider.Api
  * dragging stops.
  */
 export class SliderController extends ZagController<SliderApi> {
+  static identifier = "zag-slider"
+
   static values = {
     value: { type: Array, default: [0] as number[] },
     min: { type: Number, default: 0 },

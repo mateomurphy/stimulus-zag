@@ -26,6 +26,8 @@ type MenuApi = menu.Api
  * item is chosen.
  */
 export class MenuController extends ZagController<MenuApi> {
+  static identifier = "zag-menu"
+
   static values = {
     placement: { type: String, default: "bottom-start" },
     gutter: { type: Number, default: 8 },

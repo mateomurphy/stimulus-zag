@@ -40,6 +40,8 @@ interface Option {
  * Emits `zag-select:change` with `detail` `{ value, items }`.
  */
 export class SelectController extends ZagController<SelectApi> {
+  static identifier = "zag-select"
+
   static values = {
     value: { type: Array, default: [] as string[] },
     multiple: { type: Boolean, default: false },

@@ -27,6 +27,8 @@ type AccordionApi = accordion.Api
  * currently expanded values).
  */
 export class AccordionController extends ZagController<AccordionApi> {
+  static identifier = "zag-accordion"
+
   static values = {
     multiple: { type: Boolean, default: false },
     collapsible: { type: Boolean, default: false },

@@ -33,6 +33,8 @@ type TagsInputApi = tagsInput.Api
  * Emits `zag-tags-input:change` with `detail` `{ value: string[] }`.
  */
 export class TagsInputController extends ZagController<TagsInputApi> {
+  static identifier = "zag-tags-input"
+
   static targets = ["itemTemplate"]
 
   static values = {

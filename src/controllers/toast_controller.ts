@@ -41,6 +41,8 @@ interface CreateOptions {
  * ```
  */
 export class ToastController extends Controller<HTMLElement> {
+  static identifier = "zag-toast"
+
   static targets = ["toastTemplate"]
 
   static values = {

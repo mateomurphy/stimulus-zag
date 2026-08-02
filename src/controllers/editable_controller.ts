@@ -26,6 +26,8 @@ type EditableApi = editable.Api
  * when a value is committed — both with `detail` `{ value }`.
  */
 export class EditableController extends ZagController<EditableApi> {
+  static identifier = "zag-editable"
+
   static values = {
     value: { type: String, default: "" },
     placeholder: { type: String, default: "" },

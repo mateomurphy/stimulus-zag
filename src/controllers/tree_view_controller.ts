@@ -37,6 +37,8 @@ interface Node {
  * `:selection-change` (`{ selectedValue }`).
  */
 export class TreeViewController extends ZagController<TreeViewApi> {
+  static identifier = "zag-tree-view"
+
   static values = {
     expanded: { type: Array, default: [] as string[] },
     selected: { type: Array, default: [] as string[] },

@@ -21,6 +21,8 @@ type SplitterApi = splitter.Api
  * Emits `zag-splitter:resize` with `detail` `{ size }`.
  */
 export class SplitterController extends ZagController<SplitterApi> {
+  static identifier = "zag-splitter"
+
   static values = {
     size: { type: Array, default: [] as number[] },
     orientation: { type: String, default: "horizontal" },

@@ -41,6 +41,8 @@ interface StepConfig {
  * `zag-tour:start` event). Emits `zag-tour:status-change`.
  */
 export class TourController extends ZagController<TourApi> {
+  static identifier = "zag-tour"
+
   static values = {
     steps: { type: Array, default: [] as StepConfig[] },
     closeOnEscape: { type: Boolean, default: true },

@@ -19,6 +19,8 @@ type HoverCardApi = hoverCard.Api
  * Emits `zag-hover-card:change` with `detail` `{ open }`.
  */
 export class HoverCardController extends ZagController<HoverCardApi> {
+  static identifier = "zag-hover-card"
+
   static values = {
     open: { type: Boolean, default: false },
     openDelay: { type: Number, default: 700 },

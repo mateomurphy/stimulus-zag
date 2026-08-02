@@ -143,15 +143,37 @@ export const controllers: Record<string, ControllerConstructor> = {
  * registerStimulusZag(application)
  * ```
  *
- * Prefer registering only what you use to keep bundles small:
- *
- * ```js
- * import { MenuController } from "stimulus-zag"
- * application.register("zag-menu", MenuController)
- * ```
+ * Prefer registering only what you use to keep bundles small — see {@link register}.
  */
 export function registerStimulusZag(application: Application): void {
   for (const [identifier, controller] of Object.entries(controllers)) {
     application.register(identifier, controller)
+  }
+}
+
+/** A controller class that carries its own Stimulus identifier. */
+export type IdentifiedController = ControllerConstructor & { identifier: string }
+
+/**
+ * Register a chosen set of controllers by their built-in identifiers.
+ *
+ * Every stimulus-zag controller exposes a `static identifier` (`zag-menu`,
+ * `zag-dialog`, …), so you register it without repeating the string. Because
+ * this only references the controllers you pass — and the package is marked
+ * side-effect-free — a bundler (esbuild, Vite, Webpack) tree-shakes away every
+ * component you don't import. Reach for this over {@link registerStimulusZag}
+ * when you bundle your JavaScript and care about size.
+ *
+ * ```js
+ * import { Application } from "@hotwired/stimulus"
+ * import { register, MenuController, DialogController } from "stimulus-zag"
+ *
+ * const application = Application.start()
+ * register(application, MenuController, DialogController)
+ * ```
+ */
+export function register(application: Application, ...controllers: IdentifiedController[]): void {
+  for (const controller of controllers) {
+    application.register(controller.identifier, controller)
   }
 }

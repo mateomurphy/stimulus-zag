@@ -36,6 +36,22 @@ stimulus-zag is distributed as an npm package, so it works with any modern Rails
 setup that bundles JavaScript — `jsbundling-rails` (esbuild/rollup), `vite_rails`,
 Webpacker, etc. `@hotwired/stimulus` is a peer dependency.
 
+**Using importmap-rails?** Add the companion gem instead — it ships a
+self-contained bundle so you don't have to pin every `@zag-js/*` package:
+
+```ruby
+# Gemfile
+gem "stimulus-zag"
+```
+
+```sh
+bundle install
+bin/rails generate stimulus_zag:install
+```
+
+See the [Rails guide](https://mateomurphy.github.io/stimulus-zag/guide/rails) for
+details.
+
 ## Setup
 
 Register the controllers on your Stimulus application:
@@ -49,12 +65,18 @@ const application = Application.start()
 registerStimulusZag(application)
 ```
 
-Prefer to register only what you use (better tree-shaking):
+When you bundle your JS (esbuild, Vite, Webpacker), register only what you use so
+the rest tree-shakes away — the `register` helper reads each controller's
+identifier:
 
 ```js
-import { MenuController } from "stimulus-zag"
-application.register("zag-menu", MenuController)
+import { register, MenuController, DialogController } from "stimulus-zag"
+register(application, MenuController, DialogController)
 ```
+
+Registering all 37 is ~731 KB bundled; Menu + Dialog is ~131 KB. See the
+[Rails guide](https://mateomurphy.github.io/stimulus-zag/guide/rails) for the
+importmap gem and a full size breakdown.
 
 ## The `data-part` convention
 

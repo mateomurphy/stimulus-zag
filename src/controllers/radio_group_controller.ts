@@ -23,6 +23,8 @@ type RadioGroupApi = radio.Api
  * Emits `zag-radio-group:change` with `detail` `{ value }`.
  */
 export class RadioGroupController extends ZagController<RadioGroupApi> {
+  static identifier = "zag-radio-group"
+
   static values = {
     value: { type: String, default: "" },
     name: { type: String, default: "" },

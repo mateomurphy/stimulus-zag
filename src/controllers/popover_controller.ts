@@ -22,6 +22,8 @@ type PopoverApi = popover.Api
  * Emits `zag-popover:change` with `detail` `{ open }`.
  */
 export class PopoverController extends ZagController<PopoverApi> {
+  static identifier = "zag-popover"
+
   static values = {
     open: { type: Boolean, default: false },
     modal: { type: Boolean, default: false },

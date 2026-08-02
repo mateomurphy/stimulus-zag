@@ -35,6 +35,8 @@ interface Option {
  * `zag-combobox:input` (`{ inputValue }`) and `zag-combobox:open-change`.
  */
 export class ComboboxController extends ZagController<ComboboxApi> {
+  static identifier = "zag-combobox"
+
   static values = {
     value: { type: Array, default: [] as string[] },
     multiple: { type: Boolean, default: false },
