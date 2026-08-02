@@ -23,6 +23,7 @@ import { SliderController } from "./controllers/slider_controller"
 import { SwitchController } from "./controllers/switch_controller"
 import { TabsController } from "./controllers/tabs_controller"
 import { TagsInputController } from "./controllers/tags_input_controller"
+import { ToastController } from "./controllers/toast_controller"
 import { ToggleGroupController } from "./controllers/toggle_group_controller"
 import { TooltipController } from "./controllers/tooltip_controller"
 
@@ -62,6 +63,7 @@ export {
   SwitchController,
   TabsController,
   TagsInputController,
+  ToastController,
   ToggleGroupController,
   TooltipController,
 }
@@ -95,6 +97,7 @@ export const controllers: Record<string, ControllerConstructor> = {
   "zigzag-switch": SwitchController,
   "zigzag-tabs": TabsController,
   "zigzag-tags-input": TagsInputController,
+  "zigzag-toast": ToastController,
   "zigzag-toggle-group": ToggleGroupController,
   "zigzag-tooltip": TooltipController,
 }

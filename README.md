@@ -33,6 +33,7 @@ else).
 [Slider](#slider--zigzag-slider) ·
 [Switch](#switch--zigzag-switch) · [Tabs](#tabs--zigzag-tabs) ·
 [Tags Input](#tags-input--zigzag-tags-input) ·
+[Toast](#toast--zigzag-toast) ·
 [Toggle Group](#toggle-group--zigzag-toggle-group) ·
 [Tooltip](#tooltip--zigzag-tooltip). More follow the same pattern — see
 [Adding a component](#adding-a-component).
@@ -1079,6 +1080,56 @@ pagination) you provide a `<template>` and Zigzag stamps one out per value.
 
 **Programmatic control:** `value` (getter), `setValue(string[])`, `add(value)`,
 `clear()`.
+
+### Toast — `zigzag-toast`
+
+Stacked toast notifications. Unlike the other components this is imperative and
+group-managed, so it does **not** extend `ZagController`. Put the controller on
+the toast region and provide a `<template>` for one toast; Zigzag renders one per
+toast in the store.
+
+```html
+<div data-controller="zigzag-toast" data-zigzag-toast-placement-value="bottom-end"
+     class="fixed bottom-4 right-4 z-50 flex flex-col gap-2">
+  <template data-zigzag-toast-target="toastTemplate">
+    <div data-part="root"
+         class="rounded-lg bg-white p-4 shadow-lg data-[state=closed]:opacity-0
+                data-[type=error]:bg-red-600 data-[type=error]:text-white">
+      <p data-part="title" class="font-medium"></p>
+      <p data-part="description" class="text-sm"></p>
+      <button data-part="close-trigger" aria-label="Dismiss">×</button>
+    </div>
+  </template>
+</div>
+```
+
+Create toasts by calling the controller (via a
+[Stimulus outlet](https://stimulus.hotwired.dev/reference/outlets)) or by
+dispatching a `zigzag-toast:create` CustomEvent **on the region element**:
+
+```js
+const region = document.querySelector('[data-controller~="zigzag-toast"]')
+region.dispatchEvent(new CustomEvent("zigzag-toast:create", { detail: { title: "Saved!" } }))
+```
+
+**Parts:** `root`, `title`, `description`, `close-trigger`, `action-trigger`
+(rendered per toast from the template).
+
+**Target:** `toastTemplate`.
+
+**Values (options):**
+
+| Attribute                             | Type    | Default        | Description                      |
+| ------------------------------------- | ------- | -------------- | -------------------------------- |
+| `data-zigzag-toast-placement-value`   | String  | `"bottom-end"` | Where toasts appear.             |
+| `data-zigzag-toast-duration-value`    | Number  | `5000`         | Default auto-dismiss (ms).       |
+| `data-zigzag-toast-max-value`         | Number  | `24`           | Max visible toasts.              |
+| `data-zigzag-toast-gap-value`         | Number  | `16`           | Gap between toasts (px).         |
+| `data-zigzag-toast-overlap-value`     | Boolean | `false`        | Overlap stacked toasts.          |
+
+**Imperative API:** `create(options)`, `success(options)`, `error(options)`,
+`info(options)`, `warning(options)` (each returns the toast id), `dismiss(id?)`,
+and `count`. Options: `{ title, description, type, duration, id }`.
 
 ### Toggle Group — `zigzag-toggle-group`
 
