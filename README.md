@@ -155,12 +155,20 @@ A circular dial for choosing an angle (0–360°), with a hidden input for forms
      data-zag-angle-slider-value-value="45">
   <label data-part="label">Angle</label>
   <div data-part="control" class="relative h-24 w-24 rounded-full border">
-    <div data-part="thumb" class="h-3 w-3 rounded-full bg-indigo-600"></div>
+    <div data-part="thumb"
+         class="absolute left-1/2 top-0 -ml-1.5 h-3 w-3 origin-[50%_46px] rounded-full bg-indigo-600"></div>
   </div>
   <span data-part="value-text"></span>
   <input data-part="hidden-input" />
 </div>
 ```
+
+Zag rotates the thumb by `--angle` and leaves the geometry to your CSS: park the
+thumb at 12 o'clock and set its `transform-origin` to the centre of the control
+(above, half of a 96px control less its 2px border), or the knob spins in place
+instead of orbiting the dial.
+
+`value-text` is filled in for you with the angle (`"45deg"`).
 
 **Parts:** `root`, `label`, `control`, `thumb`, `value-text`, `hidden-input`,
 `marker-group`, `marker`.
@@ -951,7 +959,11 @@ hidden select.
 ### Signature Pad — `zag-signature-pad`
 
 Draw a signature with a pointer and capture it as SVG paths / a data URL.
-Committed strokes are dynamic, so you provide an `<template>` for a path.
+Strokes are dynamic, so you provide a `<template>` for a path; stimulus-zag
+renders one per committed stroke plus the one under the pointer, so ink appears
+as you draw. Author the template as a plain `<path>` — it is rebuilt in the SVG
+namespace for you (markup inside a `<template>` parses as HTML, and an HTML
+`<path>` paints nothing).
 
 ```html
 <div data-controller="zag-signature-pad" data-part="root">

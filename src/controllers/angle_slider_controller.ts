@@ -42,7 +42,14 @@ export class AngleSliderController extends ZagController<AngleSliderApi> {
     label: (api) => api.getLabelProps(),
     control: (api) => api.getControlProps(),
     thumb: (api) => api.getThumbProps(),
-    valueText: (api) => api.getValueTextProps(),
+    valueText: {
+      // Zag has no children prop for this part, so write the angle ourselves —
+      // an empty `value-text` is the whole point of the part.
+      each: (api, el) => {
+        el.textContent = api.valueAsDegree
+        return api.getValueTextProps()
+      },
+    },
     hiddenInput: (api) => api.getHiddenInputProps(),
     markerGroup: (api) => api.getMarkerGroupProps(),
     marker: { each: (api, el) => api.getMarkerProps({ value: Number(el.dataset.value) }) },

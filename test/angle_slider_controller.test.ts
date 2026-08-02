@@ -29,4 +29,11 @@ describe("AngleSliderController", () => {
     expect(mounted.controller.value).toBe(90)
     expect(changes.at(-1)).toBe(90)
   })
+  it("writes the angle into value-text", async () => {
+    mounted = await setup()
+    expect(part(mounted.root, "value-text").textContent).toBe("45deg")
+    mounted.controller.setValue(90)
+    await tick()
+    expect(part(mounted.root, "value-text").textContent).toBe("90deg")
+  })
 })

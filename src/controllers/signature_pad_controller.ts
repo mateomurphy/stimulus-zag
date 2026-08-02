@@ -3,6 +3,8 @@ import { ZagController, type PartsMap } from "../zag_controller"
 
 type SignaturePadApi = signaturePad.Api
 
+const SVG_NAMESPACE = "http://www.w3.org/2000/svg"
+
 /**
  * Headless signature pad (draw with a pointer, capture as SVG paths).
  *
@@ -56,8 +58,7 @@ export class SignaturePadController extends ZagController<SignaturePadApi> {
   protected machine: signaturePad.Machine = signaturePad.machine
   protected connectApi = signaturePad.connect
 
-  private pathsSignature = ""
-  private pathNodes: HTMLElement[] = []
+  private pathNodes: Element[] = []
   private dataUrl = ""
 
   protected get machineProps() {
@@ -78,36 +79,43 @@ export class SignaturePadController extends ZagController<SignaturePadApi> {
     }
   }
 
-  /** Render one path element per committed stroke. */
+  /** Render one path element per committed stroke, plus the one being drawn. */
   protected prepare(api: SignaturePadApi): void {
     const segment = this.element.querySelector<HTMLElement>('[data-part="segment"]')
     if (!segment || !this.hasPathTemplateTarget) return
 
-    const paths = api.paths
-    const signature = JSON.stringify(paths)
-    if (signature !== this.pathsSignature) {
-      this.pathsSignature = signature
-      for (const node of this.pathNodes) node.remove()
-      this.pathNodes = []
-      for (const _path of paths) {
-        const node = this.pathTemplateTarget.content.firstElementChild!.cloneNode(true) as HTMLElement
-        segment.appendChild(node)
-        this.pathNodes.push(node)
-      }
+    // `currentPath` is the stroke under the pointer right now — render it last so
+    // ink appears as you draw rather than only once you lift the pointer.
+    const paths: string[] = api.currentPath ? [...api.paths, api.currentPath] : api.paths
+
+    while (this.pathNodes.length > paths.length) this.pathNodes.pop()!.remove()
+    while (this.pathNodes.length < paths.length) {
+      const node = this.clonePath()
+      segment.appendChild(node)
+      this.pathNodes.push(node)
     }
 
     this.pathNodes.forEach((node, index) => {
-      this.spread(node, api.getSegmentPathProps({ path: paths[index]! }))
+      this.spread(node as HTMLElement, api.getSegmentPathProps({ path: paths[index]! }))
     })
 
     const hiddenInput = this.element.querySelector<HTMLElement>('[data-part="hidden-input"]')
     if (hiddenInput) this.spread(hiddenInput, api.getHiddenInputProps({ value: this.dataUrl }))
   }
 
+  /**
+   * Clone the author's path template. Markup inside a `<template>` parses as
+   * HTML, so a bare `<path>` comes out as an `HTMLUnknownElement` that an `<svg>`
+   * renders as nothing — rebuild those in the SVG namespace.
+   */
+  private clonePath(): Element {
+    const source = this.pathTemplateTarget.content.firstElementChild!
+    return source.namespaceURI === SVG_NAMESPACE ? source.cloneNode(true) as Element : toSvgElement(source)
+  }
+
   disconnect(): void {
     for (const node of this.pathNodes) node.remove()
     this.pathNodes = []
-    this.pathsSignature = ""
     super.disconnect()
   }
 
@@ -137,4 +145,12 @@ export class SignaturePadController extends ZagController<SignaturePadApi> {
   readOnlyValueChanged(): void {
     this.reconfigure()
   }
+}
+
+/** Rebuild an HTML-parsed element (and its children) in the SVG namespace. */
+function toSvgElement(source: Element): Element {
+  const element = document.createElementNS(SVG_NAMESPACE, source.tagName.toLowerCase())
+  for (const { name, value } of Array.from(source.attributes)) element.setAttribute(name, value)
+  for (const child of Array.from(source.children)) element.appendChild(toSvgElement(child))
+  return element
 }
