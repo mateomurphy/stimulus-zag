@@ -3,7 +3,7 @@ import { RadioGroupController } from "../src/index"
 import { mount, tick, type MountResult } from "./helpers"
 
 const FIXTURE = `
-  <div data-controller="zigzag-radio-group" data-part="root" data-zigzag-radio-group-name-value="plan">
+  <div data-controller="zag-radio-group" data-part="root" data-zag-radio-group-name-value="plan">
     <span data-part="label">Plan</span>
     <label data-part="item" data-value="basic">
       <input data-part="item-hidden-input" />
@@ -20,7 +20,7 @@ const FIXTURE = `
 
 let mounted: MountResult<RadioGroupController>
 const setup = (html = FIXTURE) =>
-  mount<RadioGroupController>(html, "zigzag-radio-group", RadioGroupController)
+  mount<RadioGroupController>(html, "zag-radio-group", RadioGroupController)
 
 const itemInput = (root: HTMLElement, value: string) =>
   root.querySelector<HTMLInputElement>(`[data-value="${value}"] [data-part="item-hidden-input"]`)!
@@ -49,10 +49,10 @@ describe("RadioGroupController", () => {
     expect(control.getAttribute("data-state")).toBe("checked")
   })
 
-  it("emits zigzag-radio-group:change with the selected value", async () => {
+  it("emits zag-radio-group:change with the selected value", async () => {
     mounted = await setup()
     const changes: (string | null)[] = []
-    mounted.root.addEventListener("zigzag-radio-group:change", (e) => {
+    mounted.root.addEventListener("zag-radio-group:change", (e) => {
       changes.push((e as CustomEvent).detail.value)
     })
 
@@ -65,8 +65,8 @@ describe("RadioGroupController", () => {
   it("honors the default-selected value", async () => {
     mounted = await setup(
       FIXTURE.replace(
-        'data-controller="zigzag-radio-group"',
-        'data-controller="zigzag-radio-group" data-zigzag-radio-group-value-value="pro"',
+        'data-controller="zag-radio-group"',
+        'data-controller="zag-radio-group" data-zag-radio-group-value-value="pro"',
       ),
     )
     expect(mounted.controller.value).toBe("pro")

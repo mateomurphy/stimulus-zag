@@ -10,9 +10,9 @@ type TimerApi = timer.Api
  * triggers carry `data-action` (`start`/`pause`/`resume`/`reset`).
  *
  * ```html
- * <div data-controller="zigzag-timer" data-part="root"
- *      data-zigzag-timer-target-ms-value="60000"
- *      data-zigzag-timer-countdown-value="true">
+ * <div data-controller="zag-timer" data-part="root"
+ *      data-zag-timer-target-ms-value="60000"
+ *      data-zag-timer-countdown-value="true">
  *   <div data-part="area">
  *     <div data-part="item" data-type="minutes"><span data-part="item-value"></span></div>
  *     <span data-part="separator">:</span>
@@ -25,7 +25,7 @@ type TimerApi = timer.Api
  * </div>
  * ```
  *
- * Emits `zigzag-timer:tick` and `zigzag-timer:complete`.
+ * Emits `zag-timer:tick` and `zag-timer:complete`.
  */
 export class TimerController extends ZagController<TimerApi> {
   static values = {

@@ -7,8 +7,8 @@ type TabsApi = tabs.Api
  * Headless tabs.
  *
  * ```html
- * <div data-controller="zigzag-tabs" data-part="root"
- *      data-zigzag-tabs-value-value="account">
+ * <div data-controller="zag-tabs" data-part="root"
+ *      data-zag-tabs-value-value="account">
  *   <div data-part="list" class="flex gap-2">
  *     <button data-part="trigger" data-value="account" class="...">Account</button>
  *     <button data-part="trigger" data-value="billing" class="...">Billing</button>
@@ -19,7 +19,7 @@ type TabsApi = tabs.Api
  * ```
  *
  * Each `trigger` and `content` carries a `data-value` that pairs them up.
- * Emits `zigzag-tabs:change` with `detail` `{ value }`.
+ * Emits `zag-tabs:change` with `detail` `{ value }`.
  */
 export class TabsController extends ZagController<TabsApi> {
   static values = {

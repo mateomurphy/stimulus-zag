@@ -13,12 +13,12 @@ interface StepConfig {
 /**
  * Headless product tour / onboarding walkthrough.
  *
- * Steps are configured as JSON (each with a CSS `target` selector); Zigzag
+ * Steps are configured as JSON (each with a CSS `target` selector); stimulus-zag
  * positions a single reused content popover over each target in turn.
  *
  * ```html
- * <div data-controller="zigzag-tour"
- *      data-zigzag-tour-steps-value='[
+ * <div data-controller="zag-tour"
+ *      data-zag-tour-steps-value='[
  *        {"id":"s1","target":"#save","title":"Save","description":"Save your work here."},
  *        {"id":"s2","target":"#share","title":"Share","description":"Share with your team."}
  *      ]'>
@@ -38,7 +38,7 @@ interface StepConfig {
  * ```
  *
  * Start it with the controller's `start()` (e.g. via a Stimulus outlet or the
- * `zigzag-tour:start` event). Emits `zigzag-tour:status-change`.
+ * `zag-tour:start` event). Emits `zag-tour:status-change`.
  */
 export class TourController extends ZagController<TourApi> {
   static values = {
@@ -79,11 +79,11 @@ export class TourController extends ZagController<TourApi> {
 
   connect(): void {
     super.connect()
-    this.element.addEventListener("zigzag-tour:start", this.startHandler)
+    this.element.addEventListener("zag-tour:start", this.startHandler)
   }
 
   disconnect(): void {
-    this.element.removeEventListener("zigzag-tour:start", this.startHandler)
+    this.element.removeEventListener("zag-tour:start", this.startHandler)
     super.disconnect()
   }
 

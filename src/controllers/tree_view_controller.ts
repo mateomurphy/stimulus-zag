@@ -13,11 +13,11 @@ interface Node {
  *
  * Author the tree as nested DOM: each node is a `branch` (has children) or an
  * `item` (leaf), carrying `data-value` (and optional `data-name`). A branch's
- * children live in its `branch-content`. Zigzag builds the Zag tree collection
+ * children live in its `branch-content`. stimulus-zag builds the Zag tree collection
  * from that structure and resolves each node's props from it.
  *
  * ```html
- * <div data-controller="zigzag-tree-view" data-part="root">
+ * <div data-controller="zag-tree-view" data-part="root">
  *   <div data-part="tree">
  *     <div data-part="branch" data-value="src">
  *       <div data-part="branch-control">
@@ -33,7 +33,7 @@ interface Node {
  * </div>
  * ```
  *
- * Emits `zigzag-tree-view:expanded-change` (`{ expandedValue }`) and
+ * Emits `zag-tree-view:expanded-change` (`{ expandedValue }`) and
  * `:selection-change` (`{ selectedValue }`).
  */
 export class TreeViewController extends ZagController<TreeViewApi> {

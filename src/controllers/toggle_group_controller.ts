@@ -8,14 +8,14 @@ type ToggleGroupApi = toggleGroup.Api
  * toolbar). Single- or multiple-select.
  *
  * ```html
- * <div data-controller="zigzag-toggle-group" data-part="root"
- *      data-zigzag-toggle-group-multiple-value="true">
+ * <div data-controller="zag-toggle-group" data-part="root"
+ *      data-zag-toggle-group-multiple-value="true">
  *   <button data-part="item" data-value="bold"   class="... data-[state=on]:bg-slate-200">B</button>
  *   <button data-part="item" data-value="italic" class="... data-[state=on]:bg-slate-200">I</button>
  * </div>
  * ```
  *
- * Emits `zigzag-toggle-group:change` with `detail` `{ value: string[] }`.
+ * Emits `zag-toggle-group:change` with `detail` `{ value: string[] }`.
  */
 export class ToggleGroupController extends ZagController<ToggleGroupApi> {
   static values = {

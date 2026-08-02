@@ -7,8 +7,8 @@ type NumberInputApi = numberInput.Api
  * Headless number input with increment/decrement steppers.
  *
  * ```html
- * <div data-controller="zigzag-number-input" data-part="root"
- *      data-zigzag-number-input-min-value="0" data-zigzag-number-input-max-value="10">
+ * <div data-controller="zag-number-input" data-part="root"
+ *      data-zag-number-input-min-value="0" data-zag-number-input-max-value="10">
  *   <label data-part="label">Quantity</label>
  *   <div data-part="control" class="flex">
  *     <button data-part="decrement-trigger">−</button>
@@ -18,7 +18,7 @@ type NumberInputApi = numberInput.Api
  * </div>
  * ```
  *
- * Emits `zigzag-number-input:change` with `detail` `{ value, valueAsNumber }`.
+ * Emits `zag-number-input:change` with `detail` `{ value, valueAsNumber }`.
  */
 export class NumberInputController extends ZagController<NumberInputApi> {
   static values = {

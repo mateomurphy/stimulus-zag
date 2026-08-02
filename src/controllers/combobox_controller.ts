@@ -11,12 +11,12 @@ interface Option {
 /**
  * Headless combobox — an autocomplete text input with a filtered list.
  *
- * Options are authored as `item` parts carrying `data-value`; Zigzag builds the
+ * Options are authored as `item` parts carrying `data-value`; stimulus-zag builds the
  * Zag collection from them and filters it client-side as you type (matching the
  * label, case-insensitive), hiding items that don't match.
  *
  * ```html
- * <div data-controller="zigzag-combobox" data-part="root">
+ * <div data-controller="zag-combobox" data-part="root">
  *   <label data-part="label">Fruit</label>
  *   <div data-part="control">
  *     <input data-part="input" />
@@ -31,8 +31,8 @@ interface Option {
  * </div>
  * ```
  *
- * Emits `zigzag-combobox:change` (`{ value, items }`),
- * `zigzag-combobox:input` (`{ inputValue }`) and `zigzag-combobox:open-change`.
+ * Emits `zag-combobox:change` (`{ value, items }`),
+ * `zag-combobox:input` (`{ inputValue }`) and `zag-combobox:open-change`.
  */
 export class ComboboxController extends ZagController<ComboboxApi> {
   static values = {

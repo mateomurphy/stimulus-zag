@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from "vitest"
 import { TimerController } from "../src/index"
 import { mount, tick, type MountResult } from "./helpers"
 const FIXTURE = `
-  <div data-controller="zigzag-timer" data-part="root" data-zigzag-timer-target-ms-value="60000" data-zigzag-timer-countdown-value="true">
+  <div data-controller="zag-timer" data-part="root" data-zag-timer-target-ms-value="60000" data-zag-timer-countdown-value="true">
     <div data-part="area">
       <div data-part="item" data-type="minutes"><span data-part="item-value"></span></div>
       <span data-part="separator">:</span>
@@ -15,7 +15,7 @@ const FIXTURE = `
   </div>
 `
 let mounted: MountResult<TimerController>
-const setup = (html = FIXTURE) => mount<TimerController>(html, "zigzag-timer", TimerController)
+const setup = (html = FIXTURE) => mount<TimerController>(html, "zag-timer", TimerController)
 afterEach(() => mounted?.teardown())
 describe("TimerController", () => {
   it("renders the segments and starts not running", async () => {

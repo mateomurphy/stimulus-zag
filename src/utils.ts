@@ -5,7 +5,7 @@ let counter = 0
  * the ids/aria relationships between parts. We prefer the host element's own
  * `id` when present and fall back to one of these.
  */
-export function uid(prefix = "zigzag"): string {
+export function uid(prefix = "stimulus-zag"): string {
   counter += 1
   return `${prefix}-${counter}`
 }

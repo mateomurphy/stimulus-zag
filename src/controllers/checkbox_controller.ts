@@ -8,8 +8,8 @@ type CheckboxApi = checkbox.Api
  * submits with a Rails form like any other field.
  *
  * ```html
- * <label data-controller="zigzag-checkbox" data-part="root"
- *        data-zigzag-checkbox-name-value="terms">
+ * <label data-controller="zag-checkbox" data-part="root"
+ *        data-zag-checkbox-name-value="terms">
  *   <input data-part="hidden-input" />
  *   <span data-part="control" class="... data-[state=checked]:bg-indigo-600">
  *     <span data-part="indicator" class="data-[state=unchecked]:hidden">✓</span>
@@ -18,7 +18,7 @@ type CheckboxApi = checkbox.Api
  * </label>
  * ```
  *
- * Emits `zigzag-checkbox:change` with `detail` `{ checked }` (which may be
+ * Emits `zag-checkbox:change` with `detail` `{ checked }` (which may be
  * `"indeterminate"`).
  */
 export class CheckboxController extends ZagController<CheckboxApi> {

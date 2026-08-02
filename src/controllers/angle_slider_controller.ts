@@ -7,8 +7,8 @@ type AngleSliderApi = angleSlider.Api
  * Headless angle slider (a circular dial, 0–360°).
  *
  * ```html
- * <div data-controller="zigzag-angle-slider" data-part="root"
- *      data-zigzag-angle-slider-value-value="45">
+ * <div data-controller="zag-angle-slider" data-part="root"
+ *      data-zag-angle-slider-value-value="45">
  *   <label data-part="label">Angle</label>
  *   <div data-part="control">
  *     <div data-part="thumb"></div>
@@ -18,7 +18,7 @@ type AngleSliderApi = angleSlider.Api
  * </div>
  * ```
  *
- * Emits `zigzag-angle-slider:change` with `detail` `{ value }` (degrees).
+ * Emits `zag-angle-slider:change` with `detail` `{ value }` (degrees).
  */
 export class AngleSliderController extends ZagController<AngleSliderApi> {
   static values = {

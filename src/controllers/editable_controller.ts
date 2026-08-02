@@ -7,8 +7,8 @@ type EditableApi = editable.Api
  * Headless inline-editable text.
  *
  * ```html
- * <div data-controller="zigzag-editable" data-part="root"
- *      data-zigzag-editable-value-value="Ada Lovelace">
+ * <div data-controller="zag-editable" data-part="root"
+ *      data-zag-editable-value-value="Ada Lovelace">
  *   <label data-part="label">Name</label>
  *   <div data-part="area">
  *     <span data-part="preview"></span>
@@ -22,7 +22,7 @@ type EditableApi = editable.Api
  * </div>
  * ```
  *
- * Emits `zigzag-editable:change` while editing and `zigzag-editable:commit`
+ * Emits `zag-editable:change` while editing and `zag-editable:commit`
  * when a value is committed — both with `detail` `{ value }`.
  */
 export class EditableController extends ZagController<EditableApi> {

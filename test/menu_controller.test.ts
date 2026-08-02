@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from "vitest"
 import { mountMenu, tick, type MountResult } from "./helpers"
 
 const FIXTURE = `
-  <div data-controller="zigzag-menu" id="edit-menu">
+  <div data-controller="zag-menu" id="edit-menu">
     <button data-part="trigger">
       Options <span data-part="indicator">v</span>
     </button>
@@ -86,10 +86,10 @@ describe("MenuController", () => {
     expect(enabled.hasAttribute("data-disabled")).toBe(false)
   })
 
-  it("emits zigzag-menu:select with the chosen value when an item is clicked", async () => {
+  it("emits zag-menu:select with the chosen value when an item is clicked", async () => {
     mounted = await mountMenu(FIXTURE)
     const selected: string[] = []
-    mounted.root.addEventListener("zigzag-menu:select", (event) => {
+    mounted.root.addEventListener("zag-menu:select", (event) => {
       selected.push((event as CustomEvent).detail.value)
     })
 
@@ -116,7 +116,7 @@ describe("MenuController", () => {
 
   it("tears down cleanly on disconnect (no listeners left firing)", async () => {
     mounted = await mountMenu(FIXTURE)
-    const controllerElement = mounted.root.querySelector('[data-controller~="zigzag-menu"]')!
+    const controllerElement = mounted.root.querySelector('[data-controller~="zag-menu"]')!
     const trigger = mounted.root.querySelector('[data-part="trigger"]')!
 
     // Remove the controller — Stimulus calls disconnect().

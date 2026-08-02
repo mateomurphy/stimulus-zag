@@ -10,15 +10,15 @@ type SplitterApi = splitter.Api
  * adjacent panels (`"a:b"`). The `panels` config is derived from the DOM.
  *
  * ```html
- * <div data-controller="zigzag-splitter" data-part="root"
- *      data-zigzag-splitter-size-value="[50,50]">
+ * <div data-controller="zag-splitter" data-part="root"
+ *      data-zag-splitter-size-value="[50,50]">
  *   <div data-part="panel" data-panel-id="a">A</div>
  *   <div data-part="resize-trigger" data-id="a:b"></div>
  *   <div data-part="panel" data-panel-id="b">B</div>
  * </div>
  * ```
  *
- * Emits `zigzag-splitter:resize` with `detail` `{ size }`.
+ * Emits `zag-splitter:resize` with `detail` `{ size }`.
  */
 export class SplitterController extends ZagController<SplitterApi> {
   static values = {

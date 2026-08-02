@@ -7,8 +7,8 @@ type ClipboardApi = clipboard.Api
  * Headless "copy to clipboard" control.
  *
  * ```html
- * <div data-controller="zigzag-clipboard" data-part="root"
- *      data-zigzag-clipboard-value-value="npm install zigzag">
+ * <div data-controller="zag-clipboard" data-part="root"
+ *      data-zag-clipboard-value-value="npm install stimulus-zag">
  *   <label data-part="label">Install</label>
  *   <div data-part="control" class="flex">
  *     <input data-part="input" class="..." />
@@ -20,7 +20,7 @@ type ClipboardApi = clipboard.Api
  * ```
  *
  * The `indicator` reflects `data-state="copied" | "idle"` for styling.
- * Emits `zigzag-clipboard:copy` with `detail` `{ copied }`.
+ * Emits `zag-clipboard:copy` with `detail` `{ copied }`.
  */
 export class ClipboardController extends ZagController<ClipboardApi> {
   static values = {

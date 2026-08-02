@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Zigzag — headless menu demo</title>
+    <title>stimulus-zag — headless menu demo</title>
 
     <!-- Tailwind (Play CDN) — only for the demo; your Rails app uses its own build. -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -60,28 +60,28 @@
           "@zag-js/signature-pad": "https://esm.sh/@zag-js/signature-pad@1.43.0?external=@zag-js/core",
           "@zag-js/tour": "https://esm.sh/@zag-js/tour@1.43.0?external=@zag-js/core",
           "@zag-js/time-picker": "https://esm.sh/@zag-js/time-picker@1.22.1",
-          "zigzag": "../dist/index.js"
+          "stimulus-zag": "../dist/index.js"
         }
       }
     </script>
 
     <script type="module">
       import { Application } from "@hotwired/stimulus"
-      import { registerZigzag } from "zigzag"
+      import { registerStimulusZag } from "stimulus-zag"
 
       const application = Application.start()
-      registerZigzag(application)
+      registerStimulusZag(application)
 
       // Listen for the select event the menu emits.
-      document.addEventListener("zigzag-menu:select", (event) => {
+      document.addEventListener("zag-menu:select", (event) => {
         const status = document.getElementById("status")
         status.textContent = `Selected: ${event.detail.value}`
       })
 
       // Toast demo buttons dispatch a create event on the toast region.
-      const toastRegion = document.querySelector('[data-controller~="zigzag-toast"]')
+      const toastRegion = document.querySelector('[data-controller~="zag-toast"]')
       const toast = (detail) =>
-        toastRegion?.dispatchEvent(new CustomEvent("zigzag-toast:create", { detail }))
+        toastRegion?.dispatchEvent(new CustomEvent("zag-toast:create", { detail }))
       document.getElementById("toast-success")?.addEventListener("click", () =>
         toast({ type: "success", title: "Saved!", description: "Your changes are live." }),
       )
@@ -90,9 +90,9 @@
       )
 
       // Start the tour when its button is clicked.
-      const tourRegion = document.querySelector('[data-controller~="zigzag-tour"]')
+      const tourRegion = document.querySelector('[data-controller~="zag-tour"]')
       document.getElementById("start-tour")?.addEventListener("click", () =>
-        tourRegion?.dispatchEvent(new CustomEvent("zigzag-tour:start")),
+        tourRegion?.dispatchEvent(new CustomEvent("zag-tour:start")),
       )
     </script>
   </head>
@@ -100,7 +100,7 @@
   <body class="h-full bg-slate-50 text-slate-900 antialiased">
     <main class="mx-auto flex min-h-full max-w-2xl flex-col gap-10 px-6 py-16">
       <header class="space-y-2">
-        <h1 class="text-3xl font-semibold tracking-tight">Zigzag</h1>
+        <h1 class="text-3xl font-semibold tracking-tight">stimulus-zag</h1>
         <p class="text-slate-600">
           Headless, accessible components for Rails + Stimulus, powered by
           <a class="underline" href="https://zagjs.com">Zag.js</a>. Behavior is
@@ -112,7 +112,7 @@
       <section class="space-y-4">
         <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Menu</h2>
 
-        <div data-controller="zigzag-menu" class="relative inline-block text-left">
+        <div data-controller="zag-menu" class="relative inline-block text-left">
           <button
             data-part="trigger"
             class="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium shadow-sm transition hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 data-[state=open]:bg-slate-100"
@@ -165,9 +165,9 @@
         <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Accordion</h2>
 
         <div
-          data-controller="zigzag-accordion"
+          data-controller="zag-accordion"
           data-part="root"
-          data-zigzag-accordion-collapsible-value="true"
+          data-zag-accordion-collapsible-value="true"
           class="divide-y divide-slate-200 rounded-lg border border-slate-200 bg-white"
         >
           <div data-part="item" data-value="shipping" class="px-4">
@@ -221,9 +221,9 @@
         <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Tabs</h2>
 
         <div
-          data-controller="zigzag-tabs"
+          data-controller="zag-tabs"
           data-part="root"
-          data-zigzag-tabs-value-value="account"
+          data-zag-tabs-value-value="account"
           class="rounded-lg border border-slate-200 bg-white p-4"
         >
           <div data-part="list" class="flex gap-1 border-b border-slate-200">
@@ -256,7 +256,7 @@
       <section class="space-y-4">
         <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Dialog</h2>
 
-        <div data-controller="zigzag-dialog">
+        <div data-controller="zag-dialog">
           <button
             data-part="trigger"
             class="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-red-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
@@ -299,7 +299,7 @@
         <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Collapsible</h2>
 
         <div
-          data-controller="zigzag-collapsible"
+          data-controller="zag-collapsible"
           data-part="root"
           class="rounded-lg border border-slate-200 bg-white p-4"
         >
@@ -325,9 +325,9 @@
         <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Switch</h2>
 
         <label
-          data-controller="zigzag-switch"
+          data-controller="zag-switch"
           data-part="root"
-          data-zigzag-switch-name-value="notifications"
+          data-zag-switch-name-value="notifications"
           class="flex cursor-pointer items-center gap-3"
         >
           <input data-part="hidden-input" />
@@ -349,9 +349,9 @@
         <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Checkbox</h2>
 
         <label
-          data-controller="zigzag-checkbox"
+          data-controller="zag-checkbox"
           data-part="root"
-          data-zigzag-checkbox-name-value="terms"
+          data-zag-checkbox-name-value="terms"
           class="flex cursor-pointer items-center gap-3"
         >
           <input data-part="hidden-input" />
@@ -370,10 +370,10 @@
         <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Radio Group</h2>
 
         <div
-          data-controller="zigzag-radio-group"
+          data-controller="zag-radio-group"
           data-part="root"
-          data-zigzag-radio-group-name-value="plan"
-          data-zigzag-radio-group-value-value="pro"
+          data-zag-radio-group-name-value="plan"
+          data-zag-radio-group-value-value="pro"
           class="space-y-2"
         >
           <span data-part="label" class="text-sm font-medium">Choose a plan</span>
@@ -405,9 +405,9 @@
         <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Progress</h2>
 
         <div
-          data-controller="zigzag-progress"
+          data-controller="zag-progress"
           data-part="root"
-          data-zigzag-progress-value-value="65"
+          data-zag-progress-value-value="65"
           class="space-y-1"
         >
           <div class="flex items-center justify-between text-sm">
@@ -429,9 +429,9 @@
         <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Editable</h2>
 
         <div
-          data-controller="zigzag-editable"
+          data-controller="zag-editable"
           data-part="root"
-          data-zigzag-editable-value-value="Ada Lovelace"
+          data-zag-editable-value-value="Ada Lovelace"
           class="max-w-sm"
         >
           <div data-part="area" class="flex items-center gap-2">
@@ -451,9 +451,9 @@
         <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Clipboard</h2>
 
         <div
-          data-controller="zigzag-clipboard"
+          data-controller="zag-clipboard"
           data-part="root"
-          data-zigzag-clipboard-value-value="npm install zigzag"
+          data-zag-clipboard-value-value="npm install stimulus-zag"
           class="space-y-1"
         >
           <label data-part="label" class="text-sm font-medium">Install</label>
@@ -477,7 +477,7 @@
         <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Avatar</h2>
 
         <div class="flex items-center gap-4">
-          <div data-controller="zigzag-avatar" data-part="root" class="relative h-12 w-12">
+          <div data-controller="zag-avatar" data-part="root" class="relative h-12 w-12">
             <img
               data-part="image"
               src="https://i.pravatar.cc/96?img=5"
@@ -491,7 +491,7 @@
           </div>
 
           <!-- Broken src → the fallback shows -->
-          <div data-controller="zigzag-avatar" data-part="root" class="relative h-12 w-12">
+          <div data-controller="zag-avatar" data-part="root" class="relative h-12 w-12">
             <img
               data-part="image"
               src="/does-not-exist.jpg"
@@ -510,7 +510,7 @@
       <section class="space-y-4">
         <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Color Picker</h2>
 
-        <div data-controller="zigzag-color-picker" data-part="root" data-zigzag-color-picker-value-value="#6366f1" class="relative inline-block">
+        <div data-controller="zag-color-picker" data-part="root" data-zag-color-picker-value-value="#6366f1" class="relative inline-block">
           <button data-part="trigger" class="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm shadow-sm hover:bg-slate-50">
             <span class="h-5 w-5 rounded border border-slate-300" style="background: var(--value, #6366f1)"></span>
             <span data-part="value-text"></span>
@@ -536,7 +536,7 @@
       <section class="space-y-4">
         <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Date Picker</h2>
 
-        <div data-controller="zigzag-date-picker" data-part="root" class="relative inline-block">
+        <div data-controller="zag-date-picker" data-part="root" class="relative inline-block">
           <div data-part="control" class="flex">
             <input data-part="input" placeholder="YYYY-MM-DD" class="rounded-l-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-200" />
             <button data-part="trigger" class="rounded-r-lg border border-l-0 border-slate-300 bg-white px-3 hover:bg-slate-50" aria-label="Open calendar">📅</button>
@@ -549,15 +549,15 @@
                 <button data-part="next-trigger" class="rounded px-2 py-1 hover:bg-slate-100" aria-label="Next month">›</button>
               </div>
               <div data-part="table">
-                <div data-part="table-head"><div data-zigzag-date-picker-target="weekdays" role="row" class="grid grid-cols-7 text-center"></div></div>
-                <div data-part="table-body" data-zigzag-date-picker-target="weeks" class="mt-1"></div>
+                <div data-part="table-head"><div data-zag-date-picker-target="weekdays" role="row" class="grid grid-cols-7 text-center"></div></div>
+                <div data-part="table-body" data-zag-date-picker-target="weeks" class="mt-1"></div>
               </div>
             </div>
           </div>
 
-          <template data-zigzag-date-picker-target="weekdayTemplate"><span role="columnheader" class="py-1 text-xs font-medium text-slate-400"></span></template>
-          <template data-zigzag-date-picker-target="dayRowTemplate"><div data-part="table-row" role="row" class="grid grid-cols-7"></div></template>
-          <template data-zigzag-date-picker-target="dayCellTemplate">
+          <template data-zag-date-picker-target="weekdayTemplate"><span role="columnheader" class="py-1 text-xs font-medium text-slate-400"></span></template>
+          <template data-zag-date-picker-target="dayRowTemplate"><div data-part="table-row" role="row" class="grid grid-cols-7"></div></template>
+          <template data-zag-date-picker-target="dayCellTemplate">
             <div data-part="table-cell" class="p-0.5 text-center">
               <button data-part="table-cell-trigger" class="h-9 w-9 rounded-full text-sm hover:bg-slate-100 data-[selected]:bg-indigo-600 data-[selected]:text-white data-[today]:font-bold data-[outside-range]:text-slate-300 data-[disabled]:opacity-30"></button>
             </div>
@@ -569,7 +569,7 @@
       <section class="space-y-4">
         <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Combobox</h2>
 
-        <div data-controller="zigzag-combobox" data-part="root" class="relative max-w-xs">
+        <div data-controller="zag-combobox" data-part="root" class="relative max-w-xs">
           <label data-part="label" class="mb-1 block text-sm font-medium">Search a fruit</label>
           <div data-part="control" class="flex items-center rounded-lg border border-slate-300 bg-white focus-within:ring-2 focus-within:ring-indigo-200">
             <input data-part="input" placeholder="Type to filter…" class="w-full rounded-l-lg px-3 py-2 text-sm focus:outline-none" />
@@ -592,9 +592,9 @@
         <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Select</h2>
 
         <div
-          data-controller="zigzag-select"
+          data-controller="zag-select"
           data-part="root"
-          data-zigzag-select-name-value="fruit"
+          data-zag-select-name-value="fruit"
           class="relative max-w-xs"
         >
           <button
@@ -632,9 +632,9 @@
         <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Slider</h2>
 
         <div
-          data-controller="zigzag-slider"
+          data-controller="zag-slider"
           data-part="root"
-          data-zigzag-slider-value-value="[40]"
+          data-zag-slider-value-value="[40]"
           class="max-w-sm space-y-2"
         >
           <label data-part="label" class="text-sm font-medium">Volume</label>
@@ -657,11 +657,11 @@
         <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Number Input</h2>
 
         <div
-          data-controller="zigzag-number-input"
+          data-controller="zag-number-input"
           data-part="root"
-          data-zigzag-number-input-value-value="1"
-          data-zigzag-number-input-min-value="0"
-          data-zigzag-number-input-max-value="99"
+          data-zag-number-input-value-value="1"
+          data-zag-number-input-min-value="0"
+          data-zag-number-input-max-value="99"
           class="space-y-1"
         >
           <label data-part="label" class="text-sm font-medium">Quantity</label>
@@ -689,10 +689,10 @@
         <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Pagination</h2>
 
         <nav
-          data-controller="zigzag-pagination"
+          data-controller="zag-pagination"
           data-part="root"
-          data-zigzag-pagination-count-value="200"
-          data-zigzag-pagination-page-size-value="20"
+          data-zag-pagination-count-value="200"
+          data-zag-pagination-page-size-value="20"
           class="flex items-center gap-1"
           aria-label="Pagination"
         >
@@ -701,8 +701,8 @@
             class="rounded-md border border-slate-300 px-3 py-1.5 text-sm hover:bg-slate-50 disabled:opacity-40"
           >Prev</button>
 
-          <ul data-zigzag-pagination-target="list" class="flex items-center gap-1">
-            <template data-zigzag-pagination-target="pageTemplate">
+          <ul data-zag-pagination-target="list" class="flex items-center gap-1">
+            <template data-zag-pagination-target="pageTemplate">
               <li>
                 <button
                   data-part="item"
@@ -710,7 +710,7 @@
                 ></button>
               </li>
             </template>
-            <template data-zigzag-pagination-target="ellipsisTemplate">
+            <template data-zag-pagination-target="ellipsisTemplate">
               <li><span data-part="ellipsis" class="px-2 text-slate-400">…</span></li>
             </template>
           </ul>
@@ -727,9 +727,9 @@
         <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Pin Input</h2>
 
         <div
-          data-controller="zigzag-pin-input"
+          data-controller="zag-pin-input"
           data-part="root"
-          data-zigzag-pin-input-otp-value="true"
+          data-zag-pin-input-otp-value="true"
           class="space-y-1"
         >
           <label data-part="label" class="text-sm font-medium">Verification code</label>
@@ -747,7 +747,7 @@
       <section class="space-y-4">
         <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Popover</h2>
 
-        <div data-controller="zigzag-popover" class="relative inline-block">
+        <div data-controller="zag-popover" class="relative inline-block">
           <button
             data-part="trigger"
             class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium shadow-sm transition hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
@@ -780,10 +780,10 @@
         <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Rating Group</h2>
 
         <div
-          data-controller="zigzag-rating-group"
+          data-controller="zag-rating-group"
           data-part="root"
-          data-zigzag-rating-group-name-value="rating"
-          data-zigzag-rating-group-value-value="3"
+          data-zag-rating-group-name-value="rating"
+          data-zag-rating-group-value-value="3"
           class="flex items-center gap-2"
         >
           <span data-part="label" class="text-sm font-medium">Your rating</span>
@@ -803,15 +803,15 @@
         <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Tags Input</h2>
 
         <div
-          data-controller="zigzag-tags-input"
+          data-controller="zag-tags-input"
           data-part="root"
-          data-zigzag-tags-input-name-value="labels"
-          data-zigzag-tags-input-value-value='["bug","ui"]'
+          data-zag-tags-input-name-value="labels"
+          data-zag-tags-input-value-value='["bug","ui"]'
           class="max-w-sm space-y-1"
         >
           <label data-part="label" class="text-sm font-medium">Labels</label>
           <div data-part="control" class="flex flex-wrap items-center gap-1.5 rounded-lg border border-slate-300 p-2 focus-within:ring-2 focus-within:ring-indigo-200">
-            <template data-zigzag-tags-input-target="itemTemplate">
+            <template data-zag-tags-input-target="itemTemplate">
               <span data-part="item" class="inline-flex items-center gap-1 rounded bg-indigo-100 px-2 py-0.5 text-sm text-indigo-800">
                 <div data-part="item-preview" class="inline-flex items-center gap-1">
                   <span data-part="item-text"></span>
@@ -830,7 +830,7 @@
       <section class="space-y-4">
         <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Carousel</h2>
 
-        <div data-controller="zigzag-carousel" data-part="root" data-zigzag-carousel-loop-value="true" class="max-w-md space-y-3">
+        <div data-controller="zag-carousel" data-part="root" data-zag-carousel-loop-value="true" class="max-w-md space-y-3">
           <div class="relative">
             <div data-part="item-group" class="flex overflow-hidden rounded-lg">
               <div data-part="item" class="grid h-40 min-w-full place-items-center bg-indigo-500 text-2xl font-bold text-white">Slide 1</div>
@@ -842,8 +842,8 @@
               <button data-part="next-trigger" class="pointer-events-auto grid h-8 w-8 place-items-center rounded-full bg-white/80 shadow hover:bg-white">›</button>
             </div>
           </div>
-          <div data-part="indicator-group" data-zigzag-carousel-target="indicators" class="flex justify-center gap-2"></div>
-          <template data-zigzag-carousel-target="indicatorTemplate">
+          <div data-part="indicator-group" data-zag-carousel-target="indicators" class="flex justify-center gap-2"></div>
+          <template data-zag-carousel-target="indicatorTemplate">
             <button data-part="indicator" class="h-2 w-2 rounded-full bg-slate-300 data-[current]:bg-indigo-600"></button>
           </template>
         </div>
@@ -853,7 +853,7 @@
       <section class="space-y-4">
         <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Time Picker</h2>
 
-        <div data-controller="zigzag-time-picker" data-part="root" data-zigzag-time-picker-value-value="09:30" class="relative inline-block">
+        <div data-controller="zag-time-picker" data-part="root" data-zag-time-picker-value-value="09:30" class="relative inline-block">
           <div data-part="control" class="flex">
             <input data-part="input" placeholder="HH:MM" class="rounded-l-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-200" />
             <button data-part="trigger" class="rounded-r-lg border border-l-0 border-slate-300 bg-white px-3 hover:bg-slate-50" aria-label="Open time picker">🕐</button>
@@ -865,7 +865,7 @@
               <div data-part="column" data-unit="period" class="flex flex-col gap-0.5"></div>
             </div>
           </div>
-          <template data-zigzag-time-picker-target="cellTemplate">
+          <template data-zag-time-picker-target="cellTemplate">
             <button data-part="cell" class="rounded px-3 py-1 text-sm hover:bg-slate-100 data-[state=checked]:bg-indigo-600 data-[state=checked]:text-white"></button>
           </template>
         </div>
@@ -875,7 +875,7 @@
       <section class="space-y-4">
         <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Timer</h2>
 
-        <div data-controller="zigzag-timer" data-part="root" data-zigzag-timer-target-ms-value="90000" data-zigzag-timer-countdown-value="true" class="space-y-3">
+        <div data-controller="zag-timer" data-part="root" data-zag-timer-target-ms-value="90000" data-zag-timer-countdown-value="true" class="space-y-3">
           <div data-part="area" class="flex items-center gap-1 font-mono text-3xl tabular-nums">
             <div data-part="item" data-type="minutes"><span data-part="item-value"></span></div>
             <span data-part="separator">:</span>
@@ -899,11 +899,11 @@
         </div>
 
         <div
-          data-controller="zigzag-toast"
-          data-zigzag-toast-placement-value="bottom-end"
+          data-controller="zag-toast"
+          data-zag-toast-placement-value="bottom-end"
           class="pointer-events-none fixed bottom-4 right-4 z-50 flex w-80 flex-col gap-2"
         >
-          <template data-zigzag-toast-target="toastTemplate">
+          <template data-zag-toast-target="toastTemplate">
             <div
               data-part="root"
               class="pointer-events-auto flex items-start justify-between gap-3 rounded-lg border border-slate-200 bg-white p-4 shadow-lg transition data-[state=closed]:translate-x-4 data-[state=closed]:opacity-0 data-[type=success]:border-green-200 data-[type=error]:border-red-200"
@@ -922,14 +922,14 @@
       <section class="space-y-4">
         <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Signature Pad</h2>
 
-        <div data-controller="zigzag-signature-pad" data-part="root" class="max-w-md space-y-2">
+        <div data-controller="zag-signature-pad" data-part="root" class="max-w-md space-y-2">
           <div data-part="control" class="relative h-40 touch-none rounded-lg border border-slate-300 bg-white">
             <svg data-part="segment" class="h-full w-full text-slate-900"></svg>
             <div data-part="guide" class="pointer-events-none absolute inset-x-4 bottom-8 border-b border-dashed border-slate-300"></div>
           </div>
           <button data-part="clear-trigger" class="rounded-lg border border-slate-300 px-3 py-1.5 text-sm hover:bg-slate-50">Clear</button>
           <input data-part="hidden-input" />
-          <template data-zigzag-signature-pad-target="pathTemplate">
+          <template data-zag-signature-pad-target="pathTemplate">
             <path data-part="segment-path" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
           </template>
         </div>
@@ -939,7 +939,7 @@
       <section class="space-y-4">
         <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Angle Slider</h2>
 
-        <div data-controller="zigzag-angle-slider" data-part="root" data-zigzag-angle-slider-value-value="45" class="flex items-center gap-4">
+        <div data-controller="zag-angle-slider" data-part="root" data-zag-angle-slider-value-value="45" class="flex items-center gap-4">
           <div data-part="control" class="relative h-24 w-24 rounded-full border-2 border-slate-200 bg-white">
             <div data-part="thumb" class="absolute h-4 w-4 rounded-full border-2 border-white bg-indigo-600 shadow"></div>
           </div>
@@ -952,7 +952,7 @@
       <section class="space-y-4">
         <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">QR Code</h2>
 
-        <div data-controller="zigzag-qr-code" data-part="root" data-zigzag-qr-code-value-value="https://github.com/mateomurphy/zigzag" class="h-32 w-32 rounded-lg border border-slate-200 bg-white p-2">
+        <div data-controller="zag-qr-code" data-part="root" data-zag-qr-code-value-value="https://github.com/mateomurphy/stimulus-zag" class="h-32 w-32 rounded-lg border border-slate-200 bg-white p-2">
           <svg data-part="frame" class="h-full w-full"><path data-part="pattern" fill="currentColor" /></svg>
         </div>
       </section>
@@ -961,14 +961,14 @@
       <section class="space-y-4">
         <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">File Upload</h2>
 
-        <div data-controller="zigzag-file-upload" data-part="root" data-zigzag-file-upload-max-files-value="5" class="max-w-md space-y-3">
+        <div data-controller="zag-file-upload" data-part="root" data-zag-file-upload-max-files-value="5" class="max-w-md space-y-3">
           <div data-part="dropzone" class="cursor-pointer rounded-lg border-2 border-dashed border-slate-300 p-6 text-center text-sm text-slate-500 hover:border-indigo-400 data-[dragging]:border-indigo-500 data-[dragging]:bg-indigo-50">
             Drag files here, or
             <button data-part="trigger" class="font-medium text-indigo-600 hover:underline">browse</button>
           </div>
           <input data-part="hidden-input" />
           <ul data-part="item-group" class="space-y-1"></ul>
-          <template data-zigzag-file-upload-target="itemTemplate">
+          <template data-zag-file-upload-target="itemTemplate">
             <li data-part="item" class="flex items-center justify-between rounded border border-slate-200 px-3 py-2 text-sm">
               <span data-part="item-name" class="font-medium"></span>
               <span class="flex items-center gap-2">
@@ -984,7 +984,7 @@
       <section class="space-y-4">
         <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Splitter</h2>
 
-        <div data-controller="zigzag-splitter" data-part="root" data-zigzag-splitter-size-value="[40,60]" class="flex h-40 overflow-hidden rounded-lg border border-slate-200">
+        <div data-controller="zag-splitter" data-part="root" data-zag-splitter-size-value="[40,60]" class="flex h-40 overflow-hidden rounded-lg border border-slate-200">
           <div data-part="panel" data-panel-id="a" class="grid place-items-center bg-slate-50 text-sm text-slate-600">Sidebar</div>
           <div data-part="resize-trigger" data-id="a:b" class="w-1.5 cursor-col-resize bg-slate-200 hover:bg-indigo-400 data-[focus]:bg-indigo-500"></div>
           <div data-part="panel" data-panel-id="b" class="grid place-items-center bg-white text-sm text-slate-600">Content</div>
@@ -998,8 +998,8 @@
         <button id="start-tour" class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700">Start the tour</button>
 
         <div
-          data-controller="zigzag-tour"
-          data-zigzag-tour-steps-value='[{"id":"s1","target":"#toast-success","title":"Notifications","description":"Trigger a toast from here."},{"id":"s2","target":"#start-tour","title":"Tours","description":"And replay this tour anytime."}]'
+          data-controller="zag-tour"
+          data-zag-tour-steps-value='[{"id":"s1","target":"#toast-success","title":"Notifications","description":"Trigger a toast from here."},{"id":"s2","target":"#start-tour","title":"Tours","description":"And replay this tour anytime."}]'
         >
           <div data-part="backdrop" class="fixed inset-0 z-40 bg-slate-900/40"></div>
           <div data-part="positioner" class="z-50">
@@ -1020,7 +1020,7 @@
       <section class="space-y-4">
         <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Tree View</h2>
 
-        <div data-controller="zigzag-tree-view" data-part="root" data-zigzag-tree-view-expanded-value='["src"]' class="max-w-xs rounded-lg border border-slate-200 bg-white p-2 text-sm">
+        <div data-controller="zag-tree-view" data-part="root" data-zag-tree-view-expanded-value='["src"]' class="max-w-xs rounded-lg border border-slate-200 bg-white p-2 text-sm">
           <div data-part="tree" class="space-y-0.5">
             <div data-part="branch" data-value="src">
               <div data-part="branch-control" class="flex cursor-pointer items-center gap-1 rounded px-2 py-1 hover:bg-slate-100">
@@ -1042,9 +1042,9 @@
         <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Toggle Group</h2>
 
         <div
-          data-controller="zigzag-toggle-group"
+          data-controller="zag-toggle-group"
           data-part="root"
-          data-zigzag-toggle-group-multiple-value="true"
+          data-zag-toggle-group-multiple-value="true"
           class="inline-flex rounded-lg border border-slate-200 bg-white p-1"
         >
           <button
@@ -1069,7 +1069,7 @@
       <section class="space-y-4">
         <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Hover Card</h2>
 
-        <span data-controller="zigzag-hover-card" data-zigzag-hover-card-open-delay-value="200" class="relative inline-block">
+        <span data-controller="zag-hover-card" data-zag-hover-card-open-delay-value="200" class="relative inline-block">
           <a data-part="trigger" href="#" class="font-medium text-indigo-600 underline">@ada</a>
           <div data-part="positioner" class="z-50">
             <div data-part="content" class="w-64 rounded-lg border border-slate-200 bg-white p-4 shadow-lg data-[state=closed]:hidden">
@@ -1090,8 +1090,8 @@
         <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Tooltip</h2>
 
         <span
-          data-controller="zigzag-tooltip"
-          data-zigzag-tooltip-open-delay-value="300"
+          data-controller="zag-tooltip"
+          data-zag-tooltip-open-delay-value="300"
           class="relative inline-block"
         >
           <button

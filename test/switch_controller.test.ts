@@ -3,7 +3,7 @@ import { SwitchController } from "../src/index"
 import { mount, tick, type MountResult } from "./helpers"
 
 const FIXTURE = `
-  <label data-controller="zigzag-switch" data-part="root" data-zigzag-switch-name-value="notify">
+  <label data-controller="zag-switch" data-part="root" data-zag-switch-name-value="notify">
     <input data-part="hidden-input" />
     <span data-part="control"><span data-part="thumb"></span></span>
     <span data-part="label">Notifications</span>
@@ -11,7 +11,7 @@ const FIXTURE = `
 `
 
 let mounted: MountResult<SwitchController>
-const setup = (html = FIXTURE) => mount<SwitchController>(html, "zigzag-switch", SwitchController)
+const setup = (html = FIXTURE) => mount<SwitchController>(html, "zag-switch", SwitchController)
 
 const part = (root: HTMLElement, name: string) =>
   root.querySelector<HTMLElement>(`[data-part="${name}"]`)!
@@ -43,10 +43,10 @@ describe("SwitchController", () => {
     expect(part(mounted.root, "control").getAttribute("data-state")).toBe("checked")
   })
 
-  it("emits zigzag-switch:change on toggle", async () => {
+  it("emits zag-switch:change on toggle", async () => {
     mounted = await setup()
     const events: boolean[] = []
-    mounted.root.addEventListener("zigzag-switch:change", (e) => {
+    mounted.root.addEventListener("zag-switch:change", (e) => {
       events.push((e as CustomEvent).detail.checked)
     })
 
@@ -61,8 +61,8 @@ describe("SwitchController", () => {
   it("honors the default-checked value", async () => {
     mounted = await setup(
       FIXTURE.replace(
-        'data-controller="zigzag-switch"',
-        'data-controller="zigzag-switch" data-zigzag-switch-checked-value="true"',
+        'data-controller="zag-switch"',
+        'data-controller="zag-switch" data-zag-switch-checked-value="true"',
       ),
     )
     expect(mounted.controller.checked).toBe(true)

@@ -3,14 +3,14 @@ import { AvatarController } from "../src/index"
 import { mount, tick, type MountResult } from "./helpers"
 
 const FIXTURE = `
-  <div data-controller="zigzag-avatar" data-part="root">
+  <div data-controller="zag-avatar" data-part="root">
     <img data-part="image" src="/nope.jpg" alt="Ada" />
     <span data-part="fallback">AL</span>
   </div>
 `
 
 let mounted: MountResult<AvatarController>
-const setup = (html = FIXTURE) => mount<AvatarController>(html, "zigzag-avatar", AvatarController)
+const setup = (html = FIXTURE) => mount<AvatarController>(html, "zag-avatar", AvatarController)
 
 const part = (root: HTMLElement, name: string) =>
   root.querySelector<HTMLElement>(`[data-part="${name}"]`)!
@@ -26,10 +26,10 @@ describe("AvatarController", () => {
     expect(part(mounted.root, "fallback")).toBeTruthy()
   })
 
-  it("emits zigzag-avatar:status with 'error' when the image fails", async () => {
+  it("emits zag-avatar:status with 'error' when the image fails", async () => {
     mounted = await setup()
     const statuses: string[] = []
-    mounted.root.addEventListener("zigzag-avatar:status", (e) => {
+    mounted.root.addEventListener("zag-avatar:status", (e) => {
       statuses.push((e as CustomEvent).detail.status)
     })
 

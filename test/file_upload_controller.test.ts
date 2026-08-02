@@ -3,12 +3,12 @@ import { FileUploadController } from "../src/index"
 import { mount, tick, type MountResult } from "./helpers"
 
 const FIXTURE = `
-  <div data-controller="zigzag-file-upload" data-part="root" data-zigzag-file-upload-max-files-value="5">
+  <div data-controller="zag-file-upload" data-part="root" data-zag-file-upload-max-files-value="5">
     <div data-part="dropzone">Drop</div>
     <button data-part="trigger">Choose</button>
     <input data-part="hidden-input" />
     <ul data-part="item-group"></ul>
-    <template data-zigzag-file-upload-target="itemTemplate">
+    <template data-zag-file-upload-target="itemTemplate">
       <li data-part="item">
         <span data-part="item-name"></span>
         <span data-part="item-size-text"></span>
@@ -19,7 +19,7 @@ const FIXTURE = `
 `
 
 let mounted: MountResult<FileUploadController>
-const setup = (html = FIXTURE) => mount<FileUploadController>(html, "zigzag-file-upload", FileUploadController)
+const setup = (html = FIXTURE) => mount<FileUploadController>(html, "zag-file-upload", FileUploadController)
 const items = (r: HTMLElement) => Array.from(r.querySelectorAll<HTMLElement>('[data-part="item"]'))
 const file = (name: string) => new File(["x".repeat(10)], name, { type: "text/plain" })
 
@@ -46,7 +46,7 @@ describe("FileUploadController", () => {
   it("emits change and clears", async () => {
     mounted = await setup()
     const changes: number[] = []
-    mounted.root.addEventListener("zigzag-file-upload:change", (e) => {
+    mounted.root.addEventListener("zag-file-upload:change", (e) => {
       changes.push((e as CustomEvent).detail.acceptedFiles.length)
     })
     mounted.controller.setFiles([file("a.txt")])

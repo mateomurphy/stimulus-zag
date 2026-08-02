@@ -51,5 +51,5 @@ export async function mount<T extends Controller>(
 
 /** Convenience wrapper for the menu fixtures. */
 export function mountMenu(html: string): Promise<MountResult<MenuController>> {
-  return mount<MenuController>(html, "zigzag-menu", MenuController)
+  return mount<MenuController>(html, "zag-menu", MenuController)
 }

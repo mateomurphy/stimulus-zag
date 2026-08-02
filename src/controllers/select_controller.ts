@@ -12,13 +12,13 @@ interface Option {
  * Headless select — a custom, accessible dropdown backed by a real hidden
  * `<select>` for form submission.
  *
- * Options are authored as `item` parts carrying `data-value`; Zigzag builds the
+ * Options are authored as `item` parts carrying `data-value`; stimulus-zag builds the
  * Zag collection from them (and stamps matching `<option>`s into the hidden
  * select if you render one).
  *
  * ```html
- * <div data-controller="zigzag-select" data-part="root"
- *      data-zigzag-select-name-value="fruit">
+ * <div data-controller="zag-select" data-part="root"
+ *      data-zag-select-name-value="fruit">
  *   <label data-part="label">Fruit</label>
  *   <button data-part="trigger">
  *     <span data-part="value-text">Pick one</span>
@@ -37,7 +37,7 @@ interface Option {
  * </div>
  * ```
  *
- * Emits `zigzag-select:change` with `detail` `{ value, items }`.
+ * Emits `zag-select:change` with `detail` `{ value, items }`.
  */
 export class SelectController extends ZagController<SelectApi> {
   static values = {
@@ -120,13 +120,13 @@ export class SelectController extends ZagController<SelectApi> {
     const signature = JSON.stringify(options)
     if (signature !== this.optionsSignature) {
       this.optionsSignature = signature
-      hidden.querySelectorAll("option[data-zigzag-generated]").forEach((o) => o.remove())
+      hidden.querySelectorAll("option[data-zag-generated]").forEach((o) => o.remove())
       const fragment = document.createDocumentFragment()
       for (const opt of options) {
         const node = document.createElement("option")
         node.value = opt.value
         node.textContent = opt.label
-        node.setAttribute("data-zigzag-generated", "")
+        node.setAttribute("data-zag-generated", "")
         fragment.appendChild(node)
       }
       hidden.appendChild(fragment)

@@ -3,7 +3,7 @@ import { SliderController } from "../src/index"
 import { mount, tick, type MountResult } from "./helpers"
 
 const FIXTURE = `
-  <div data-controller="zigzag-slider" data-part="root" data-zigzag-slider-value-value="[40]">
+  <div data-controller="zag-slider" data-part="root" data-zag-slider-value-value="[40]">
     <label data-part="label">Volume</label>
     <div data-part="control">
       <div data-part="track"><div data-part="range"></div></div>
@@ -13,7 +13,7 @@ const FIXTURE = `
 `
 
 let mounted: MountResult<SliderController>
-const setup = (html = FIXTURE) => mount<SliderController>(html, "zigzag-slider", SliderController)
+const setup = (html = FIXTURE) => mount<SliderController>(html, "zag-slider", SliderController)
 
 const part = (root: HTMLElement, name: string) =>
   root.querySelector<HTMLElement>(`[data-part="${name}"]`)!
@@ -41,10 +41,10 @@ describe("SliderController", () => {
     expect(part(mounted.root, "thumb").getAttribute("aria-valuenow")).toBe("70")
   })
 
-  it("emits zigzag-slider:change with the values", async () => {
+  it("emits zag-slider:change with the values", async () => {
     mounted = await setup()
     const changes: number[][] = []
-    mounted.root.addEventListener("zigzag-slider:change", (e) => {
+    mounted.root.addEventListener("zag-slider:change", (e) => {
       changes.push((e as CustomEvent).detail.value)
     })
 
@@ -56,7 +56,7 @@ describe("SliderController", () => {
 
   it("supports two thumbs for a range", async () => {
     mounted = await setup(`
-      <div data-controller="zigzag-slider" data-part="root" data-zigzag-slider-value-value="[20,80]">
+      <div data-controller="zag-slider" data-part="root" data-zag-slider-value-value="[20,80]">
         <div data-part="control">
           <div data-part="track"><div data-part="range"></div></div>
           <div data-part="thumb"><input data-part="hidden-input" /></div>

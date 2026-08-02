@@ -3,8 +3,8 @@ import { ToastController } from "../src/index"
 import { mount, tick, type MountResult } from "./helpers"
 
 const FIXTURE = `
-  <div data-controller="zigzag-toast">
-    <template data-zigzag-toast-target="toastTemplate">
+  <div data-controller="zag-toast">
+    <template data-zag-toast-target="toastTemplate">
       <div data-part="root">
         <p data-part="title"></p>
         <p data-part="description"></p>
@@ -15,7 +15,7 @@ const FIXTURE = `
 `
 
 let mounted: MountResult<ToastController>
-const setup = (html = FIXTURE) => mount<ToastController>(html, "zigzag-toast", ToastController)
+const setup = (html = FIXTURE) => mount<ToastController>(html, "zag-toast", ToastController)
 const roots = (root: HTMLElement) =>
   Array.from(root.querySelectorAll<HTMLElement>('[data-part="root"]'))
 
@@ -55,11 +55,11 @@ describe("ToastController", () => {
     expect(mounted.controller.count).toBe(2)
   })
 
-  it("creates a toast from a zigzag-toast:create event on the element", async () => {
+  it("creates a toast from a zag-toast:create event on the element", async () => {
     mounted = await setup()
 
     mounted.element.dispatchEvent(
-      new CustomEvent("zigzag-toast:create", { detail: { title: "Via event", duration: 100000 } }),
+      new CustomEvent("zag-toast:create", { detail: { title: "Via event", duration: 100000 } }),
     )
     await tick()
 

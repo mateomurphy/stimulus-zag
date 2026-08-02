@@ -7,7 +7,7 @@ type MenuApi = menu.Api
  * Headless dropdown menu.
  *
  * ```html
- * <div data-controller="zigzag-menu" class="relative inline-block">
+ * <div data-controller="zag-menu" class="relative inline-block">
  *   <button data-part="trigger" class="...">
  *     Options <span data-part="indicator">▾</span>
  *   </button>
@@ -22,7 +22,7 @@ type MenuApi = menu.Api
  * </div>
  * ```
  *
- * Emits a `zigzag-menu:select` CustomEvent whose `detail` is `{ value }` when an
+ * Emits a `zag-menu:select` CustomEvent whose `detail` is `{ value }` when an
  * item is chosen.
  */
 export class MenuController extends ZagController<MenuApi> {

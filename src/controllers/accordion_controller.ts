@@ -7,7 +7,7 @@ type AccordionApi = accordion.Api
  * Headless accordion — one or more collapsible sections.
  *
  * ```html
- * <div data-controller="zigzag-accordion" data-part="root">
+ * <div data-controller="zag-accordion" data-part="root">
  *   <div data-part="item" data-value="one">
  *     <h3>
  *       <button data-part="itemTrigger" class="...">
@@ -23,7 +23,7 @@ type AccordionApi = accordion.Api
  * Each section is a `data-part="item"` carrying `data-value`; its trigger,
  * content, and indicator live inside it and inherit that value automatically.
  *
- * Emits `zigzag-accordion:change` with `detail` `{ value: string[] }` (the
+ * Emits `zag-accordion:change` with `detail` `{ value: string[] }` (the
  * currently expanded values).
  */
 export class AccordionController extends ZagController<AccordionApi> {

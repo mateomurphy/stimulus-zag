@@ -3,9 +3,9 @@ import { HoverCardController } from "../src/index"
 import { mount, type MountResult } from "./helpers"
 
 const FIXTURE = `
-  <span data-controller="zigzag-hover-card"
-        data-zigzag-hover-card-open-delay-value="0"
-        data-zigzag-hover-card-close-delay-value="0">
+  <span data-controller="zag-hover-card"
+        data-zag-hover-card-open-delay-value="0"
+        data-zag-hover-card-close-delay-value="0">
     <a data-part="trigger" href="#">@ada</a>
     <div data-part="positioner">
       <div data-part="content">Ada Lovelace</div>
@@ -17,7 +17,7 @@ const FIXTURE = `
 const settle = () => new Promise((r) => setTimeout(r, 30))
 
 let mounted: MountResult<HoverCardController>
-const setup = (html = FIXTURE) => mount<HoverCardController>(html, "zigzag-hover-card", HoverCardController)
+const setup = (html = FIXTURE) => mount<HoverCardController>(html, "zag-hover-card", HoverCardController)
 
 const part = (root: HTMLElement, name: string) =>
   root.querySelector<HTMLElement>(`[data-part="${name}"]`)!
@@ -45,10 +45,10 @@ describe("HoverCardController", () => {
     expect(mounted.controller.isOpen).toBe(false)
   })
 
-  it("emits zigzag-hover-card:change on open and close", async () => {
+  it("emits zag-hover-card:change on open and close", async () => {
     mounted = await setup()
     const events: boolean[] = []
-    mounted.root.addEventListener("zigzag-hover-card:change", (e) => {
+    mounted.root.addEventListener("zag-hover-card:change", (e) => {
       events.push((e as CustomEvent).detail.open)
     })
 

@@ -7,7 +7,7 @@ type CollapsibleApi = collapsible.Api
  * Headless collapsible (single show/hide region).
  *
  * ```html
- * <div data-controller="zigzag-collapsible" data-part="root">
+ * <div data-controller="zag-collapsible" data-part="root">
  *   <button data-part="trigger" class="...">
  *     Details <span data-part="indicator" class="data-[state=open]:rotate-180">▾</span>
  *   </button>
@@ -15,7 +15,7 @@ type CollapsibleApi = collapsible.Api
  * </div>
  * ```
  *
- * Emits `zigzag-collapsible:change` with `detail` `{ open }`.
+ * Emits `zag-collapsible:change` with `detail` `{ open }`.
  */
 export class CollapsibleController extends ZagController<CollapsibleApi> {
   static values = {

@@ -15,11 +15,11 @@ interface CreateOptions {
  *
  * Unlike the other components this is imperative and group-managed, so it does
  * not extend `ZagController`. Put the controller on the toast region and provide
- * a `<template>` for a single toast; Zigzag renders one per toast in the store.
+ * a `<template>` for a single toast; stimulus-zag renders one per toast in the store.
  *
  * ```html
- * <div data-controller="zigzag-toast" data-zigzag-toast-placement-value="bottom-end">
- *   <template data-zigzag-toast-target="toastTemplate">
+ * <div data-controller="zag-toast" data-zag-toast-placement-value="bottom-end">
+ *   <template data-zag-toast-target="toastTemplate">
  *     <div data-part="root" class="... data-[state=closed]:opacity-0">
  *       <p data-part="title"></p>
  *       <p data-part="description"></p>
@@ -30,13 +30,13 @@ interface CreateOptions {
  * ```
  *
  * Create toasts by calling the controller (`success`, `error`, `create`, …) —
- * typically via a Stimulus outlet — or by dispatching a `zigzag-toast:create`
+ * typically via a Stimulus outlet — or by dispatching a `zag-toast:create`
  * CustomEvent (whose `detail` is the toast options) **on the controller's
  * element**:
  *
  * ```js
- * const region = document.querySelector('[data-controller~="zigzag-toast"]')
- * region.dispatchEvent(new CustomEvent("zigzag-toast:create",
+ * const region = document.querySelector('[data-controller~="zag-toast"]')
+ * region.dispatchEvent(new CustomEvent("zag-toast:create",
  *   { detail: { title: "Saved" } }))
  * ```
  */
@@ -81,19 +81,19 @@ export class ToastController extends Controller<HTMLElement> {
       overlap: this.overlapValue,
     })
     this.group = new VanillaMachine(toast.group.machine, () => ({
-      id: this.element.id || `zigzag-toast-${this.placementValue}`,
+      id: this.element.id || `zag-toast-${this.placementValue}`,
       store: this.store,
     }))
     this.group.start()
     this.groupUnsub = this.group.subscribe(() => this.render())
-    this.element.addEventListener("zigzag-toast:create", this.createHandler)
+    this.element.addEventListener("zag-toast:create", this.createHandler)
     this.connected = true
     this.render()
   }
 
   disconnect(): void {
     this.connected = false
-    this.element.removeEventListener("zigzag-toast:create", this.createHandler)
+    this.element.removeEventListener("zag-toast:create", this.createHandler)
     this.groupUnsub?.()
     this.entries.forEach((entry) => {
       entry.unsubscribe()
@@ -153,7 +153,7 @@ export class ToastController extends Controller<HTMLElement> {
 
   private renderNow(): void {
     const api = toast.group.connect(this.group.service, normalizeProps)
-    spreadProps(this.element, api.getGroupProps(), "zigzag-toast-group")
+    spreadProps(this.element, api.getGroupProps(), "zag-toast-group")
 
     const toasts = api.getToasts()
     const ids = new Set(toasts.map((t) => String(t.id)))
@@ -212,22 +212,22 @@ export class ToastController extends Controller<HTMLElement> {
     const title = this.findPart(entry.element, "title")
     if (title) {
       title.textContent = String(api.title ?? "")
-      spreadProps(title, api.getTitleProps(), "zigzag-toast")
+      spreadProps(title, api.getTitleProps(), "zag-toast")
     }
     const description = this.findPart(entry.element, "description")
     if (description) {
       description.textContent = String(api.description ?? "")
-      spreadProps(description, api.getDescriptionProps(), "zigzag-toast")
+      spreadProps(description, api.getDescriptionProps(), "zag-toast")
     }
     const close = this.findPart(entry.element, "close-trigger")
-    if (close) spreadProps(close, api.getCloseTriggerProps(), "zigzag-toast")
+    if (close) spreadProps(close, api.getCloseTriggerProps(), "zag-toast")
     const action = this.findPart(entry.element, "action-trigger")
-    if (action) spreadProps(action, api.getActionTriggerProps(), "zigzag-toast")
+    if (action) spreadProps(action, api.getActionTriggerProps(), "zag-toast")
   }
 
   private spreadPart(root: HTMLElement, part: string, props: Record<string, unknown>): void {
     const el = this.findPart(root, part)
-    if (el) spreadProps(el, props, "zigzag-toast")
+    if (el) spreadProps(el, props, "zag-toast")
   }
 
   private findPart(root: HTMLElement, part: string): HTMLElement | null {

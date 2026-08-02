@@ -3,10 +3,10 @@ import { NumberInputController } from "../src/index"
 import { mount, tick, type MountResult } from "./helpers"
 
 const FIXTURE = `
-  <div data-controller="zigzag-number-input" data-part="root"
-       data-zigzag-number-input-value-value="3"
-       data-zigzag-number-input-min-value="0"
-       data-zigzag-number-input-max-value="10">
+  <div data-controller="zag-number-input" data-part="root"
+       data-zag-number-input-value-value="3"
+       data-zag-number-input-min-value="0"
+       data-zag-number-input-max-value="10">
     <label data-part="label">Quantity</label>
     <div data-part="control">
       <button data-part="decrement-trigger">-</button>
@@ -18,7 +18,7 @@ const FIXTURE = `
 
 let mounted: MountResult<NumberInputController>
 const setup = (html = FIXTURE) =>
-  mount<NumberInputController>(html, "zigzag-number-input", NumberInputController)
+  mount<NumberInputController>(html, "zag-number-input", NumberInputController)
 
 const part = (root: HTMLElement, name: string) =>
   root.querySelector<HTMLElement>(`[data-part="${name}"]`)!
@@ -53,10 +53,10 @@ describe("NumberInputController", () => {
     expect(mounted.controller.value).toBe(3)
   })
 
-  it("emits zigzag-number-input:change with the new value", async () => {
+  it("emits zag-number-input:change with the new value", async () => {
     mounted = await setup()
     const changes: number[] = []
-    mounted.root.addEventListener("zigzag-number-input:change", (e) => {
+    mounted.root.addEventListener("zag-number-input:change", (e) => {
       changes.push((e as CustomEvent).detail.valueAsNumber)
     })
 

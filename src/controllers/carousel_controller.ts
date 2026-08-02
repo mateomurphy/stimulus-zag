@@ -8,10 +8,10 @@ type CarouselApi = carousel.Api
  *
  * Slides are authored as `item` parts (index comes from DOM order, and drives
  * `slideCount`). Page indicators are dynamic, so you provide an `<template>` and
- * Zigzag stamps one out per page.
+ * stimulus-zag stamps one out per page.
  *
  * ```html
- * <div data-controller="zigzag-carousel" data-part="root">
+ * <div data-controller="zag-carousel" data-part="root">
  *   <div data-part="control">
  *     <button data-part="prev-trigger">‹</button>
  *     <button data-part="next-trigger">›</button>
@@ -20,14 +20,14 @@ type CarouselApi = carousel.Api
  *     <div data-part="item"><img src="1.jpg" /></div>
  *     <div data-part="item"><img src="2.jpg" /></div>
  *   </div>
- *   <div data-part="indicator-group" data-zigzag-carousel-target="indicators"></div>
- *   <template data-zigzag-carousel-target="indicatorTemplate">
+ *   <div data-part="indicator-group" data-zag-carousel-target="indicators"></div>
+ *   <template data-zag-carousel-target="indicatorTemplate">
  *     <button data-part="indicator"></button>
  *   </template>
  * </div>
  * ```
  *
- * Emits `zigzag-carousel:change` with `detail` `{ page }`.
+ * Emits `zag-carousel:change` with `detail` `{ page }`.
  */
 export class CarouselController extends ZagController<CarouselApi> {
   static targets = ["indicators", "indicatorTemplate"]

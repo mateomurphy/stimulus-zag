@@ -7,7 +7,7 @@ type DialogApi = dialog.Api
  * Headless modal dialog — focus trap, scroll lock, and dismissal handled by Zag.
  *
  * ```html
- * <div data-controller="zigzag-dialog">
+ * <div data-controller="zag-dialog">
  *   <button data-part="trigger" class="...">Open</button>
  *   <div data-part="backdrop" class="fixed inset-0 bg-black/50 data-[state=closed]:hidden"></div>
  *   <div data-part="positioner" class="fixed inset-0 grid place-items-center">
@@ -20,7 +20,7 @@ type DialogApi = dialog.Api
  * </div>
  * ```
  *
- * Emits `zigzag-dialog:change` with `detail` `{ open }` whenever it opens or closes.
+ * Emits `zag-dialog:change` with `detail` `{ open }` whenever it opens or closes.
  */
 export class DialogController extends ZagController<DialogApi> {
   static values = {

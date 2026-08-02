@@ -3,7 +3,7 @@ import { SplitterController } from "../src/index"
 import { mount, tick, type MountResult } from "./helpers"
 
 const FIXTURE = `
-  <div data-controller="zigzag-splitter" data-part="root" data-zigzag-splitter-size-value="[50,50]">
+  <div data-controller="zag-splitter" data-part="root" data-zag-splitter-size-value="[50,50]">
     <div data-part="panel" data-panel-id="a">A</div>
     <div data-part="resize-trigger" data-id="a:b"></div>
     <div data-part="panel" data-panel-id="b">B</div>
@@ -11,7 +11,7 @@ const FIXTURE = `
 `
 
 let mounted: MountResult<SplitterController>
-const setup = (html = FIXTURE) => mount<SplitterController>(html, "zigzag-splitter", SplitterController)
+const setup = (html = FIXTURE) => mount<SplitterController>(html, "zag-splitter", SplitterController)
 
 afterEach(() => mounted?.teardown())
 

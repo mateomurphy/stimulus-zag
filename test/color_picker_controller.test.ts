@@ -3,9 +3,9 @@ import { ColorPickerController } from "../src/index"
 import { mount, tick, type MountResult } from "./helpers"
 
 const FIXTURE = `
-  <div data-controller="zigzag-color-picker" data-part="root"
-       data-zigzag-color-picker-value-value="#ff0000"
-       data-zigzag-color-picker-inline-value="true">
+  <div data-controller="zag-color-picker" data-part="root"
+       data-zag-color-picker-value-value="#ff0000"
+       data-zag-color-picker-inline-value="true">
     <button data-part="trigger"><span data-part="value-text"></span></button>
     <div data-part="positioner">
       <div data-part="content">
@@ -23,7 +23,7 @@ const FIXTURE = `
 
 let mounted: MountResult<ColorPickerController>
 const setup = (html = FIXTURE) =>
-  mount<ColorPickerController>(html, "zigzag-color-picker", ColorPickerController)
+  mount<ColorPickerController>(html, "zag-color-picker", ColorPickerController)
 
 const part = (root: HTMLElement, name: string) =>
   root.querySelector<HTMLElement>(`[data-part="${name}"]`)!
@@ -50,7 +50,7 @@ describe("ColorPickerController", () => {
   it("updates via setValue and emits change", async () => {
     mounted = await setup()
     const changes: string[] = []
-    mounted.root.addEventListener("zigzag-color-picker:change", (e) => {
+    mounted.root.addEventListener("zag-color-picker:change", (e) => {
       changes.push((e as CustomEvent).detail.value)
     })
 

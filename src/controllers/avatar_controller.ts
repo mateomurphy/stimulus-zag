@@ -8,7 +8,7 @@ type AvatarApi = avatar.Api
  * loads or if it fails.
  *
  * ```html
- * <div data-controller="zigzag-avatar" data-part="root" class="relative h-10 w-10">
+ * <div data-controller="zag-avatar" data-part="root" class="relative h-10 w-10">
  *   <img data-part="image" src="/avatars/ada.jpg" alt="Ada Lovelace"
  *        class="h-full w-full rounded-full object-cover" />
  *   <span data-part="fallback" class="grid h-full w-full place-items-center rounded-full bg-slate-200">AL</span>
@@ -16,7 +16,7 @@ type AvatarApi = avatar.Api
  * ```
  *
  * Zag hides the fallback once the image loads and hides a broken image so the
- * fallback shows. Emits `zigzag-avatar:status` with `detail` `{ status }`
+ * fallback shows. Emits `zag-avatar:status` with `detail` `{ status }`
  * (`"loaded"` or `"error"`).
  */
 export class AvatarController extends ZagController<AvatarApi> {

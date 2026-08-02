@@ -7,14 +7,14 @@ type QrCodeApi = qrCode.Api
  * Headless QR code.
  *
  * ```html
- * <div data-controller="zigzag-qr-code" data-part="root"
- *      data-zigzag-qr-code-value-value="https://example.com">
+ * <div data-controller="zag-qr-code" data-part="root"
+ *      data-zag-qr-code-value-value="https://example.com">
  *   <svg data-part="frame"><path data-part="pattern" /></svg>
  *   <div data-part="overlay"><img src="/logo.png" /></div>
  * </div>
  * ```
  *
- * Emits `zigzag-qr-code:change` with `detail` `{ value }`.
+ * Emits `zag-qr-code:change` with `detail` `{ value }`.
  */
 export class QrCodeController extends ZagController<QrCodeApi> {
   static values = {

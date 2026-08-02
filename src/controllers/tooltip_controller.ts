@@ -7,7 +7,7 @@ type TooltipApi = tooltip.Api
  * Headless tooltip — shows on hover/focus after a delay.
  *
  * ```html
- * <span data-controller="zigzag-tooltip" class="relative inline-block">
+ * <span data-controller="zag-tooltip" class="relative inline-block">
  *   <button data-part="trigger" class="...">Hover me</button>
  *   <div data-part="positioner">
  *     <div data-part="content" class="... data-[state=closed]:hidden">Helpful hint</div>
@@ -15,7 +15,7 @@ type TooltipApi = tooltip.Api
  * </span>
  * ```
  *
- * Emits `zigzag-tooltip:change` with `detail` `{ open }`.
+ * Emits `zag-tooltip:change` with `detail` `{ open }`.
  */
 export class TooltipController extends ZagController<TooltipApi> {
   static values = {

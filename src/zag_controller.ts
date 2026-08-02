@@ -67,7 +67,7 @@ export abstract class ZagController<Api = ZagApi> extends Controller<HTMLElement
   private readonly cleanups = new Map<Element, () => void>()
 
   /** Stable scope key so multiple controllers can share a node without clobbering. */
-  protected readonly machineId = uid(`zigzag-${(this.constructor as typeof ZagController).name}`)
+  protected readonly machineId = uid(`zag-${(this.constructor as typeof ZagController).name}`)
 
   /**
    * Options passed to the machine. Override to map Stimulus values/attributes

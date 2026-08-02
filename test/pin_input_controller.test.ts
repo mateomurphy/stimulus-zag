@@ -3,7 +3,7 @@ import { PinInputController } from "../src/index"
 import { mount, tick, type MountResult } from "./helpers"
 
 const FIXTURE = `
-  <div data-controller="zigzag-pin-input" data-part="root" data-zigzag-pin-input-otp-value="true">
+  <div data-controller="zag-pin-input" data-part="root" data-zag-pin-input-otp-value="true">
     <label data-part="label">Code</label>
     <div data-part="control">
       <input data-part="input" />
@@ -16,7 +16,7 @@ const FIXTURE = `
 `
 
 let mounted: MountResult<PinInputController>
-const setup = (html = FIXTURE) => mount<PinInputController>(html, "zigzag-pin-input", PinInputController)
+const setup = (html = FIXTURE) => mount<PinInputController>(html, "zag-pin-input", PinInputController)
 
 const inputs = (root: HTMLElement) =>
   Array.from(root.querySelectorAll<HTMLInputElement>('[data-part="input"]'))
@@ -48,10 +48,10 @@ describe("PinInputController", () => {
     mounted = await setup()
     const changes: string[] = []
     const completes: string[] = []
-    mounted.root.addEventListener("zigzag-pin-input:change", (e) => {
+    mounted.root.addEventListener("zag-pin-input:change", (e) => {
       changes.push((e as CustomEvent).detail.valueAsString)
     })
-    mounted.root.addEventListener("zigzag-pin-input:complete", (e) => {
+    mounted.root.addEventListener("zag-pin-input:complete", (e) => {
       completes.push((e as CustomEvent).detail.valueAsString)
     })
 
@@ -66,7 +66,7 @@ describe("PinInputController", () => {
     mounted = await setup(
       FIXTURE.replace(
         'data-part="root"',
-        "data-part=\"root\" data-zigzag-pin-input-value-value='[\"9\",\"9\"]'",
+        "data-part=\"root\" data-zag-pin-input-value-value='[\"9\",\"9\"]'",
       ),
     )
     expect(mounted.controller.value).toBe("99")

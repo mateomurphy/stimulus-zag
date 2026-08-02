@@ -3,7 +3,7 @@ import { TabsController } from "../src/index"
 import { mount, tick, type MountResult } from "./helpers"
 
 const FIXTURE = `
-  <div data-controller="zigzag-tabs" data-part="root" data-zigzag-tabs-value-value="account">
+  <div data-controller="zag-tabs" data-part="root" data-zag-tabs-value-value="account">
     <div data-part="list">
       <button data-part="trigger" data-value="account">Account</button>
       <button data-part="trigger" data-value="billing">Billing</button>
@@ -14,7 +14,7 @@ const FIXTURE = `
 `
 
 let mounted: MountResult<TabsController>
-const setup = (html = FIXTURE) => mount<TabsController>(html, "zigzag-tabs", TabsController)
+const setup = (html = FIXTURE) => mount<TabsController>(html, "zag-tabs", TabsController)
 
 afterEach(() => mounted?.teardown())
 
@@ -45,10 +45,10 @@ describe("TabsController", () => {
     expect(trigger(mounted.root, "account").getAttribute("aria-selected")).toBe("false")
   })
 
-  it("emits zigzag-tabs:change with the selected value", async () => {
+  it("emits zag-tabs:change with the selected value", async () => {
     mounted = await setup()
     const changes: string[] = []
-    mounted.root.addEventListener("zigzag-tabs:change", (e) => {
+    mounted.root.addEventListener("zag-tabs:change", (e) => {
       changes.push((e as CustomEvent).detail.value)
     })
 

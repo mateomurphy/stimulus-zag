@@ -3,16 +3,16 @@ import { PaginationController } from "../src/index"
 import { mount, tick, type MountResult } from "./helpers"
 
 const FIXTURE = `
-  <nav data-controller="zigzag-pagination" data-part="root"
-       data-zigzag-pagination-count-value="100"
-       data-zigzag-pagination-page-size-value="10"
-       data-zigzag-pagination-sibling-count-value="1">
+  <nav data-controller="zag-pagination" data-part="root"
+       data-zag-pagination-count-value="100"
+       data-zag-pagination-page-size-value="10"
+       data-zag-pagination-sibling-count-value="1">
     <button data-part="prev-trigger">Prev</button>
-    <ul data-zigzag-pagination-target="list">
-      <template data-zigzag-pagination-target="pageTemplate">
+    <ul data-zag-pagination-target="list">
+      <template data-zag-pagination-target="pageTemplate">
         <li><button data-part="item"></button></li>
       </template>
-      <template data-zigzag-pagination-target="ellipsisTemplate">
+      <template data-zag-pagination-target="ellipsisTemplate">
         <li><span data-part="ellipsis">…</span></li>
       </template>
     </ul>
@@ -21,7 +21,7 @@ const FIXTURE = `
 `
 
 let mounted: MountResult<PaginationController>
-const setup = (html = FIXTURE) => mount<PaginationController>(html, "zigzag-pagination", PaginationController)
+const setup = (html = FIXTURE) => mount<PaginationController>(html, "zag-pagination", PaginationController)
 
 const pageButtons = (root: HTMLElement) =>
   Array.from(root.querySelectorAll<HTMLElement>('[data-part="item"]'))
@@ -55,7 +55,7 @@ describe("PaginationController", () => {
   it("advances with the next trigger and emits change", async () => {
     mounted = await setup()
     const changes: number[] = []
-    mounted.root.addEventListener("zigzag-pagination:change", (e) => {
+    mounted.root.addEventListener("zag-pagination:change", (e) => {
       changes.push((e as CustomEvent).detail.page)
     })
 

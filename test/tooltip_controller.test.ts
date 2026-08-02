@@ -3,7 +3,7 @@ import { TooltipController } from "../src/index"
 import { mount, tick, type MountResult } from "./helpers"
 
 const FIXTURE = `
-  <span data-controller="zigzag-tooltip" data-zigzag-tooltip-open-delay-value="0">
+  <span data-controller="zag-tooltip" data-zag-tooltip-open-delay-value="0">
     <button data-part="trigger">Hover me</button>
     <div data-part="positioner">
       <div data-part="content">Helpful hint</div>
@@ -12,7 +12,7 @@ const FIXTURE = `
 `
 
 let mounted: MountResult<TooltipController>
-const setup = (html = FIXTURE) => mount<TooltipController>(html, "zigzag-tooltip", TooltipController)
+const setup = (html = FIXTURE) => mount<TooltipController>(html, "zag-tooltip", TooltipController)
 
 const part = (root: HTMLElement, name: string) =>
   root.querySelector<HTMLElement>(`[data-part="${name}"]`)!
@@ -45,10 +45,10 @@ describe("TooltipController", () => {
     expect(mounted.controller.isOpen).toBe(false)
   })
 
-  it("emits zigzag-tooltip:change on open and close", async () => {
+  it("emits zag-tooltip:change on open and close", async () => {
     mounted = await setup()
     const events: boolean[] = []
-    mounted.root.addEventListener("zigzag-tooltip:change", (e) => {
+    mounted.root.addEventListener("zag-tooltip:change", (e) => {
       events.push((e as CustomEvent).detail.open)
     })
 

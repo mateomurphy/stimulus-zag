@@ -3,7 +3,7 @@ import { CarouselController } from "../src/index"
 import { mount, tick, type MountResult } from "./helpers"
 
 const FIXTURE = `
-  <div data-controller="zigzag-carousel" data-part="root">
+  <div data-controller="zag-carousel" data-part="root">
     <div data-part="control">
       <button data-part="prev-trigger">prev</button>
       <button data-part="next-trigger">next</button>
@@ -13,13 +13,13 @@ const FIXTURE = `
       <div data-part="item">B</div>
       <div data-part="item">C</div>
     </div>
-    <div data-part="indicator-group" data-zigzag-carousel-target="indicators"></div>
-    <template data-zigzag-carousel-target="indicatorTemplate"><button data-part="indicator"></button></template>
+    <div data-part="indicator-group" data-zag-carousel-target="indicators"></div>
+    <template data-zag-carousel-target="indicatorTemplate"><button data-part="indicator"></button></template>
   </div>
 `
 
 let mounted: MountResult<CarouselController>
-const setup = (html = FIXTURE) => mount<CarouselController>(html, "zigzag-carousel", CarouselController)
+const setup = (html = FIXTURE) => mount<CarouselController>(html, "zag-carousel", CarouselController)
 
 afterEach(() => mounted?.teardown())
 
@@ -40,7 +40,7 @@ describe("CarouselController", () => {
   it("changes page and emits change when an indicator is clicked", async () => {
     mounted = await setup()
     const changes: number[] = []
-    mounted.root.addEventListener("zigzag-carousel:change", (e) => {
+    mounted.root.addEventListener("zag-carousel:change", (e) => {
       changes.push((e as CustomEvent).detail.page)
     })
 

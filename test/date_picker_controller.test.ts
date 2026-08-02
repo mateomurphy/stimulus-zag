@@ -3,28 +3,28 @@ import { DatePickerController } from "../src/index"
 import { mount, tick, type MountResult } from "./helpers"
 
 const FIXTURE = `
-  <div data-controller="zigzag-date-picker" data-part="root"
-       data-zigzag-date-picker-value-value='["2026-08-12"]'
-       data-zigzag-date-picker-inline-value="true">
+  <div data-controller="zag-date-picker" data-part="root"
+       data-zag-date-picker-value-value='["2026-08-12"]'
+       data-zag-date-picker-inline-value="true">
     <div data-part="view-control">
       <button data-part="prev-trigger">prev</button>
       <button data-part="view-trigger"><span data-part="range-text"></span></button>
       <button data-part="next-trigger">next</button>
     </div>
     <div data-part="table">
-      <div data-part="table-head"><div data-zigzag-date-picker-target="weekdays" role="row"></div></div>
-      <div data-part="table-body" data-zigzag-date-picker-target="weeks"></div>
+      <div data-part="table-head"><div data-zag-date-picker-target="weekdays" role="row"></div></div>
+      <div data-part="table-body" data-zag-date-picker-target="weeks"></div>
     </div>
-    <template data-zigzag-date-picker-target="weekdayTemplate"><span role="columnheader"></span></template>
-    <template data-zigzag-date-picker-target="dayRowTemplate"><div data-part="table-row" role="row"></div></template>
-    <template data-zigzag-date-picker-target="dayCellTemplate">
+    <template data-zag-date-picker-target="weekdayTemplate"><span role="columnheader"></span></template>
+    <template data-zag-date-picker-target="dayRowTemplate"><div data-part="table-row" role="row"></div></template>
+    <template data-zag-date-picker-target="dayCellTemplate">
       <div data-part="table-cell"><button data-part="table-cell-trigger"></button></div>
     </template>
   </div>
 `
 
 let mounted: MountResult<DatePickerController>
-const setup = (html = FIXTURE) => mount<DatePickerController>(html, "zigzag-date-picker", DatePickerController)
+const setup = (html = FIXTURE) => mount<DatePickerController>(html, "zag-date-picker", DatePickerController)
 
 const cells = (root: HTMLElement) =>
   Array.from(root.querySelectorAll<HTMLElement>('[data-part="table-cell-trigger"]'))
@@ -35,7 +35,7 @@ describe("DatePickerController", () => {
   it("renders the weekday headers and a 6x7 day grid", async () => {
     mounted = await setup()
 
-    const weekdays = mounted.root.querySelectorAll('[data-zigzag-date-picker-target="weekdays"] [role="columnheader"]')
+    const weekdays = mounted.root.querySelectorAll('[data-zag-date-picker-target="weekdays"] [role="columnheader"]')
     expect(weekdays).toHaveLength(7)
     // 6 weeks * 7 days
     expect(cells(mounted.root)).toHaveLength(42)
@@ -53,7 +53,7 @@ describe("DatePickerController", () => {
   it("selects a day when its cell trigger is clicked", async () => {
     mounted = await setup()
     const changes: string[][] = []
-    mounted.root.addEventListener("zigzag-date-picker:change", (e) => {
+    mounted.root.addEventListener("zag-date-picker:change", (e) => {
       changes.push((e as CustomEvent).detail.value)
     })
 

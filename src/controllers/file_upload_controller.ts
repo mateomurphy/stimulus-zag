@@ -7,16 +7,16 @@ type FileUploadApi = fileUpload.Api
  * Headless file upload with drag-and-drop.
  *
  * The accepted-file list is dynamic, so you provide an `<template>` for one file
- * item; Zigzag stamps one out per accepted file and wires its parts.
+ * item; stimulus-zag stamps one out per accepted file and wires its parts.
  *
  * ```html
- * <div data-controller="zigzag-file-upload" data-part="root"
- *      data-zigzag-file-upload-max-files-value="5">
+ * <div data-controller="zag-file-upload" data-part="root"
+ *      data-zag-file-upload-max-files-value="5">
  *   <div data-part="dropzone">Drop files here</div>
  *   <button data-part="trigger">Choose files</button>
  *   <input data-part="hidden-input" />
  *   <ul data-part="item-group"></ul>
- *   <template data-zigzag-file-upload-target="itemTemplate">
+ *   <template data-zag-file-upload-target="itemTemplate">
  *     <li data-part="item">
  *       <span data-part="item-name"></span>
  *       <span data-part="item-size-text"></span>
@@ -26,7 +26,7 @@ type FileUploadApi = fileUpload.Api
  * </div>
  * ```
  *
- * Emits `zigzag-file-upload:change` with `detail` `{ acceptedFiles, rejectedFiles }`.
+ * Emits `zag-file-upload:change` with `detail` `{ acceptedFiles, rejectedFiles }`.
  */
 export class FileUploadController extends ZagController<FileUploadApi> {
   static targets = ["itemTemplate"]

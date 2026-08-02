@@ -3,7 +3,7 @@ import { DialogController } from "../src/index"
 import { mount, tick, type MountResult } from "./helpers"
 
 const FIXTURE = `
-  <div data-controller="zigzag-dialog">
+  <div data-controller="zag-dialog">
     <button data-part="trigger">Open</button>
     <div data-part="backdrop"></div>
     <div data-part="positioner">
@@ -17,7 +17,7 @@ const FIXTURE = `
 `
 
 let mounted: MountResult<DialogController>
-const setup = (html = FIXTURE) => mount<DialogController>(html, "zigzag-dialog", DialogController)
+const setup = (html = FIXTURE) => mount<DialogController>(html, "zag-dialog", DialogController)
 
 const part = (root: HTMLElement, name: string) =>
   root.querySelector<HTMLElement>(`[data-part="${name}"]`)!
@@ -57,10 +57,10 @@ describe("DialogController", () => {
     expect(part(mounted.root, "content").hasAttribute("hidden")).toBe(true)
   })
 
-  it("emits zigzag-dialog:change on open and close", async () => {
+  it("emits zag-dialog:change on open and close", async () => {
     mounted = await setup()
     const events: boolean[] = []
-    mounted.root.addEventListener("zigzag-dialog:change", (e) => {
+    mounted.root.addEventListener("zag-dialog:change", (e) => {
       events.push((e as CustomEvent).detail.open)
     })
 
@@ -75,8 +75,8 @@ describe("DialogController", () => {
   it("honors the default-open value", async () => {
     mounted = await setup(
       FIXTURE.replace(
-        'data-controller="zigzag-dialog"',
-        'data-controller="zigzag-dialog" data-zigzag-dialog-open-value="true"',
+        'data-controller="zag-dialog"',
+        'data-controller="zag-dialog" data-zag-dialog-open-value="true"',
       ),
     )
     expect(mounted.controller.isOpen).toBe(true)

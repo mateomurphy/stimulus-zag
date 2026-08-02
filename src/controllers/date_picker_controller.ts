@@ -8,11 +8,11 @@ type DatePickerApi = datePicker.Api
  * Headless date picker (single-date, day view).
  *
  * The calendar grid is dynamic, so you provide `<template>`s for a weekday
- * header, a week row, and a day cell; Zigzag renders the month from Zag's
+ * header, a week row, and a day cell; stimulus-zag renders the month from Zag's
  * `weeks`/`weekDays` and re-applies today/selected/disabled state each render.
  *
  * ```html
- * <div data-controller="zigzag-date-picker" data-part="root">
+ * <div data-controller="zag-date-picker" data-part="root">
  *   <div data-part="control">
  *     <input data-part="input" />
  *     <button data-part="trigger">📅</button>
@@ -26,21 +26,21 @@ type DatePickerApi = datePicker.Api
  *       </div>
  *       <table data-part="table">
  *         <thead data-part="table-head">
- *           <tr data-zigzag-date-picker-target="weekdays"></tr>
+ *           <tr data-zag-date-picker-target="weekdays"></tr>
  *         </thead>
- *         <tbody data-part="table-body" data-zigzag-date-picker-target="weeks"></tbody>
+ *         <tbody data-part="table-body" data-zag-date-picker-target="weeks"></tbody>
  *       </table>
  *     </div>
  *   </div>
- *   <template data-zigzag-date-picker-target="weekdayTemplate"><th></th></template>
- *   <template data-zigzag-date-picker-target="dayRowTemplate"><tr data-part="table-row"></tr></template>
- *   <template data-zigzag-date-picker-target="dayCellTemplate">
+ *   <template data-zag-date-picker-target="weekdayTemplate"><th></th></template>
+ *   <template data-zag-date-picker-target="dayRowTemplate"><tr data-part="table-row"></tr></template>
+ *   <template data-zag-date-picker-target="dayCellTemplate">
  *     <td data-part="table-cell"><button data-part="table-cell-trigger"></button></td>
  *   </template>
  * </div>
  * ```
  *
- * Emits `zigzag-date-picker:change` with `detail` `{ value, dates }` (ISO
+ * Emits `zag-date-picker:change` with `detail` `{ value, dates }` (ISO
  * strings and Zag DateValues).
  */
 export class DatePickerController extends ZagController<DatePickerApi> {

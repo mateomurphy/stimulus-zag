@@ -7,8 +7,8 @@ type SliderApi = slider.Api
  * Headless slider — single or multi-thumb (range).
  *
  * ```html
- * <div data-controller="zigzag-slider" data-part="root"
- *      data-zigzag-slider-value-value="[40]">
+ * <div data-controller="zag-slider" data-part="root"
+ *      data-zag-slider-value-value="[40]">
  *   <label data-part="label">Volume</label>
  *   <div data-part="control" class="relative">
  *     <div data-part="track" class="h-1 rounded bg-slate-200">
@@ -22,8 +22,8 @@ type SliderApi = slider.Api
  * ```
  *
  * For a range slider, render one `thumb` (each with its own `hidden-input`) per
- * value; thumb order maps to value order. Emits `zigzag-slider:change`
- * (`{ value: number[] }`) while dragging and `zigzag-slider:change-end` when
+ * value; thumb order maps to value order. Emits `zag-slider:change`
+ * (`{ value: number[] }`) while dragging and `zag-slider:change-end` when
  * dragging stops.
  */
 export class SliderController extends ZagController<SliderApi> {

@@ -3,7 +3,7 @@ import { ToggleGroupController } from "../src/index"
 import { mount, tick, type MountResult } from "./helpers"
 
 const FIXTURE = `
-  <div data-controller="zigzag-toggle-group" data-part="root" data-zigzag-toggle-group-multiple-value="true">
+  <div data-controller="zag-toggle-group" data-part="root" data-zag-toggle-group-multiple-value="true">
     <button data-part="item" data-value="bold">B</button>
     <button data-part="item" data-value="italic">I</button>
   </div>
@@ -11,7 +11,7 @@ const FIXTURE = `
 
 let mounted: MountResult<ToggleGroupController>
 const setup = (html = FIXTURE) =>
-  mount<ToggleGroupController>(html, "zigzag-toggle-group", ToggleGroupController)
+  mount<ToggleGroupController>(html, "zag-toggle-group", ToggleGroupController)
 
 const item = (root: HTMLElement, value: string) =>
   root.querySelector<HTMLElement>(`[data-part="item"][data-value="${value}"]`)!
@@ -37,10 +37,10 @@ describe("ToggleGroupController", () => {
     expect(item(mounted.root, "bold").getAttribute("data-state")).toBe("on")
   })
 
-  it("emits zigzag-toggle-group:change with pressed values", async () => {
+  it("emits zag-toggle-group:change with pressed values", async () => {
     mounted = await setup()
     const changes: string[][] = []
-    mounted.root.addEventListener("zigzag-toggle-group:change", (e) => {
+    mounted.root.addEventListener("zag-toggle-group:change", (e) => {
       changes.push((e as CustomEvent).detail.value)
     })
 
@@ -55,8 +55,8 @@ describe("ToggleGroupController", () => {
   it("honors the default-pressed value", async () => {
     mounted = await setup(
       FIXTURE.replace(
-        "data-zigzag-toggle-group-multiple-value=\"true\"",
-        "data-zigzag-toggle-group-multiple-value=\"true\" data-zigzag-toggle-group-value-value='[\"italic\"]'",
+        "data-zag-toggle-group-multiple-value=\"true\"",
+        "data-zag-toggle-group-multiple-value=\"true\" data-zag-toggle-group-value-value='[\"italic\"]'",
       ),
     )
     expect(mounted.controller.value).toEqual(["italic"])

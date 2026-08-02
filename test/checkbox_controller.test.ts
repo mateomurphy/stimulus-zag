@@ -3,7 +3,7 @@ import { CheckboxController } from "../src/index"
 import { mount, tick, type MountResult } from "./helpers"
 
 const FIXTURE = `
-  <label data-controller="zigzag-checkbox" data-part="root" data-zigzag-checkbox-name-value="terms">
+  <label data-controller="zag-checkbox" data-part="root" data-zag-checkbox-name-value="terms">
     <input data-part="hidden-input" />
     <span data-part="control"><span data-part="indicator">check</span></span>
     <span data-part="label">I agree</span>
@@ -12,7 +12,7 @@ const FIXTURE = `
 
 let mounted: MountResult<CheckboxController>
 const setup = (html = FIXTURE) =>
-  mount<CheckboxController>(html, "zigzag-checkbox", CheckboxController)
+  mount<CheckboxController>(html, "zag-checkbox", CheckboxController)
 
 const part = (root: HTMLElement, name: string) =>
   root.querySelector<HTMLElement>(`[data-part="${name}"]`)!
@@ -41,10 +41,10 @@ describe("CheckboxController", () => {
     expect(part(mounted.root, "control").getAttribute("data-state")).toBe("checked")
   })
 
-  it("emits zigzag-checkbox:change on toggle", async () => {
+  it("emits zag-checkbox:change on toggle", async () => {
     mounted = await setup()
     const events: unknown[] = []
-    mounted.root.addEventListener("zigzag-checkbox:change", (e) => {
+    mounted.root.addEventListener("zag-checkbox:change", (e) => {
       events.push((e as CustomEvent).detail.checked)
     })
 
@@ -59,8 +59,8 @@ describe("CheckboxController", () => {
   it("honors the default-checked value", async () => {
     mounted = await setup(
       FIXTURE.replace(
-        'data-controller="zigzag-checkbox"',
-        'data-controller="zigzag-checkbox" data-zigzag-checkbox-checked-value="true"',
+        'data-controller="zag-checkbox"',
+        'data-controller="zag-checkbox" data-zag-checkbox-checked-value="true"',
       ),
     )
     expect(mounted.controller.checked).toBe(true)

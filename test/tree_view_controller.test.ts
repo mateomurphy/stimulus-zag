@@ -3,7 +3,7 @@ import { TreeViewController } from "../src/index"
 import { mount, tick, type MountResult } from "./helpers"
 
 const FIXTURE = `
-  <div data-controller="zigzag-tree-view" data-part="root">
+  <div data-controller="zag-tree-view" data-part="root">
     <div data-part="tree">
       <div data-part="branch" data-value="src">
         <div data-part="branch-control">
@@ -21,7 +21,7 @@ const FIXTURE = `
 `
 
 let mounted: MountResult<TreeViewController>
-const setup = (html = FIXTURE) => mount<TreeViewController>(html, "zigzag-tree-view", TreeViewController)
+const setup = (html = FIXTURE) => mount<TreeViewController>(html, "zag-tree-view", TreeViewController)
 
 const part = (root: HTMLElement, sel: string) => root.querySelector<HTMLElement>(sel)!
 
@@ -50,7 +50,7 @@ describe("TreeViewController", () => {
   it("selects an item when clicked and emits selection-change", async () => {
     mounted = await setup()
     const changes: string[][] = []
-    mounted.root.addEventListener("zigzag-tree-view:selection-change", (e) => {
+    mounted.root.addEventListener("zag-tree-view:selection-change", (e) => {
       changes.push((e as CustomEvent).detail.selectedValue)
     })
 
@@ -64,8 +64,8 @@ describe("TreeViewController", () => {
   it("honors the default-expanded value", async () => {
     mounted = await setup(
       FIXTURE.replace(
-        'data-controller="zigzag-tree-view"',
-        'data-controller="zigzag-tree-view" data-zigzag-tree-view-expanded-value=\'["src"]\'',
+        'data-controller="zag-tree-view"',
+        'data-controller="zag-tree-view" data-zag-tree-view-expanded-value=\'["src"]\'',
       ),
     )
     expect(mounted.controller.expanded).toContain("src")

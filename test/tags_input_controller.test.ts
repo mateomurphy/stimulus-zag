@@ -3,12 +3,12 @@ import { TagsInputController } from "../src/index"
 import { mount, tick, type MountResult } from "./helpers"
 
 const FIXTURE = `
-  <div data-controller="zigzag-tags-input" data-part="root"
-       data-zigzag-tags-input-name-value="labels"
-       data-zigzag-tags-input-value-value='["bug","ui"]'>
+  <div data-controller="zag-tags-input" data-part="root"
+       data-zag-tags-input-name-value="labels"
+       data-zag-tags-input-value-value='["bug","ui"]'>
     <label data-part="label">Labels</label>
     <div data-part="control">
-      <template data-zigzag-tags-input-target="itemTemplate">
+      <template data-zag-tags-input-target="itemTemplate">
         <span data-part="item">
           <div data-part="item-preview">
             <span data-part="item-text"></span>
@@ -24,7 +24,7 @@ const FIXTURE = `
 `
 
 let mounted: MountResult<TagsInputController>
-const setup = (html = FIXTURE) => mount<TagsInputController>(html, "zigzag-tags-input", TagsInputController)
+const setup = (html = FIXTURE) => mount<TagsInputController>(html, "zag-tags-input", TagsInputController)
 
 const tags = (root: HTMLElement) =>
   Array.from(root.querySelectorAll<HTMLElement>('[data-part="item"]'))
@@ -64,10 +64,10 @@ describe("TagsInputController", () => {
     expect(tags(mounted.root)).toHaveLength(1)
   })
 
-  it("emits zigzag-tags-input:change when tags change", async () => {
+  it("emits zag-tags-input:change when tags change", async () => {
     mounted = await setup()
     const changes: string[][] = []
-    mounted.root.addEventListener("zigzag-tags-input:change", (e) => {
+    mounted.root.addEventListener("zag-tags-input:change", (e) => {
       changes.push((e as CustomEvent).detail.value)
     })
 

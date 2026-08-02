@@ -3,7 +3,7 @@ import { RatingGroupController } from "../src/index"
 import { mount, tick, type MountResult } from "./helpers"
 
 const FIXTURE = `
-  <div data-controller="zigzag-rating-group" data-part="root" data-zigzag-rating-group-name-value="rating">
+  <div data-controller="zag-rating-group" data-part="root" data-zag-rating-group-name-value="rating">
     <span data-part="label">Rate us</span>
     <div data-part="control">
       <span data-part="item">*</span>
@@ -18,7 +18,7 @@ const FIXTURE = `
 
 let mounted: MountResult<RatingGroupController>
 const setup = (html = FIXTURE) =>
-  mount<RatingGroupController>(html, "zigzag-rating-group", RatingGroupController)
+  mount<RatingGroupController>(html, "zag-rating-group", RatingGroupController)
 
 const items = (root: HTMLElement) =>
   Array.from(root.querySelectorAll<HTMLElement>('[data-part="item"]'))
@@ -43,10 +43,10 @@ describe("RatingGroupController", () => {
     expect(mounted.controller.value).toBe(3)
   })
 
-  it("emits zigzag-rating-group:change with the value", async () => {
+  it("emits zag-rating-group:change with the value", async () => {
     mounted = await setup()
     const changes: number[] = []
-    mounted.root.addEventListener("zigzag-rating-group:change", (e) => {
+    mounted.root.addEventListener("zag-rating-group:change", (e) => {
       changes.push((e as CustomEvent).detail.value)
     })
 
@@ -59,8 +59,8 @@ describe("RatingGroupController", () => {
   it("honors the default value", async () => {
     mounted = await setup(
       FIXTURE.replace(
-        'data-controller="zigzag-rating-group"',
-        'data-controller="zigzag-rating-group" data-zigzag-rating-group-value-value="2"',
+        'data-controller="zag-rating-group"',
+        'data-controller="zag-rating-group" data-zag-rating-group-value-value="2"',
       ),
     )
     expect(mounted.controller.value).toBe(2)

@@ -3,7 +3,7 @@ import { SelectController } from "../src/index"
 import { mount, tick, type MountResult } from "./helpers"
 
 const FIXTURE = `
-  <div data-controller="zigzag-select" data-part="root" data-zigzag-select-name-value="fruit">
+  <div data-controller="zag-select" data-part="root" data-zag-select-name-value="fruit">
     <label data-part="label">Fruit</label>
     <button data-part="trigger">
       <span data-part="value-text">Pick one</span>
@@ -21,7 +21,7 @@ const FIXTURE = `
 `
 
 let mounted: MountResult<SelectController>
-const setup = (html = FIXTURE) => mount<SelectController>(html, "zigzag-select", SelectController)
+const setup = (html = FIXTURE) => mount<SelectController>(html, "zag-select", SelectController)
 
 const part = (root: HTMLElement, name: string) =>
   root.querySelector<HTMLElement>(`[data-part="${name}"]`)!
@@ -68,7 +68,7 @@ describe("SelectController", () => {
   it("selects when an item is clicked and emits change", async () => {
     mounted = await setup()
     const changes: string[][] = []
-    mounted.root.addEventListener("zigzag-select:change", (e) => {
+    mounted.root.addEventListener("zag-select:change", (e) => {
       changes.push((e as CustomEvent).detail.value)
     })
 

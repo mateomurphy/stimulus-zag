@@ -3,7 +3,7 @@ import { CollapsibleController } from "../src/index"
 import { mount, tick, type MountResult } from "./helpers"
 
 const FIXTURE = `
-  <div data-controller="zigzag-collapsible" data-part="root">
+  <div data-controller="zag-collapsible" data-part="root">
     <button data-part="trigger">Details <span data-part="indicator">v</span></button>
     <div data-part="content">Hidden details</div>
   </div>
@@ -11,7 +11,7 @@ const FIXTURE = `
 
 let mounted: MountResult<CollapsibleController>
 const setup = (html = FIXTURE) =>
-  mount<CollapsibleController>(html, "zigzag-collapsible", CollapsibleController)
+  mount<CollapsibleController>(html, "zag-collapsible", CollapsibleController)
 
 const part = (root: HTMLElement, name: string) =>
   root.querySelector<HTMLElement>(`[data-part="${name}"]`)!
@@ -38,10 +38,10 @@ describe("CollapsibleController", () => {
     expect(part(mounted.root, "trigger").getAttribute("data-state")).toBe("open")
   })
 
-  it("emits zigzag-collapsible:change with the open state", async () => {
+  it("emits zag-collapsible:change with the open state", async () => {
     mounted = await setup()
     const events: boolean[] = []
-    mounted.root.addEventListener("zigzag-collapsible:change", (e) => {
+    mounted.root.addEventListener("zag-collapsible:change", (e) => {
       events.push((e as CustomEvent).detail.open)
     })
 
@@ -56,8 +56,8 @@ describe("CollapsibleController", () => {
   it("honors the default-open value", async () => {
     mounted = await setup(
       FIXTURE.replace(
-        'data-controller="zigzag-collapsible"',
-        'data-controller="zigzag-collapsible" data-zigzag-collapsible-open-value="true"',
+        'data-controller="zag-collapsible"',
+        'data-controller="zag-collapsible" data-zag-collapsible-open-value="true"',
       ),
     )
     expect(mounted.controller.isOpen).toBe(true)

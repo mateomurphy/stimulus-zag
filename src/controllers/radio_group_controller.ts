@@ -8,8 +8,8 @@ type RadioGroupApi = radio.Api
  * so the group submits with a Rails form.
  *
  * ```html
- * <div data-controller="zigzag-radio-group" data-part="root"
- *      data-zigzag-radio-group-name-value="plan">
+ * <div data-controller="zag-radio-group" data-part="root"
+ *      data-zag-radio-group-name-value="plan">
  *   <span data-part="label">Plan</span>
  *   <label data-part="item" data-value="basic">
  *     <input data-part="item-hidden-input" />
@@ -20,7 +20,7 @@ type RadioGroupApi = radio.Api
  * </div>
  * ```
  *
- * Emits `zigzag-radio-group:change` with `detail` `{ value }`.
+ * Emits `zag-radio-group:change` with `detail` `{ value }`.
  */
 export class RadioGroupController extends ZagController<RadioGroupApi> {
   static values = {

@@ -8,7 +8,7 @@ type HoverCardApi = hoverCard.Api
  * trigger (think GitHub's user hovercards).
  *
  * ```html
- * <span data-controller="zigzag-hover-card" class="relative inline-block">
+ * <span data-controller="zag-hover-card" class="relative inline-block">
  *   <a data-part="trigger" href="/users/ada">@ada</a>
  *   <div data-part="positioner">
  *     <div data-part="content" class="... data-[state=closed]:hidden">…profile…</div>
@@ -16,7 +16,7 @@ type HoverCardApi = hoverCard.Api
  * </span>
  * ```
  *
- * Emits `zigzag-hover-card:change` with `detail` `{ open }`.
+ * Emits `zag-hover-card:change` with `detail` `{ open }`.
  */
 export class HoverCardController extends ZagController<HoverCardApi> {
   static values = {

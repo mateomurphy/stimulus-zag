@@ -7,8 +7,8 @@ type PinInputApi = pinInput.Api
  * Headless pin / OTP input — a row of single-character fields.
  *
  * ```html
- * <div data-controller="zigzag-pin-input" data-part="root"
- *      data-zigzag-pin-input-otp-value="true">
+ * <div data-controller="zag-pin-input" data-part="root"
+ *      data-zag-pin-input-otp-value="true">
  *   <label data-part="label">Verification code</label>
  *   <div data-part="control">
  *     <input data-part="input" />
@@ -21,8 +21,8 @@ type PinInputApi = pinInput.Api
  * ```
  *
  * The field count is taken from the number of `input` parts you render. Emits
- * `zigzag-pin-input:change` with `detail` `{ value, valueAsString }` on every
- * keystroke, and `zigzag-pin-input:complete` when all fields are filled.
+ * `zag-pin-input:change` with `detail` `{ value, valueAsString }` on every
+ * keystroke, and `zag-pin-input:complete` when all fields are filled.
  */
 export class PinInputController extends ZagController<PinInputApi> {
   static values = {

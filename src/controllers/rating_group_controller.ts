@@ -8,8 +8,8 @@ type RatingGroupApi = rating.Api
  * submits with a Rails form.
  *
  * ```html
- * <div data-controller="zigzag-rating-group" data-part="root"
- *      data-zigzag-rating-group-name-value="rating">
+ * <div data-controller="zag-rating-group" data-part="root"
+ *      data-zag-rating-group-name-value="rating">
  *   <span data-part="label">Rate us</span>
  *   <div data-part="control">
  *     <span data-part="item" class="... data-[highlighted]:text-yellow-400">★</span>
@@ -23,7 +23,7 @@ type RatingGroupApi = rating.Api
  * ```
  *
  * Item index comes from DOM order, so just list `count` items. Emits
- * `zigzag-rating-group:change` with `detail` `{ value }`.
+ * `zag-rating-group:change` with `detail` `{ value }`.
  */
 export class RatingGroupController extends ZagController<RatingGroupApi> {
   static values = {

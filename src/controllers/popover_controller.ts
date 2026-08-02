@@ -7,7 +7,7 @@ type PopoverApi = popover.Api
  * Headless popover — a positioned, dismissable overlay anchored to a trigger.
  *
  * ```html
- * <div data-controller="zigzag-popover">
+ * <div data-controller="zag-popover">
  *   <button data-part="trigger" class="...">Details</button>
  *   <div data-part="positioner">
  *     <div data-part="content" class="... data-[state=closed]:hidden">
@@ -19,7 +19,7 @@ type PopoverApi = popover.Api
  * </div>
  * ```
  *
- * Emits `zigzag-popover:change` with `detail` `{ open }`.
+ * Emits `zag-popover:change` with `detail` `{ open }`.
  */
 export class PopoverController extends ZagController<PopoverApi> {
   static values = {

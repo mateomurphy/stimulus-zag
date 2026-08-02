@@ -8,8 +8,8 @@ type SwitchApi = zagSwitch.Api
  * it submits with a Rails form like any other field.
  *
  * ```html
- * <label data-controller="zigzag-switch" data-part="root"
- *        data-zigzag-switch-name-value="notifications">
+ * <label data-controller="zag-switch" data-part="root"
+ *        data-zag-switch-name-value="notifications">
  *   <input data-part="hidden-input" />
  *   <span data-part="control" class="... data-[state=checked]:bg-indigo-600">
  *     <span data-part="thumb" class="... data-[state=checked]:translate-x-5"></span>
@@ -18,7 +18,7 @@ type SwitchApi = zagSwitch.Api
  * </label>
  * ```
  *
- * Emits `zigzag-switch:change` with `detail` `{ checked }`.
+ * Emits `zag-switch:change` with `detail` `{ checked }`.
  */
 export class SwitchController extends ZagController<SwitchApi> {
   static values = {

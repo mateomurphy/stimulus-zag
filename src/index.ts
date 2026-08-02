@@ -90,67 +90,67 @@ export {
 
 /**
  * The default identifier → controller map. Identifiers are namespaced with
- * `zigzag-` so they never collide with an app's own controllers.
+ * `zag-` so they never collide with an app's own controllers.
  */
 export const controllers: Record<string, ControllerConstructor> = {
-  "zigzag-accordion": AccordionController,
-  "zigzag-angle-slider": AngleSliderController,
-  "zigzag-avatar": AvatarController,
-  "zigzag-carousel": CarouselController,
-  "zigzag-checkbox": CheckboxController,
-  "zigzag-clipboard": ClipboardController,
-  "zigzag-collapsible": CollapsibleController,
-  "zigzag-color-picker": ColorPickerController,
-  "zigzag-combobox": ComboboxController,
-  "zigzag-date-picker": DatePickerController,
-  "zigzag-dialog": DialogController,
-  "zigzag-editable": EditableController,
-  "zigzag-file-upload": FileUploadController,
-  "zigzag-hover-card": HoverCardController,
-  "zigzag-menu": MenuController,
-  "zigzag-number-input": NumberInputController,
-  "zigzag-pagination": PaginationController,
-  "zigzag-pin-input": PinInputController,
-  "zigzag-popover": PopoverController,
-  "zigzag-progress": ProgressController,
-  "zigzag-qr-code": QrCodeController,
-  "zigzag-radio-group": RadioGroupController,
-  "zigzag-rating-group": RatingGroupController,
-  "zigzag-select": SelectController,
-  "zigzag-signature-pad": SignaturePadController,
-  "zigzag-slider": SliderController,
-  "zigzag-splitter": SplitterController,
-  "zigzag-switch": SwitchController,
-  "zigzag-tabs": TabsController,
-  "zigzag-tags-input": TagsInputController,
-  "zigzag-time-picker": TimePickerController,
-  "zigzag-timer": TimerController,
-  "zigzag-toast": ToastController,
-  "zigzag-toggle-group": ToggleGroupController,
-  "zigzag-tooltip": TooltipController,
-  "zigzag-tour": TourController,
-  "zigzag-tree-view": TreeViewController,
+  "zag-accordion": AccordionController,
+  "zag-angle-slider": AngleSliderController,
+  "zag-avatar": AvatarController,
+  "zag-carousel": CarouselController,
+  "zag-checkbox": CheckboxController,
+  "zag-clipboard": ClipboardController,
+  "zag-collapsible": CollapsibleController,
+  "zag-color-picker": ColorPickerController,
+  "zag-combobox": ComboboxController,
+  "zag-date-picker": DatePickerController,
+  "zag-dialog": DialogController,
+  "zag-editable": EditableController,
+  "zag-file-upload": FileUploadController,
+  "zag-hover-card": HoverCardController,
+  "zag-menu": MenuController,
+  "zag-number-input": NumberInputController,
+  "zag-pagination": PaginationController,
+  "zag-pin-input": PinInputController,
+  "zag-popover": PopoverController,
+  "zag-progress": ProgressController,
+  "zag-qr-code": QrCodeController,
+  "zag-radio-group": RadioGroupController,
+  "zag-rating-group": RatingGroupController,
+  "zag-select": SelectController,
+  "zag-signature-pad": SignaturePadController,
+  "zag-slider": SliderController,
+  "zag-splitter": SplitterController,
+  "zag-switch": SwitchController,
+  "zag-tabs": TabsController,
+  "zag-tags-input": TagsInputController,
+  "zag-time-picker": TimePickerController,
+  "zag-timer": TimerController,
+  "zag-toast": ToastController,
+  "zag-toggle-group": ToggleGroupController,
+  "zag-tooltip": TooltipController,
+  "zag-tour": TourController,
+  "zag-tree-view": TreeViewController,
 }
 
 /**
- * Register every Zigzag controller on a Stimulus application.
+ * Register every stimulus-zag controller on a Stimulus application.
  *
  * ```js
  * import { Application } from "@hotwired/stimulus"
- * import { registerZigzag } from "zigzag"
+ * import { registerStimulusZag } from "stimulus-zag"
  *
  * const application = Application.start()
- * registerZigzag(application)
+ * registerStimulusZag(application)
  * ```
  *
  * Prefer registering only what you use to keep bundles small:
  *
  * ```js
- * import { MenuController } from "zigzag"
- * application.register("zigzag-menu", MenuController)
+ * import { MenuController } from "stimulus-zag"
+ * application.register("zag-menu", MenuController)
  * ```
  */
-export function registerZigzag(application: Application): void {
+export function registerStimulusZag(application: Application): void {
   for (const [identifier, controller] of Object.entries(controllers)) {
     application.register(identifier, controller)
   }

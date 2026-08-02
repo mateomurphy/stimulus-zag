@@ -3,7 +3,7 @@ import { EditableController } from "../src/index"
 import { mount, tick, type MountResult } from "./helpers"
 
 const FIXTURE = `
-  <div data-controller="zigzag-editable" data-part="root" data-zigzag-editable-value-value="Ada">
+  <div data-controller="zag-editable" data-part="root" data-zag-editable-value-value="Ada">
     <label data-part="label">Name</label>
     <div data-part="area">
       <span data-part="preview"></span>
@@ -18,7 +18,7 @@ const FIXTURE = `
 `
 
 let mounted: MountResult<EditableController>
-const setup = (html = FIXTURE) => mount<EditableController>(html, "zigzag-editable", EditableController)
+const setup = (html = FIXTURE) => mount<EditableController>(html, "zag-editable", EditableController)
 
 const part = (root: HTMLElement, name: string) =>
   root.querySelector<HTMLElement>(`[data-part="${name}"]`)!
@@ -49,10 +49,10 @@ describe("EditableController", () => {
     mounted = await setup()
     const changes: string[] = []
     const commits: string[] = []
-    mounted.root.addEventListener("zigzag-editable:change", (e) => {
+    mounted.root.addEventListener("zag-editable:change", (e) => {
       changes.push((e as CustomEvent).detail.value)
     })
-    mounted.root.addEventListener("zigzag-editable:commit", (e) => {
+    mounted.root.addEventListener("zag-editable:commit", (e) => {
       commits.push((e as CustomEvent).detail.value)
     })
 

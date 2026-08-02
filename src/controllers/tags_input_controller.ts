@@ -7,15 +7,15 @@ type TagsInputApi = tagsInput.Api
  * Headless tags input — type to add tags, backspace/click to remove.
  *
  * Tags are dynamic, so (like pagination) you provide a `<template>` for a tag
- * and Zigzag stamps one out per value.
+ * and stimulus-zag stamps one out per value.
  *
  * ```html
- * <div data-controller="zigzag-tags-input" data-part="root"
- *      data-zigzag-tags-input-name-value="labels"
- *      data-zigzag-tags-input-value-value='["bug","ui"]'>
+ * <div data-controller="zag-tags-input" data-part="root"
+ *      data-zag-tags-input-name-value="labels"
+ *      data-zag-tags-input-value-value='["bug","ui"]'>
  *   <label data-part="label">Labels</label>
  *   <div data-part="control">
- *     <template data-zigzag-tags-input-target="itemTemplate">
+ *     <template data-zag-tags-input-target="itemTemplate">
  *       <span data-part="item">
  *         <div data-part="item-preview">
  *           <span data-part="item-text"></span>
@@ -30,7 +30,7 @@ type TagsInputApi = tagsInput.Api
  * </div>
  * ```
  *
- * Emits `zigzag-tags-input:change` with `detail` `{ value: string[] }`.
+ * Emits `zag-tags-input:change` with `detail` `{ value: string[] }`.
  */
 export class TagsInputController extends ZagController<TagsInputApi> {
   static targets = ["itemTemplate"]

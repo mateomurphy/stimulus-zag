@@ -3,7 +3,7 @@ import { AccordionController } from "../src/index"
 import { mount, tick, type MountResult } from "./helpers"
 
 const FIXTURE = `
-  <div data-controller="zigzag-accordion" data-part="root" id="faq">
+  <div data-controller="zag-accordion" data-part="root" id="faq">
     <div data-part="item" data-value="one">
       <h3><button data-part="item-trigger">One <span data-part="item-indicator">v</span></button></h3>
       <div data-part="item-content">First answer</div>
@@ -17,7 +17,7 @@ const FIXTURE = `
 
 let mounted: MountResult<AccordionController>
 const setup = (html = FIXTURE) =>
-  mount<AccordionController>(html, "zigzag-accordion", AccordionController)
+  mount<AccordionController>(html, "zag-accordion", AccordionController)
 
 /**
  * Activate a trigger the way a real click does: focus first (so the machine
@@ -51,10 +51,10 @@ describe("AccordionController", () => {
     expect(trigger.getAttribute("data-state")).toBe("open")
   })
 
-  it("emits zigzag-accordion:change with the expanded values", async () => {
+  it("emits zag-accordion:change with the expanded values", async () => {
     mounted = await setup()
     const changes: string[][] = []
-    mounted.root.addEventListener("zigzag-accordion:change", (e) => {
+    mounted.root.addEventListener("zag-accordion:change", (e) => {
       changes.push((e as CustomEvent).detail.value)
     })
 
@@ -68,8 +68,8 @@ describe("AccordionController", () => {
   it("honors the default-open value", async () => {
     mounted = await setup(
       FIXTURE.replace(
-        'data-controller="zigzag-accordion"',
-        'data-controller="zigzag-accordion" data-zigzag-accordion-value-value=\'["two"]\'',
+        'data-controller="zag-accordion"',
+        'data-controller="zag-accordion" data-zag-accordion-value-value=\'["two"]\'',
       ),
     )
     const secondTrigger = mounted.root.querySelector('[data-value="two"] [data-part="item-trigger"]')!

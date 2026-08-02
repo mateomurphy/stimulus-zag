@@ -3,7 +3,7 @@ import { ComboboxController } from "../src/index"
 import { mount, tick, type MountResult } from "./helpers"
 
 const FIXTURE = `
-  <div data-controller="zigzag-combobox" data-part="root">
+  <div data-controller="zag-combobox" data-part="root">
     <label data-part="label">Fruit</label>
     <div data-part="control">
       <input data-part="input" />
@@ -20,7 +20,7 @@ const FIXTURE = `
 `
 
 let mounted: MountResult<ComboboxController>
-const setup = (html = FIXTURE) => mount<ComboboxController>(html, "zigzag-combobox", ComboboxController)
+const setup = (html = FIXTURE) => mount<ComboboxController>(html, "zag-combobox", ComboboxController)
 
 const part = (root: HTMLElement, name: string) =>
   root.querySelector<HTMLElement>(`[data-part="${name}"]`)!
@@ -72,7 +72,7 @@ describe("ComboboxController", () => {
   it("selects a value programmatically and emits change", async () => {
     mounted = await setup()
     const changes: string[][] = []
-    mounted.root.addEventListener("zigzag-combobox:change", (e) => {
+    mounted.root.addEventListener("zag-combobox:change", (e) => {
       changes.push((e as CustomEvent).detail.value)
     })
 

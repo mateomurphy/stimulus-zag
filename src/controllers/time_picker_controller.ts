@@ -7,11 +7,11 @@ type TimePickerApi = timePicker.Api
  * Headless time picker.
  *
  * Column cells (hours/minutes/seconds/period) are dynamic, so you provide an
- * `<template>` for a cell and mark each column with `data-unit`; Zigzag stamps
+ * `<template>` for a cell and mark each column with `data-unit`; stimulus-zag stamps
  * out the cells and wires them.
  *
  * ```html
- * <div data-controller="zigzag-time-picker" data-part="root">
+ * <div data-controller="zag-time-picker" data-part="root">
  *   <div data-part="control">
  *     <input data-part="input" />
  *     <button data-part="trigger">🕐</button>
@@ -23,11 +23,11 @@ type TimePickerApi = timePicker.Api
  *       <div data-part="column" data-unit="period"></div>
  *     </div>
  *   </div>
- *   <template data-zigzag-time-picker-target="cellTemplate"><button data-part="cell"></button></template>
+ *   <template data-zag-time-picker-target="cellTemplate"><button data-part="cell"></button></template>
  * </div>
  * ```
  *
- * Emits `zigzag-time-picker:change` with `detail` `{ value }` (`"HH:mm"`).
+ * Emits `zag-time-picker:change` with `detail` `{ value }` (`"HH:mm"`).
  */
 export class TimePickerController extends ZagController<TimePickerApi> {
   static targets = ["cellTemplate"]

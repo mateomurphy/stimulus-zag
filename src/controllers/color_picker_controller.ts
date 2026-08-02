@@ -12,8 +12,8 @@ type ColorPickerApi = colorPicker.Api
  * `data-value`.
  *
  * ```html
- * <div data-controller="zigzag-color-picker" data-part="root"
- *      data-zigzag-color-picker-value-value="#6366f1">
+ * <div data-controller="zag-color-picker" data-part="root"
+ *      data-zag-color-picker-value-value="#6366f1">
  *   <button data-part="trigger"><span data-part="value-text"></span></button>
  *   <div data-part="positioner">
  *     <div data-part="content" class="data-[state=closed]:hidden">
@@ -29,7 +29,7 @@ type ColorPickerApi = colorPicker.Api
  * </div>
  * ```
  *
- * Emits `zigzag-color-picker:change` with `detail` `{ value, valueAsString }`
+ * Emits `zag-color-picker:change` with `detail` `{ value, valueAsString }`
  * (`value` is a hex string).
  */
 export class ColorPickerController extends ZagController<ColorPickerApi> {

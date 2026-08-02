@@ -10,7 +10,7 @@ const FIXTURE = `
   <div>
     <button id="save">Save</button>
     <button id="share">Share</button>
-    <div data-controller="zigzag-tour" data-zigzag-tour-steps-value='${STEPS}'>
+    <div data-controller="zag-tour" data-zag-tour-steps-value='${STEPS}'>
       <div data-part="backdrop"></div>
       <div data-part="positioner">
         <div data-part="content">
@@ -23,7 +23,7 @@ const FIXTURE = `
   </div>
 `
 let mounted: MountResult<TourController>
-const setup = () => mount<TourController>(FIXTURE, "zigzag-tour", TourController)
+const setup = () => mount<TourController>(FIXTURE, "zag-tour", TourController)
 afterEach(() => mounted?.teardown())
 describe("TourController", () => {
   it("is closed until started", async () => {

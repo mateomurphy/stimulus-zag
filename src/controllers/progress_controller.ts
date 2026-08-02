@@ -7,8 +7,8 @@ type ProgressApi = progress.Api
  * Headless progress bar (linear or circular).
  *
  * ```html
- * <div data-controller="zigzag-progress" data-part="root"
- *      data-zigzag-progress-value-value="40">
+ * <div data-controller="zag-progress" data-part="root"
+ *      data-zag-progress-value-value="40">
  *   <span data-part="label">Uploading…</span>
  *   <span data-part="value-text"></span>
  *   <div data-part="track" class="h-2 rounded bg-slate-200">
@@ -17,7 +17,7 @@ type ProgressApi = progress.Api
  * </div>
  * ```
  *
- * The value is controlled — update `data-zigzag-progress-value-value` (or call
+ * The value is controlled — update `data-zag-progress-value-value` (or call
  * `set()`) as work progresses. Set `indeterminate` for an unknown-length task.
  */
 export class ProgressController extends ZagController<ProgressApi> {

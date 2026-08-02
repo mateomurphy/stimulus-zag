@@ -8,18 +8,18 @@ type PaginationApi = pagination.Api
  *
  * Unlike the other components, the page buttons are dynamic — Zag decides which
  * page numbers and ellipses to show. You provide `<template>`s for a page item
- * and (optionally) an ellipsis, and Zigzag stamps them out into the list.
+ * and (optionally) an ellipsis, and stimulus-zag stamps them out into the list.
  *
  * ```html
- * <nav data-controller="zigzag-pagination" data-part="root"
- *      data-zigzag-pagination-count-value="200"
- *      data-zigzag-pagination-page-size-value="20">
+ * <nav data-controller="zag-pagination" data-part="root"
+ *      data-zag-pagination-count-value="200"
+ *      data-zag-pagination-page-size-value="20">
  *   <button data-part="prev-trigger">Prev</button>
- *   <ul data-zigzag-pagination-target="list" class="flex gap-1">
- *     <template data-zigzag-pagination-target="pageTemplate">
+ *   <ul data-zag-pagination-target="list" class="flex gap-1">
+ *     <template data-zag-pagination-target="pageTemplate">
  *       <li><button data-part="item" class="... data-[selected]:bg-indigo-600"></button></li>
  *     </template>
- *     <template data-zigzag-pagination-target="ellipsisTemplate">
+ *     <template data-zag-pagination-target="ellipsisTemplate">
  *       <li><span data-part="ellipsis">…</span></li>
  *     </template>
  *   </ul>
@@ -27,7 +27,7 @@ type PaginationApi = pagination.Api
  * </nav>
  * ```
  *
- * Emits `zigzag-pagination:change` with `detail` `{ page, pageSize }`.
+ * Emits `zag-pagination:change` with `detail` `{ page, pageSize }`.
  */
 export class PaginationController extends ZagController<PaginationApi> {
   static targets = ["list", "pageTemplate", "ellipsisTemplate"]

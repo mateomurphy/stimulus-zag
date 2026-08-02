@@ -3,7 +3,7 @@ import { PopoverController } from "../src/index"
 import { mount, tick, type MountResult } from "./helpers"
 
 const FIXTURE = `
-  <div data-controller="zigzag-popover">
+  <div data-controller="zag-popover">
     <button data-part="trigger">Details</button>
     <div data-part="positioner">
       <div data-part="content">
@@ -16,7 +16,7 @@ const FIXTURE = `
 `
 
 let mounted: MountResult<PopoverController>
-const setup = (html = FIXTURE) => mount<PopoverController>(html, "zigzag-popover", PopoverController)
+const setup = (html = FIXTURE) => mount<PopoverController>(html, "zag-popover", PopoverController)
 
 const part = (root: HTMLElement, name: string) =>
   root.querySelector<HTMLElement>(`[data-part="${name}"]`)!
@@ -55,10 +55,10 @@ describe("PopoverController", () => {
     expect(mounted.controller.isOpen).toBe(false)
   })
 
-  it("emits zigzag-popover:change on open and close", async () => {
+  it("emits zag-popover:change on open and close", async () => {
     mounted = await setup()
     const events: boolean[] = []
-    mounted.root.addEventListener("zigzag-popover:change", (e) => {
+    mounted.root.addEventListener("zag-popover:change", (e) => {
       events.push((e as CustomEvent).detail.open)
     })
 

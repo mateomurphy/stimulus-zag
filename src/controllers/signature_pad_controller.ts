@@ -7,10 +7,10 @@ type SignaturePadApi = signaturePad.Api
  * Headless signature pad (draw with a pointer, capture as SVG paths).
  *
  * Committed strokes are dynamic, so you provide an `<template>` for a path and
- * Zigzag renders one per stroke inside the `segment` SVG.
+ * stimulus-zag renders one per stroke inside the `segment` SVG.
  *
  * ```html
- * <div data-controller="zigzag-signature-pad" data-part="root">
+ * <div data-controller="zag-signature-pad" data-part="root">
  *   <label data-part="label">Signature</label>
  *   <div data-part="control">
  *     <svg data-part="segment"></svg>
@@ -18,11 +18,11 @@ type SignaturePadApi = signaturePad.Api
  *   </div>
  *   <button data-part="clear-trigger">Clear</button>
  *   <input data-part="hidden-input" />
- *   <template data-zigzag-signature-pad-target="pathTemplate"><path data-part="segment-path" /></template>
+ *   <template data-zag-signature-pad-target="pathTemplate"><path data-part="segment-path" /></template>
  * </div>
  * ```
  *
- * Emits `zigzag-signature-pad:draw-end` with `detail` `{ paths }`.
+ * Emits `zag-signature-pad:draw-end` with `detail` `{ paths }`.
  */
 export class SignaturePadController extends ZagController<SignaturePadApi> {
   static targets = ["pathTemplate"]
