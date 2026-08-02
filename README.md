@@ -12,6 +12,7 @@ else).
 - **Tiny** — the library itself is a thin adapter; Zag machines are shared deps.
 
 **Components:** [Accordion](#accordion--zigzag-accordion) ·
+[Angle Slider](#angle-slider--zigzag-angle-slider) ·
 [Avatar](#avatar--zigzag-avatar) ·
 [Carousel](#carousel--zigzag-carousel) ·
 [Checkbox](#checkbox--zigzag-checkbox) ·
@@ -139,6 +140,40 @@ Each section is a `data-part="item"` carrying `data-value`; its `item-trigger`,
 
 **Events:** emits `zigzag-accordion:change` — `detail` is `{ value: string[] }`
 (the currently expanded values).
+
+### Angle Slider — `zigzag-angle-slider`
+
+A circular dial for choosing an angle (0–360°), with a hidden input for forms.
+
+```html
+<div data-controller="zigzag-angle-slider" data-part="root"
+     data-zigzag-angle-slider-value-value="45">
+  <label data-part="label">Angle</label>
+  <div data-part="control" class="relative h-24 w-24 rounded-full border">
+    <div data-part="thumb" class="h-3 w-3 rounded-full bg-indigo-600"></div>
+  </div>
+  <span data-part="value-text"></span>
+  <input data-part="hidden-input" />
+</div>
+```
+
+**Parts:** `root`, `label`, `control`, `thumb`, `value-text`, `hidden-input`,
+`marker-group`, `marker`.
+
+**Values (options):**
+
+| Attribute                                | Type    | Default | Description                 |
+| ---------------------------------------- | ------- | ------- | --------------------------- |
+| `data-zigzag-angle-slider-value-value`   | Number  | `0`     | Initial angle (degrees).    |
+| `data-zigzag-angle-slider-step-value`    | Number  | `1`     | Step increment.             |
+| `data-zigzag-angle-slider-name-value`    | String  | `""`    | `name` for form submission. |
+| `data-zigzag-angle-slider-disabled-value`| Boolean | `false` | Disable the dial.           |
+| `data-zigzag-angle-slider-read-only-value`| Boolean| `false` | Read-only.                  |
+| `data-zigzag-angle-slider-invalid-value` | Boolean | `false` | Mark invalid.               |
+
+**Events:** emits `zigzag-angle-slider:change` — `detail` is `{ value }`.
+
+**Programmatic control:** `value` (getter), `setValue(degrees)`.
 
 ### Avatar — `zigzag-avatar`
 

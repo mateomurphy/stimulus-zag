@@ -50,6 +50,7 @@
   "dependencies": {
     "@internationalized/date": "^3.12.3",
     "@zag-js/accordion": "^1.43.0",
+    "@zag-js/angle-slider": "^1.43.0",
     "@zag-js/avatar": "^1.43.0",
     "@zag-js/carousel": "^1.43.0",
     "@zag-js/checkbox": "^1.43.0",

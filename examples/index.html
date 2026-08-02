@@ -55,6 +55,7 @@
           "@zag-js/splitter": "https://esm.sh/@zag-js/splitter@1.43.0?external=@zag-js/core",
           "@zag-js/file-upload": "https://esm.sh/@zag-js/file-upload@1.43.0?external=@zag-js/core",
           "@zag-js/qr-code": "https://esm.sh/@zag-js/qr-code@1.43.0?external=@zag-js/core",
+          "@zag-js/angle-slider": "https://esm.sh/@zag-js/angle-slider@1.43.0?external=@zag-js/core",
           "zigzag": "../dist/index.js"
         }
       }
@@ -864,6 +865,19 @@
               <button data-part="close-trigger" class="text-slate-400 hover:text-slate-600" aria-label="Dismiss">×</button>
             </div>
           </template>
+        </div>
+      </section>
+
+      <!-- Angle Slider -->
+      <section class="space-y-4">
+        <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Angle Slider</h2>
+
+        <div data-controller="zigzag-angle-slider" data-part="root" data-zigzag-angle-slider-value-value="45" class="flex items-center gap-4">
+          <div data-part="control" class="relative h-24 w-24 rounded-full border-2 border-slate-200 bg-white">
+            <div data-part="thumb" class="absolute h-4 w-4 rounded-full border-2 border-white bg-indigo-600 shadow"></div>
+          </div>
+          <span data-part="value-text" class="text-sm font-medium tabular-nums"></span>
+          <input data-part="hidden-input" />
         </div>
       </section>
 
