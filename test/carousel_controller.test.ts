@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest"
 import { CarouselController } from "../src/index"
-import { mount, tick, type MountResult } from "./helpers"
+import { mount, waitFor, type MountResult } from "./helpers"
 
 const FIXTURE = `
   <div data-controller="zag-carousel" data-part="root">
@@ -91,7 +91,7 @@ describe("CarouselController", () => {
 
     const indicators = mounted.root.querySelectorAll<HTMLElement>('[data-part="indicator"]')
     indicators[2]!.dispatchEvent(new MouseEvent("click", { bubbles: true }))
-    await tick()
+    await waitFor(() => mounted.controller.page === 2)
 
     expect(mounted.controller.page).toBe(2)
     expect(changes.at(-1)).toBe(2)
@@ -101,7 +101,7 @@ describe("CarouselController", () => {
     mounted = await setup()
 
     mounted.controller.scrollTo(1)
-    await tick()
+    await waitFor(() => mounted.controller.page === 1)
 
     expect(mounted.controller.page).toBe(1)
   })

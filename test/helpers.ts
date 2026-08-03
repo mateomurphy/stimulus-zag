@@ -6,6 +6,24 @@ export function tick(): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, 0))
 }
 
+/**
+ * Poll `predicate` until it's truthy (or time out). Use this instead of a fixed
+ * `tick()` when a Zag machine settles state asynchronously (e.g. the carousel
+ * updates `page` after a scroll), so the assertion isn't racing the update.
+ */
+export async function waitFor(
+  predicate: () => boolean,
+  { timeout = 1000, interval = 10 }: { timeout?: number; interval?: number } = {},
+): Promise<void> {
+  const start = Date.now()
+  while (!predicate()) {
+    if (Date.now() - start > timeout) {
+      throw new Error("waitFor: condition not met within timeout")
+    }
+    await new Promise((resolve) => setTimeout(resolve, interval))
+  }
+}
+
 export interface MountResult<T extends Controller = Controller> {
   application: Application
   root: HTMLElement
