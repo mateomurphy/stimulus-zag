@@ -170,6 +170,6 @@ export class TagsInputController extends ZagController<TagsInputApi> {
 function tag(element: HTMLElement): { index: string; value: string } {
   const item = element.matches('[data-part="item"]')
     ? element
-    : element.closest<HTMLElement>('[data-part="item"]') ?? element
+    : (element.closest<HTMLElement>('[data-part="item"]') ?? element)
   return { index: item.dataset.index ?? "0", value: item.dataset.value ?? "" }
 }

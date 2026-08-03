@@ -188,7 +188,9 @@ export class ToastController extends Controller<HTMLElement> {
 
   private createEntry(id: string, index: number) {
     if (!this.hasToastTemplateTarget) return null
-    const element = this.toastTemplateTarget.content.firstElementChild!.cloneNode(true) as HTMLElement
+    const element = this.toastTemplateTarget.content.firstElementChild!.cloneNode(
+      true,
+    ) as HTMLElement
     this.element.appendChild(element)
     const machine = new VanillaMachine(toast.machine, () => this.toastProps(id, index))
     machine.start()
@@ -205,10 +207,7 @@ export class ToastController extends Controller<HTMLElement> {
     return { ...data, index, parent: this.group.service }
   }
 
-  private renderToast(entry: {
-    machine: VanillaMachine<any>
-    element: HTMLElement
-  }): void {
+  private renderToast(entry: { machine: VanillaMachine<any>; element: HTMLElement }): void {
     const api = toast.connect(entry.machine.service, normalizeProps)
     this.spreadPart(entry.element, "root", api.getRootProps())
     const title = this.findPart(entry.element, "title")

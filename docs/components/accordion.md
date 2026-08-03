@@ -15,13 +15,13 @@ Each section is a `data-part="item"` carrying `data-value`; its `item-trigger`,
 
 ## Values
 
-| Attribute | Type | Default | Description |
-| --- | --- | --- | --- |
-| `data-zag-accordion-multiple-value` | Boolean | `false` | Allow multiple sections open at once. |
-| `data-zag-accordion-collapsible-value` | Boolean | `false` | Allow closing the open section. |
-| `data-zag-accordion-orientation-value` | String | `"vertical"` | `"vertical"` or `"horizontal"`. |
-| `data-zag-accordion-disabled-value` | Boolean | `false` | Disable the whole accordion. |
-| `data-zag-accordion-value-value` | Array | `[]` | Section value(s) open by default (JSON). |
+| Attribute                              | Type    | Default      | Description                              |
+| -------------------------------------- | ------- | ------------ | ---------------------------------------- |
+| `data-zag-accordion-multiple-value`    | Boolean | `false`      | Allow multiple sections open at once.    |
+| `data-zag-accordion-collapsible-value` | Boolean | `false`      | Allow closing the open section.          |
+| `data-zag-accordion-orientation-value` | String  | `"vertical"` | `"vertical"` or `"horizontal"`.          |
+| `data-zag-accordion-disabled-value`    | Boolean | `false`      | Disable the whole accordion.             |
+| `data-zag-accordion-value-value`       | Array   | `[]`         | Section value(s) open by default (JSON). |
 
 ## Events
 

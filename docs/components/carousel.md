@@ -17,8 +17,8 @@ are dynamic, so you provide a `<template>` and stimulus-zag stamps one per page.
 
 ## Values
 
-| Attribute                                     | Type    | Default        | Description                     |
-| --------------------------------------------- | ------- | -------------- | ------------------------------- |
+| Attribute                                  | Type    | Default        | Description                     |
+| ------------------------------------------ | ------- | -------------- | ------------------------------- |
 | `data-zag-carousel-page-value`             | Number  | `0`            | Initial page.                   |
 | `data-zag-carousel-slides-per-page-value`  | Number  | `1`            | Slides shown per page.          |
 | `data-zag-carousel-orientation-value`      | String  | `"horizontal"` | `"horizontal"` or `"vertical"`. |

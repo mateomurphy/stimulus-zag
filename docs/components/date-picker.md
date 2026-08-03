@@ -22,20 +22,20 @@ the month from Zag's calendar model and re-applies today/selected/disabled state
 
 ## Values
 
-| Attribute                                       | Type    | Default   | Description                            |
-| ----------------------------------------------- | ------- | --------- | -------------------------------------- |
-| `data-zag-date-picker-value-value`           | Array   | `[]`      | Selected date(s), ISO `YYYY-MM-DD`.    |
-| `data-zag-date-picker-min-value`             | String  | `""`      | Earliest selectable date (ISO).        |
-| `data-zag-date-picker-max-value`             | String  | `""`      | Latest selectable date (ISO).          |
-| `data-zag-date-picker-locale-value`          | String  | `"en-US"` | Locale for formatting.                 |
-| `data-zag-date-picker-start-of-week-value`   | Number  | `0`       | First day of week (0 = Sunday).        |
-| `data-zag-date-picker-close-on-select-value` | Boolean | `true`    | Close after selecting.                 |
-| `data-zag-date-picker-open-value`            | Boolean | `false`   | Open by default.                       |
-| `data-zag-date-picker-inline-value`          | Boolean | `false`   | Always-open inline calendar.           |
-| `data-zag-date-picker-name-value`            | String  | `""`      | `name` for form submission.            |
-| `data-zag-date-picker-disabled-value`        | Boolean | `false`   | Disable the picker.                    |
-| `data-zag-date-picker-read-only-value`       | Boolean | `false`   | Read-only.                             |
-| `data-zag-date-picker-required-value`        | Boolean | `false`   | Mark required.                         |
+| Attribute                                    | Type    | Default   | Description                         |
+| -------------------------------------------- | ------- | --------- | ----------------------------------- |
+| `data-zag-date-picker-value-value`           | Array   | `[]`      | Selected date(s), ISO `YYYY-MM-DD`. |
+| `data-zag-date-picker-min-value`             | String  | `""`      | Earliest selectable date (ISO).     |
+| `data-zag-date-picker-max-value`             | String  | `""`      | Latest selectable date (ISO).       |
+| `data-zag-date-picker-locale-value`          | String  | `"en-US"` | Locale for formatting.              |
+| `data-zag-date-picker-start-of-week-value`   | Number  | `0`       | First day of week (0 = Sunday).     |
+| `data-zag-date-picker-close-on-select-value` | Boolean | `true`    | Close after selecting.              |
+| `data-zag-date-picker-open-value`            | Boolean | `false`   | Open by default.                    |
+| `data-zag-date-picker-inline-value`          | Boolean | `false`   | Always-open inline calendar.        |
+| `data-zag-date-picker-name-value`            | String  | `""`      | `name` for form submission.         |
+| `data-zag-date-picker-disabled-value`        | Boolean | `false`   | Disable the picker.                 |
+| `data-zag-date-picker-read-only-value`       | Boolean | `false`   | Read-only.                          |
+| `data-zag-date-picker-required-value`        | Boolean | `false`   | Mark required.                      |
 
 ## Events
 

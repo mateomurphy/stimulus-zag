@@ -21,10 +21,22 @@ const stubPointerCapture = (root: HTMLElement) => {
   control.releasePointerCapture = () => {}
 }
 const setup = (html = FIXTURE) =>
-  mount<SignaturePadController>(html, "zag-signature-pad", SignaturePadController, stubPointerCapture)
+  mount<SignaturePadController>(
+    html,
+    "zag-signature-pad",
+    SignaturePadController,
+    stubPointerCapture,
+  )
 
 const pointer = (type: string, x: number, y: number) =>
-  new MouseEvent(type, { bubbles: true, cancelable: true, clientX: x, clientY: y, button: 0, buttons: 1 })
+  new MouseEvent(type, {
+    bubbles: true,
+    cancelable: true,
+    clientX: x,
+    clientY: y,
+    button: 0,
+    buttons: 1,
+  })
 
 afterEach(() => mounted?.teardown())
 describe("SignaturePadController", () => {
@@ -36,7 +48,10 @@ describe("SignaturePadController", () => {
   })
   it("renders a path per default stroke", async () => {
     mounted = await setup(
-      FIXTURE.replace('data-part="root"', 'data-part="root" data-zag-signature-pad-paths-value=\'["M0 0 L10 10","M5 5 L20 20"]\''),
+      FIXTURE.replace(
+        'data-part="root"',
+        'data-part="root" data-zag-signature-pad-paths-value=\'["M0 0 L10 10","M5 5 L20 20"]\'',
+      ),
     )
     expect(mounted.root.querySelectorAll('[data-part="segment-path"]')).toHaveLength(2)
     expect(mounted.controller.isEmpty).toBe(false)
@@ -44,11 +59,16 @@ describe("SignaturePadController", () => {
   })
   it("renders paths in the SVG namespace so they actually draw", async () => {
     mounted = await setup(
-      FIXTURE.replace('data-part="root"', 'data-part="root" data-zag-signature-pad-paths-value=\'["M0 0 L10 10"]\''),
+      FIXTURE.replace(
+        'data-part="root"',
+        'data-part="root" data-zag-signature-pad-paths-value=\'["M0 0 L10 10"]\'',
+      ),
     )
     // A `<path>` inside a `<template>` parses as HTML; an SVG only paints real
     // SVG nodes, so the controller has to rebuild it in the SVG namespace.
-    expect(mounted.root.querySelector('[data-part="segment-path"]')!.namespaceURI).toBe(SVG_NAMESPACE)
+    expect(mounted.root.querySelector('[data-part="segment-path"]')!.namespaceURI).toBe(
+      SVG_NAMESPACE,
+    )
   })
   it("renders the in-flight stroke while drawing", async () => {
     mounted = await setup()

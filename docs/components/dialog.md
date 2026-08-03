@@ -21,15 +21,15 @@ global `[hidden] { display: none !important; }` rule (see
 
 ## Values
 
-| Attribute | Type | Default | Description |
-| --- | --- | --- | --- |
-| `data-zag-dialog-open-value` | Boolean | `false` | Open by default. |
-| `data-zag-dialog-role-value` | String | `"dialog"` | `"dialog"` or `"alertdialog"`. |
-| `data-zag-dialog-modal-value` | Boolean | `true` | Trap focus and mark the rest inert. |
-| `data-zag-dialog-close-on-escape-value` | Boolean | `true` | Close on the Escape key. |
-| `data-zag-dialog-close-on-interact-outside-value` | Boolean | `true` | Close when clicking outside the content. |
-| `data-zag-dialog-prevent-scroll-value` | Boolean | `true` | Lock body scroll while open. |
-| `data-zag-dialog-trap-focus-value` | Boolean | `true` | Keep focus within the dialog. |
+| Attribute                                         | Type    | Default    | Description                              |
+| ------------------------------------------------- | ------- | ---------- | ---------------------------------------- |
+| `data-zag-dialog-open-value`                      | Boolean | `false`    | Open by default.                         |
+| `data-zag-dialog-role-value`                      | String  | `"dialog"` | `"dialog"` or `"alertdialog"`.           |
+| `data-zag-dialog-modal-value`                     | Boolean | `true`     | Trap focus and mark the rest inert.      |
+| `data-zag-dialog-close-on-escape-value`           | Boolean | `true`     | Close on the Escape key.                 |
+| `data-zag-dialog-close-on-interact-outside-value` | Boolean | `true`     | Close when clicking outside the content. |
+| `data-zag-dialog-prevent-scroll-value`            | Boolean | `true`     | Lock body scroll while open.             |
+| `data-zag-dialog-trap-focus-value`                | Boolean | `true`     | Keep focus within the dialog.            |
 
 ## Events
 

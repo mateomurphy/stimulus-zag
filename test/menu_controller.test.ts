@@ -124,9 +124,7 @@ describe("MenuController", () => {
     await tick()
 
     // Clicking the (now detached) trigger must not flip state or throw.
-    expect(() =>
-      trigger.dispatchEvent(new Event("click", { bubbles: true })),
-    ).not.toThrow()
+    expect(() => trigger.dispatchEvent(new Event("click", { bubbles: true }))).not.toThrow()
     expect(mounted.controller.isOpen).toBe(false)
   })
 })

@@ -25,13 +25,13 @@ region.dispatchEvent(new CustomEvent("zag-toast:create", { detail: { title: "Sav
 
 ## Values
 
-| Attribute                             | Type    | Default        | Description                      |
-| ------------------------------------- | ------- | -------------- | -------------------------------- |
-| `data-zag-toast-placement-value`   | String  | `"bottom-end"` | Where toasts appear.             |
-| `data-zag-toast-duration-value`    | Number  | `5000`         | Default auto-dismiss (ms).       |
-| `data-zag-toast-max-value`         | Number  | `24`           | Max visible toasts.              |
-| `data-zag-toast-gap-value`         | Number  | `16`           | Gap between toasts (px).         |
-| `data-zag-toast-overlap-value`     | Boolean | `false`        | Overlap stacked toasts.          |
+| Attribute                        | Type    | Default        | Description                |
+| -------------------------------- | ------- | -------------- | -------------------------- |
+| `data-zag-toast-placement-value` | String  | `"bottom-end"` | Where toasts appear.       |
+| `data-zag-toast-duration-value`  | Number  | `5000`         | Default auto-dismiss (ms). |
+| `data-zag-toast-max-value`       | Number  | `24`           | Max visible toasts.        |
+| `data-zag-toast-gap-value`       | Number  | `16`           | Gap between toasts (px).   |
+| `data-zag-toast-overlap-value`   | Boolean | `false`        | Overlap stacked toasts.    |
 
 **Imperative API:** `create(options)`, `success(options)`, `error(options)`,
 `info(options)`, `warning(options)` (each returns the toast id), `dismiss(id?)`,

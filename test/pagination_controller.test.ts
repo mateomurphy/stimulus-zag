@@ -21,7 +21,8 @@ const FIXTURE = `
 `
 
 let mounted: MountResult<PaginationController>
-const setup = (html = FIXTURE) => mount<PaginationController>(html, "zag-pagination", PaginationController)
+const setup = (html = FIXTURE) =>
+  mount<PaginationController>(html, "zag-pagination", PaginationController)
 
 const pageButtons = (root: HTMLElement) =>
   Array.from(root.querySelectorAll<HTMLElement>('[data-part="item"]'))

@@ -63,7 +63,8 @@ export class TimerController extends ZagController<TimerApi> {
     },
     itemLabel: { each: (api, el) => api.getItemLabelProps({ type: closestType(el) }) },
     actionTrigger: {
-      each: (api, el) => api.getActionTriggerProps({ action: el.dataset.action as timer.TimerAction }),
+      each: (api, el) =>
+        api.getActionTriggerProps({ action: el.dataset.action as timer.TimerAction }),
     },
   }
 

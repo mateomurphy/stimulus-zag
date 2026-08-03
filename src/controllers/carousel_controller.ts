@@ -104,7 +104,9 @@ export class CarouselController extends ZagController<CarouselApi> {
     for (const node of this.indicators) node.remove()
     this.indicators = []
     for (let index = 0; index < count; index += 1) {
-      const node = this.indicatorTemplateTarget.content.firstElementChild!.cloneNode(true) as HTMLElement
+      const node = this.indicatorTemplateTarget.content.firstElementChild!.cloneNode(
+        true,
+      ) as HTMLElement
       node.dataset.index = String(index)
       this.indicatorsTarget.appendChild(node)
       this.indicators.push(node)

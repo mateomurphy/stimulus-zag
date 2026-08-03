@@ -160,7 +160,8 @@ export class DatePickerController extends ZagController<DatePickerApi> {
   }
 
   private renderWeeks(api: DatePickerApi): void {
-    if (!this.hasWeeksTarget || !this.hasDayRowTemplateTarget || !this.hasDayCellTemplateTarget) return
+    if (!this.hasWeeksTarget || !this.hasDayRowTemplateTarget || !this.hasDayCellTemplateTarget)
+      return
     const weeks = api.weeks
 
     const signature = weeks.map((week) => week.map((day) => day.toString()).join()).join("|")

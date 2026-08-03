@@ -17,8 +17,8 @@ structure.
 
 ## Values
 
-| Attribute                                     | Type    | Default    | Description                        |
-| --------------------------------------------- | ------- | ---------- | ---------------------------------- |
+| Attribute                                  | Type    | Default    | Description                        |
+| ------------------------------------------ | ------- | ---------- | ---------------------------------- |
 | `data-zag-tree-view-expanded-value`        | Array   | `[]`       | Branch values expanded by default. |
 | `data-zag-tree-view-selected-value`        | Array   | `[]`       | Node values selected by default.   |
 | `data-zag-tree-view-selection-mode-value`  | String  | `"single"` | `"single"` or `"multiple"`.        |

@@ -17,8 +17,8 @@ hidden select.
 
 ## Values
 
-| Attribute                                  | Type    | Default          | Description                          |
-| ------------------------------------------ | ------- | ---------------- | ------------------------------------ |
+| Attribute                               | Type    | Default          | Description                          |
+| --------------------------------------- | ------- | ---------------- | ------------------------------------ |
 | `data-zag-select-value-value`           | Array   | `[]`             | Selected value(s) by default (JSON). |
 | `data-zag-select-multiple-value`        | Boolean | `false`          | Allow selecting multiple items.      |
 | `data-zag-select-name-value`            | String  | `""`             | `name` of the hidden select.         |

@@ -1,7 +1,7 @@
 # stimulus-zag
 
 Headless, accessible UI components for **Rails + Stimulus**, powered by
-[Zag.js](https://zagjs.com) finite state machines. stimulus-zag ships the *behavior*
+[Zag.js](https://zagjs.com) finite state machines. stimulus-zag ships the _behavior_
 (keyboard nav, focus management, ARIA, open/close state) as Stimulus
 controllers — you bring the markup and style it with Tailwind (or anything
 else).
@@ -177,7 +177,7 @@ export class AccordionController extends ZagController<accordion.Api> {
     root: (api) => api.getRootProps(),
     // singleton / stateless parts → one function
     // collection parts → { each: (api, el) => ... }, reading data-* off the element
-    item:        { each: (api, el) => api.getItemProps({ value: el.dataset.value! }) },
+    item: { each: (api, el) => api.getItemProps({ value: el.dataset.value! }) },
     itemTrigger: { each: (api, el) => api.getItemTriggerProps({ value: el.dataset.value! }) },
     itemContent: { each: (api, el) => api.getItemContentProps({ value: el.dataset.value! }) },
   }
@@ -190,7 +190,9 @@ export class AccordionController extends ZagController<accordion.Api> {
   }
 
   // Re-configure the running machine when a value changes:
-  collapsibleValueChanged() { this.reconfigure() }
+  collapsibleValueChanged() {
+    this.reconfigure()
+  }
 }
 ```
 

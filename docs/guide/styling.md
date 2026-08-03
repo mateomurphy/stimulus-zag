@@ -8,14 +8,14 @@ with Tailwind variants (or plain CSS attribute selectors).
 
 Zag writes attributes like these as the machine transitions:
 
-| Attribute | Meaning |
-| --- | --- |
-| `data-state="open"` / `"closed"` | Disclosure/overlay open state |
-| `data-highlighted` | Item under keyboard/pointer focus |
-| `data-selected` | Selected tab / option |
-| `data-disabled` | Disabled part |
-| `data-focus` | Part has focus |
-| `data-checked` | Checkbox/switch/radio checked |
+| Attribute                        | Meaning                           |
+| -------------------------------- | --------------------------------- |
+| `data-state="open"` / `"closed"` | Disclosure/overlay open state     |
+| `data-highlighted`               | Item under keyboard/pointer focus |
+| `data-selected`                  | Selected tab / option             |
+| `data-disabled`                  | Disabled part                     |
+| `data-focus`                     | Part has focus                    |
+| `data-checked`                   | Checkbox/switch/radio checked     |
 
 Style them with Tailwind's arbitrary variants:
 
@@ -41,7 +41,7 @@ already drives `hidden` on every part it can show or hide — content, backdrop,
 indicators — so it clears the attribute on open and restores it on close:
 
 ```html
-<div data-part="content" hidden class="rounded-lg border bg-white p-4 shadow-lg">
+<div data-part="content" hidden class="rounded-lg border bg-white p-4 shadow-lg"></div>
 ```
 
 Parts that start **open** (the selected tab panel, a tree branch listed in

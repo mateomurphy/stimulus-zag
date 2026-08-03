@@ -11,7 +11,8 @@ const FIXTURE = `
 `
 
 let mounted: MountResult<SplitterController>
-const setup = (html = FIXTURE) => mount<SplitterController>(html, "zag-splitter", SplitterController)
+const setup = (html = FIXTURE) =>
+  mount<SplitterController>(html, "zag-splitter", SplitterController)
 
 afterEach(() => mounted?.teardown())
 
@@ -22,7 +23,9 @@ describe("SplitterController", () => {
     expect(mounted.element.getAttribute("data-scope")).toBe("splitter")
     const panels = mounted.root.querySelectorAll('[data-part="panel"]')
     expect(panels).toHaveLength(2)
-    expect(mounted.root.querySelector('[data-part="resize-trigger"]')?.getAttribute("role")).toBe("separator")
+    expect(mounted.root.querySelector('[data-part="resize-trigger"]')?.getAttribute("role")).toBe(
+      "separator",
+    )
   })
 
   it("reports and sets sizes", async () => {

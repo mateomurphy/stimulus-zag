@@ -30,8 +30,7 @@ export type ConnectFn<Api = ZagApi> = (
  *     own `data-value`).
  */
 export type PartConfig<Api = ZagApi> =
-  | ((api: Api) => PartProps)
-  | { each: (api: Api, element: HTMLElement) => PartProps }
+  ((api: Api) => PartProps) | { each: (api: Api, element: HTMLElement) => PartProps }
 
 export type PartsMap<Api = ZagApi> = Record<string, PartConfig<Api>>
 

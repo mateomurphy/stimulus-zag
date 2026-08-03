@@ -17,7 +17,8 @@ const FIXTURE = `
 const settle = () => new Promise((r) => setTimeout(r, 30))
 
 let mounted: MountResult<HoverCardController>
-const setup = (html = FIXTURE) => mount<HoverCardController>(html, "zag-hover-card", HoverCardController)
+const setup = (html = FIXTURE) =>
+  mount<HoverCardController>(html, "zag-hover-card", HoverCardController)
 
 const part = (root: HTMLElement, name: string) =>
   root.querySelector<HTMLElement>(`[data-part="${name}"]`)!

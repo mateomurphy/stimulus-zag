@@ -13,15 +13,15 @@ comes from DOM order, so just list `count` items.
 
 ## Values
 
-| Attribute                                    | Type    | Default | Description                              |
-| -------------------------------------------- | ------- | ------- | ---------------------------------------- |
-| `data-zag-rating-group-value-value`       | Number  | `0`     | Rating selected by default.              |
-| `data-zag-rating-group-count-value`       | Number  | `5`     | Number of items.                         |
-| `data-zag-rating-group-name-value`        | String  | `""`    | `name` of the hidden input (for forms).  |
-| `data-zag-rating-group-allow-half-value`  | Boolean | `false` | Allow half-star ratings.                 |
-| `data-zag-rating-group-disabled-value`    | Boolean | `false` | Disable the control.                     |
-| `data-zag-rating-group-read-only-value`   | Boolean | `false` | Read-only (display a rating).            |
-| `data-zag-rating-group-required-value`    | Boolean | `false` | Mark the field required.                 |
+| Attribute                                | Type    | Default | Description                             |
+| ---------------------------------------- | ------- | ------- | --------------------------------------- |
+| `data-zag-rating-group-value-value`      | Number  | `0`     | Rating selected by default.             |
+| `data-zag-rating-group-count-value`      | Number  | `5`     | Number of items.                        |
+| `data-zag-rating-group-name-value`       | String  | `""`    | `name` of the hidden input (for forms). |
+| `data-zag-rating-group-allow-half-value` | Boolean | `false` | Allow half-star ratings.                |
+| `data-zag-rating-group-disabled-value`   | Boolean | `false` | Disable the control.                    |
+| `data-zag-rating-group-read-only-value`  | Boolean | `false` | Read-only (display a rating).           |
+| `data-zag-rating-group-required-value`   | Boolean | `false` | Mark the field required.                |
 
 ## Events
 

@@ -34,7 +34,10 @@ export class SplitterController extends ZagController<SplitterApi> {
   static parts: PartsMap<SplitterApi> = {
     root: (api) => api.getRootProps(),
     panel: { each: (api, el) => api.getPanelProps({ id: el.dataset.panelId ?? "" }) },
-    resizeTrigger: { each: (api, el) => api.getResizeTriggerProps({ id: (el.dataset.id ?? "") as `${string}:${string}` }) },
+    resizeTrigger: {
+      each: (api, el) =>
+        api.getResizeTriggerProps({ id: (el.dataset.id ?? "") as `${string}:${string}` }),
+    },
   }
 
   protected machine: splitter.Machine = splitter.machine
@@ -61,9 +64,11 @@ export class SplitterController extends ZagController<SplitterApi> {
   }
 
   private get panels(): Array<{ id: string }> {
-    return Array.from(this.element.querySelectorAll<HTMLElement>('[data-part="panel"]')).map((el) => ({
-      id: el.dataset.panelId ?? "",
-    }))
+    return Array.from(this.element.querySelectorAll<HTMLElement>('[data-part="panel"]')).map(
+      (el) => ({
+        id: el.dataset.panelId ?? "",
+      }),
+    )
   }
 
   orientationValueChanged(): void {

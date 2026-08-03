@@ -24,7 +24,8 @@ const FIXTURE = `
 `
 
 let mounted: MountResult<DatePickerController>
-const setup = (html = FIXTURE) => mount<DatePickerController>(html, "zag-date-picker", DatePickerController)
+const setup = (html = FIXTURE) =>
+  mount<DatePickerController>(html, "zag-date-picker", DatePickerController)
 
 const cells = (root: HTMLElement) =>
   Array.from(root.querySelectorAll<HTMLElement>('[data-part="table-cell-trigger"]'))
@@ -35,7 +36,9 @@ describe("DatePickerController", () => {
   it("renders the weekday headers and a 6x7 day grid", async () => {
     mounted = await setup()
 
-    const weekdays = mounted.root.querySelectorAll('[data-zag-date-picker-target="weekdays"] [role="columnheader"]')
+    const weekdays = mounted.root.querySelectorAll(
+      '[data-zag-date-picker-target="weekdays"] [role="columnheader"]',
+    )
     expect(weekdays).toHaveLength(7)
     // 6 weeks * 7 days
     expect(cells(mounted.root)).toHaveLength(42)

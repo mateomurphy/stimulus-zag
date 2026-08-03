@@ -15,12 +15,12 @@ Each `item` carries a `data-value`; add `data-disabled` to disable one.
 
 ## Values
 
-| Attribute | Type | Default | Description |
-| --- | --- | --- | --- |
-| `data-zag-menu-placement-value` | String | `"bottom-start"` | Popper placement of the content. |
-| `data-zag-menu-gutter-value` | Number | `8` | Gap (px) between trigger and content. |
-| `data-zag-menu-close-on-select-value` | Boolean | `true` | Close the menu after choosing an item. |
-| `data-zag-menu-loop-focus-value` | Boolean | `false` | Wrap keyboard focus at the ends. |
+| Attribute                             | Type    | Default          | Description                            |
+| ------------------------------------- | ------- | ---------------- | -------------------------------------- |
+| `data-zag-menu-placement-value`       | String  | `"bottom-start"` | Popper placement of the content.       |
+| `data-zag-menu-gutter-value`          | Number  | `8`              | Gap (px) between trigger and content.  |
+| `data-zag-menu-close-on-select-value` | Boolean | `true`           | Close the menu after choosing an item. |
+| `data-zag-menu-loop-focus-value`      | Boolean | `false`          | Wrap keyboard focus at the ends.       |
 
 ## Events
 

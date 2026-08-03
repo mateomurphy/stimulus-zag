@@ -18,8 +18,10 @@ const FIXTURE = `
   </div>
 `
 let mounted: MountResult<TimePickerController>
-const setup = (html = FIXTURE) => mount<TimePickerController>(html, "zag-time-picker", TimePickerController)
-const cells = (r: HTMLElement, unit: string) => Array.from(r.querySelectorAll<HTMLElement>(`[data-unit="${unit}"] [data-part="cell"]`))
+const setup = (html = FIXTURE) =>
+  mount<TimePickerController>(html, "zag-time-picker", TimePickerController)
+const cells = (r: HTMLElement, unit: string) =>
+  Array.from(r.querySelectorAll<HTMLElement>(`[data-unit="${unit}"] [data-part="cell"]`))
 afterEach(() => mounted?.teardown())
 describe("TimePickerController", () => {
   it("renders hour/minute/period cells and reflects the value", async () => {
@@ -33,7 +35,9 @@ describe("TimePickerController", () => {
   it("updates via setValue and emits change", async () => {
     mounted = await setup()
     const changes: string[] = []
-    mounted.root.addEventListener("zag-time-picker:change", (e) => changes.push((e as CustomEvent).detail.value))
+    mounted.root.addEventListener("zag-time-picker:change", (e) =>
+      changes.push((e as CustomEvent).detail.value),
+    )
     mounted.controller.setValue("09:15")
     await tick()
     expect(mounted.controller.value).toContain("09:15")

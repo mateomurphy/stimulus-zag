@@ -13,7 +13,8 @@ const FIXTURE = `
 `
 
 let mounted: MountResult<ClipboardController>
-const setup = (html = FIXTURE) => mount<ClipboardController>(html, "zag-clipboard", ClipboardController)
+const setup = (html = FIXTURE) =>
+  mount<ClipboardController>(html, "zag-clipboard", ClipboardController)
 
 const part = (root: HTMLElement, name: string) =>
   root.querySelector<HTMLElement>(`[data-part="${name}"]`)!

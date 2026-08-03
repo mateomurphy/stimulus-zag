@@ -89,7 +89,9 @@ export class ColorPickerController extends ZagController<ColorPickerApi> {
     },
     channelInput: { each: (api, el) => api.getChannelInputProps({ channel: channelOf(el) }) },
     swatch: { each: (api, el) => api.getSwatchProps({ value: el.dataset.value ?? "" }) },
-    swatchTrigger: { each: (api, el) => api.getSwatchTriggerProps({ value: el.dataset.value ?? "" }) },
+    swatchTrigger: {
+      each: (api, el) => api.getSwatchTriggerProps({ value: el.dataset.value ?? "" }),
+    },
     swatchIndicator: {
       each: (api, el) => api.getSwatchIndicatorProps({ value: el.dataset.value ?? "" }),
     },
