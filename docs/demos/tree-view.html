@@ -2,17 +2,17 @@
   data-controller="zag-tree-view"
   data-part="root"
   data-zag-tree-view-expanded-value='["src"]'
-  class="max-w-xs rounded-lg border border-slate-200 bg-white p-2 text-sm"
+  class="border-border bg-popover max-w-xs rounded-lg border p-2 text-sm"
 >
   <div data-part="tree" class="space-y-0.5">
     <div data-part="branch" data-value="src">
       <div
         data-part="branch-control"
-        class="flex cursor-pointer items-center gap-1 rounded px-2 py-1 hover:bg-slate-100"
+        class="hover:bg-accent flex cursor-pointer items-center gap-1 rounded px-2 py-1"
       >
         <span
           data-part="branch-indicator"
-          class="text-slate-400 transition-transform data-[state=open]:rotate-90"
+          class="text-muted-foreground transition-transform data-[state=open]:rotate-90"
           >▸</span
         >
         <span data-part="branch-text">src</span>
@@ -21,14 +21,14 @@
         <div
           data-part="item"
           data-value="index"
-          class="cursor-pointer rounded px-2 py-1 hover:bg-slate-100 data-[selected]:bg-indigo-100 data-[selected]:text-indigo-700"
+          class="hover:bg-accent data-[selected]:bg-primary/10 data-[selected]:text-primary cursor-pointer rounded px-2 py-1"
         >
           <span data-part="item-text">index.ts</span>
         </div>
         <div
           data-part="item"
           data-value="app"
-          class="cursor-pointer rounded px-2 py-1 hover:bg-slate-100 data-[selected]:bg-indigo-100 data-[selected]:text-indigo-700"
+          class="hover:bg-accent data-[selected]:bg-primary/10 data-[selected]:text-primary cursor-pointer rounded px-2 py-1"
         >
           <span data-part="item-text">app.ts</span>
         </div>
@@ -37,7 +37,7 @@
     <div
       data-part="item"
       data-value="readme"
-      class="cursor-pointer rounded px-2 py-1 hover:bg-slate-100 data-[selected]:bg-indigo-100 data-[selected]:text-indigo-700"
+      class="hover:bg-accent data-[selected]:bg-primary/10 data-[selected]:text-primary cursor-pointer rounded px-2 py-1"
     >
       <span data-part="item-text">README.md</span>
     </div>

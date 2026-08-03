@@ -8,13 +8,8 @@
   padding: 28px 24px;
   border: 1px solid var(--vp-c-divider);
   border-radius: 12px;
-  background:
-    linear-gradient(var(--vp-c-bg-soft), var(--vp-c-bg-soft)) padding-box,
-    repeating-conic-gradient(var(--vp-c-bg-alt) 0% 25%, transparent 0% 50%) 0 / 16px 16px;
 }
 
-/* The demos are authored with light-surface Tailwind classes (bg-white, etc.),
-   so give the preview a light canvas even in dark mode for legibility. */
 .demo-preview {
   display: flex;
   flex-wrap: wrap;

@@ -2,29 +2,29 @@
   data-controller="zag-tabs"
   data-part="root"
   data-zag-tabs-value-value="account"
-  class="w-full max-w-md rounded-lg border border-slate-200 bg-white p-4"
+  class="border-border bg-popover w-full max-w-md rounded-lg border p-4"
 >
-  <div data-part="list" class="flex gap-1 border-b border-slate-200">
+  <div data-part="list" class="border-border flex gap-1 border-b">
     <button
       data-part="trigger"
       data-value="account"
-      class="-mb-px border-b-2 border-transparent px-4 py-2 text-sm font-medium text-slate-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 data-[selected]:border-indigo-500 data-[selected]:text-indigo-600"
+      class="text-muted-foreground focus-visible:ring-ring data-[selected]:border-primary data-[selected]:text-primary -mb-px border-b-2 border-transparent px-4 py-2 text-sm font-medium focus:outline-none focus-visible:ring-2"
     >
       Account
     </button>
     <button
       data-part="trigger"
       data-value="billing"
-      class="-mb-px border-b-2 border-transparent px-4 py-2 text-sm font-medium text-slate-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 data-[selected]:border-indigo-500 data-[selected]:text-indigo-600"
+      class="text-muted-foreground focus-visible:ring-ring data-[selected]:border-primary data-[selected]:text-primary -mb-px border-b-2 border-transparent px-4 py-2 text-sm font-medium focus:outline-none focus-visible:ring-2"
     >
       Billing
     </button>
   </div>
 
-  <div data-part="content" data-value="account" class="pt-4 text-sm text-slate-600">
+  <div data-part="content" data-value="account" class="text-muted-foreground pt-4 text-sm">
     Manage your profile and password.
   </div>
-  <div data-part="content" data-value="billing" hidden class="pt-4 text-sm text-slate-600">
+  <div data-part="content" data-value="billing" hidden class="text-muted-foreground pt-4 text-sm">
     Update your plan and payment method.
   </div>
 </div>
