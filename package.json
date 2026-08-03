@@ -1,6 +1,6 @@
 {
   "name": "stimulus-zag",
-  "version": "0.1.0",
+  "version": "1.0.0-rc.1",
   "description": "Headless, accessible UI components for Rails + Stimulus, powered by Zag.js. Bring your own Tailwind styles.",
   "keywords": [
     "stimulus",
