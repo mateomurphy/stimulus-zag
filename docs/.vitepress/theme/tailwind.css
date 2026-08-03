@@ -19,6 +19,27 @@
 }
 
 /*
+ * Form controls don't inherit typography by default (browsers use their own UA
+ * font, e.g. Arial). Preflight normally fixes this; it's disabled here, so
+ * restore it for the demos so inputs/buttons/etc. use the docs font (Inter).
+ * Utilities (text-sm, font-medium, …) still win via the `.demo-preview` prefix.
+ */
+.demo-preview button,
+.demo-preview input,
+.demo-preview optgroup,
+.demo-preview select,
+.demo-preview textarea {
+  font-family: inherit;
+  font-feature-settings: inherit;
+  font-variation-settings: inherit;
+  font-size: 100%;
+  font-weight: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
+/*
  * Isolate the demos from VitePress's content styles. `.vp-doc <el>` selectors
  * (specificity 0,1,1) style headings, lists, links, tables, paragraphs, etc.,
  * and beat a bare utility (0,1,0). Reset those element defaults inside the demo
