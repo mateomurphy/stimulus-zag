@@ -1,15 +1,29 @@
 import { defineConfig } from "tsup"
+import { readdirSync } from "node:fs"
+
+// One entry per controller so consumers can import a single component via a
+// subpath (e.g. `stimulus-zag/menu`). Keys are kebab-cased and become the file
+// names in dist (menu.js, color-picker.js, …), matching the `exports` wildcard.
+const componentEntries = Object.fromEntries(
+  readdirSync("src/controllers")
+    .filter((file) => file.endsWith("_controller.ts"))
+    .map((file) => [
+      file.replace(/_controller\.ts$/, "").replace(/_/g, "-"),
+      `src/controllers/${file}`,
+    ]),
+)
 
 export default defineConfig([
   // npm package: keep runtime deps external so the consuming app's bundler
   // resolves and dedupes them (important for @zag-js/* which share internal state).
   {
-    entry: ["src/index.ts"],
+    entry: { index: "src/index.ts", ...componentEntries },
     format: ["esm", "cjs"],
     dts: true,
     clean: true,
     sourcemap: true,
     treeshake: true,
+    splitting: true,
     target: "es2020",
     external: ["@hotwired/stimulus", /^@zag-js\//],
   },
