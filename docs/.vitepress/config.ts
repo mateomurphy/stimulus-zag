@@ -152,12 +152,12 @@ export default defineConfig({
       ],
     },
 
-    socialLinks: [{ icon: "github", link: "https://github.com/mateomurphy/stimulus-zag" }],
+    socialLinks: [{ icon: "github", link: "https://github.com/tsln-lab/stimulus-zag" }],
 
     search: { provider: "local" },
 
     editLink: {
-      pattern: "https://github.com/mateomurphy/stimulus-zag/edit/main/docs/:path",
+      pattern: "https://github.com/tsln-lab/stimulus-zag/edit/main/docs/:path",
       text: "Edit this page on GitHub",
     },
   },

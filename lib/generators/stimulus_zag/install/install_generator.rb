@@ -60,7 +60,7 @@ module StimulusZag
           so importmap apps need no further changes. Author components with
           `data-controller="zag-*"` / `data-part` attributes — see the docs:
 
-              https://mateomurphy.github.io/stimulus-zag/
+              https://tsln-lab.github.io/stimulus-zag/
         MSG
       end
     end

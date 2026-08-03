@@ -14,7 +14,7 @@ hero:
       link: /components/menu
     - theme: alt
       text: GitHub
-      link: https://github.com/mateomurphy/stimulus-zag
+      link: https://github.com/tsln-lab/stimulus-zag
 
 features:
   - title: Truly headless

@@ -11,12 +11,12 @@ Gem::Specification.new do |spec|
   spec.summary     = "Headless, accessible Stimulus components powered by Zag.js, for Rails."
   spec.description = "Delivers the stimulus-zag JavaScript library to a Rails app: a self-contained " \
                      "bundle served through the asset pipeline, an importmap pin, and an install generator."
-  spec.homepage    = "https://github.com/mateomurphy/stimulus-zag"
+  spec.homepage    = "https://github.com/tsln-lab/stimulus-zag"
   spec.license     = "MIT"
 
   spec.metadata = {
     "source_code_uri" => spec.homepage,
-    "documentation_uri" => "https://mateomurphy.github.io/stimulus-zag/",
+    "documentation_uri" => "https://tsln-lab.github.io/stimulus-zag/",
     "rubygems_mfa_required" => "true",
   }
 
