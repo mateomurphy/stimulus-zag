@@ -1,16 +1,38 @@
-<div data-controller="zag-file-upload" data-part="root" data-zag-file-upload-max-files-value="5" class="max-w-md space-y-3">
-  <div data-part="dropzone" class="cursor-pointer rounded-lg border-2 border-dashed border-slate-300 p-6 text-center text-sm text-slate-500 hover:border-indigo-400 data-[dragging]:border-indigo-500 data-[dragging]:bg-indigo-50">
+<div
+  data-controller="zag-file-upload"
+  data-part="root"
+  data-zag-file-upload-max-files-value="5"
+  class="max-w-md space-y-3"
+>
+  <div
+    data-part="dropzone"
+    class="cursor-pointer rounded-lg border-2 border-dashed border-slate-300 p-6 text-center text-sm text-slate-500 hover:border-indigo-400 data-[dragging]:border-indigo-500 data-[dragging]:bg-indigo-50"
+  >
     Drag files here, or
-    <button data-part="trigger" class="font-medium text-indigo-600 hover:underline">browse</button>
+    <button
+      data-part="trigger"
+      class="font-medium text-indigo-600 hover:underline"
+    >
+      browse
+    </button>
   </div>
-  <input data-part="hidden-input" class="sr-only">
+  <input data-part="hidden-input" class="sr-only" />
   <ul data-part="item-group" class="space-y-1"></ul>
   <template data-zag-file-upload-target="itemTemplate">
-    <li data-part="item" class="flex items-center justify-between rounded border border-slate-200 px-3 py-2 text-sm">
+    <li
+      data-part="item"
+      class="flex items-center justify-between rounded border border-slate-200 px-3 py-2 text-sm"
+    >
       <span data-part="item-name" class="font-medium"></span>
       <span class="flex items-center gap-2">
         <span data-part="item-size-text" class="text-xs text-slate-400"></span>
-        <button data-part="item-delete-trigger" class="text-slate-400 hover:text-red-600" aria-label="Remove">×</button>
+        <button
+          data-part="item-delete-trigger"
+          class="text-slate-400 hover:text-red-600"
+          aria-label="Remove"
+        >
+          ×
+        </button>
       </span>
     </li>
   </template>
