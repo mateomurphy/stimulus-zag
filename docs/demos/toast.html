@@ -3,7 +3,7 @@
     data-demo-toast="success"
     data-title="Saved!"
     data-description="Your changes are live."
-    class="rounded-lg bg-green-600 px-4 py-2 text-sm font-medium text-white hover:bg-green-700"
+    class="bg-success hover:bg-success/90 rounded-lg px-4 py-2 text-sm font-medium text-white"
   >
     Show success
   </button>
@@ -11,7 +11,7 @@
     data-demo-toast="error"
     data-title="Something went wrong"
     data-description="Please try again."
-    class="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700"
+    class="bg-destructive hover:bg-destructive/90 rounded-lg px-4 py-2 text-sm font-medium text-white"
   >
     Show error
   </button>
@@ -25,18 +25,18 @@
   <template data-zag-toast-target="toastTemplate">
     <div
       data-part="root"
-      class="pointer-events-auto flex items-start justify-between gap-3 rounded-lg border border-slate-200 bg-white p-4 shadow-lg transition data-[state=closed]:translate-x-4 data-[type=error]:border-red-200 data-[type=success]:border-green-200 data-[state=closed]:opacity-0"
+      class="border-border bg-popover data-[type=error]:border-destructive/30 data-[type=success]:border-success/30 pointer-events-auto flex items-start justify-between gap-3 rounded-lg border p-4 shadow-lg transition data-[state=closed]:translate-x-4 data-[state=closed]:opacity-0"
     >
       <div>
         <p
           data-part="title"
-          class="text-sm font-semibold text-slate-900 data-[type=error]:text-red-700"
+          class="text-foreground data-[type=error]:text-destructive text-sm font-semibold"
         ></p>
-        <p data-part="description" class="text-sm text-slate-600"></p>
+        <p data-part="description" class="text-muted-foreground text-sm"></p>
       </div>
       <button
         data-part="close-trigger"
-        class="text-slate-400 hover:text-slate-600"
+        class="text-muted-foreground hover:text-muted-foreground"
         aria-label="Dismiss"
       >
         ×

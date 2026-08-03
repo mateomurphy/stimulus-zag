@@ -8,7 +8,7 @@
     <div data-part="item-group" class="flex overflow-hidden rounded-lg">
       <div
         data-part="item"
-        class="grid h-40 min-w-full place-items-center bg-indigo-500 text-2xl font-bold text-white"
+        class="bg-primary text-primary-foreground grid h-40 min-w-full place-items-center text-2xl font-bold"
       >
         Slide 1
       </div>
@@ -31,13 +31,13 @@
     >
       <button
         data-part="prev-trigger"
-        class="pointer-events-auto grid h-8 w-8 place-items-center rounded-full bg-white/80 shadow hover:bg-white"
+        class="bg-popover/80 hover:bg-popover pointer-events-auto grid h-8 w-8 place-items-center rounded-full shadow"
       >
         ‹
       </button>
       <button
         data-part="next-trigger"
-        class="pointer-events-auto grid h-8 w-8 place-items-center rounded-full bg-white/80 shadow hover:bg-white"
+        class="bg-popover/80 hover:bg-popover pointer-events-auto grid h-8 w-8 place-items-center rounded-full shadow"
       >
         ›
       </button>
@@ -51,7 +51,7 @@
   <template data-zag-carousel-target="indicatorTemplate">
     <button
       data-part="indicator"
-      class="h-2 w-2 rounded-full bg-slate-300 data-[current]:bg-indigo-600"
+      class="bg-muted data-[current]:bg-primary h-2 w-2 rounded-full"
     ></button>
   </template>
 </div>

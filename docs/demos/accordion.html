@@ -2,24 +2,24 @@
   data-controller="zag-accordion"
   data-part="root"
   data-zag-accordion-collapsible-value="true"
-  class="w-full max-w-md divide-y divide-slate-200 rounded-lg border border-slate-200 bg-white"
+  class="divide-border border-border bg-popover w-full max-w-md divide-y rounded-lg border"
 >
   <div data-part="item" data-value="shipping" class="px-4">
     <h3>
       <button
         data-part="item-trigger"
-        class="flex w-full items-center justify-between py-4 text-left text-sm font-medium text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 data-[state=open]:text-indigo-600"
+        class="text-foreground focus-visible:ring-ring data-[state=open]:text-primary flex w-full items-center justify-between py-4 text-left text-sm font-medium focus:outline-none focus-visible:ring-2"
       >
         How long does shipping take?
         <span
           data-part="item-indicator"
-          class="text-slate-400 transition-transform data-[state=open]:rotate-180"
+          class="text-muted-foreground transition-transform data-[state=open]:rotate-180"
           aria-hidden="true"
           >▾</span
         >
       </button>
     </h3>
-    <div data-part="item-content" hidden class="pb-4 text-sm text-slate-600">
+    <div data-part="item-content" hidden class="text-muted-foreground pb-4 text-sm">
       Orders ship within 1–2 business days and arrive in about a week.
     </div>
   </div>
@@ -28,18 +28,18 @@
     <h3>
       <button
         data-part="item-trigger"
-        class="flex w-full items-center justify-between py-4 text-left text-sm font-medium text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 data-[state=open]:text-indigo-600"
+        class="text-foreground focus-visible:ring-ring data-[state=open]:text-primary flex w-full items-center justify-between py-4 text-left text-sm font-medium focus:outline-none focus-visible:ring-2"
       >
         What is your return policy?
         <span
           data-part="item-indicator"
-          class="text-slate-400 transition-transform data-[state=open]:rotate-180"
+          class="text-muted-foreground transition-transform data-[state=open]:rotate-180"
           aria-hidden="true"
           >▾</span
         >
       </button>
     </h3>
-    <div data-part="item-content" hidden class="pb-4 text-sm text-slate-600">
+    <div data-part="item-content" hidden class="text-muted-foreground pb-4 text-sm">
       Returns are free within 30 days, no questions asked.
     </div>
   </div>

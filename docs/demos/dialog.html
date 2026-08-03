@@ -1,36 +1,32 @@
 <div data-controller="zag-dialog">
   <button
     data-part="trigger"
-    class="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-red-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+    class="bg-destructive hover:bg-destructive/90 focus-visible:ring-destructive rounded-lg px-4 py-2 text-sm font-medium text-white shadow-sm transition focus:outline-none focus-visible:ring-2"
   >
     Delete account
   </button>
 
   <!-- `hidden` keeps the dialog shut before the controller connects; Zag clears it on open. -->
-  <div
-    data-part="backdrop"
-    hidden
-    class="fixed inset-0 z-50 bg-slate-900/50 transition-opacity"
-  ></div>
+  <div data-part="backdrop" hidden class="fixed inset-0 z-50 bg-black/50 transition-opacity"></div>
   <div data-part="positioner" hidden class="fixed inset-0 z-50 grid place-items-center p-4">
     <div
       data-part="content"
       hidden
-      class="w-full max-w-md rounded-xl bg-white p-6 shadow-xl focus:outline-none"
+      class="bg-popover w-full max-w-md rounded-xl p-6 shadow-xl focus:outline-none"
     >
-      <h2 data-part="title" class="text-lg font-semibold text-slate-900">Delete account?</h2>
-      <p data-part="description" class="mt-2 text-sm text-slate-600">
+      <h2 data-part="title" class="text-foreground text-lg font-semibold">Delete account?</h2>
+      <p data-part="description" class="text-muted-foreground mt-2 text-sm">
         This permanently removes your account and all its data. This action can’t be undone.
       </p>
       <div class="mt-6 flex justify-end gap-2">
         <button
           data-part="close-trigger"
-          class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-900 hover:bg-slate-50"
+          class="border-input text-foreground hover:bg-accent rounded-lg border px-4 py-2 text-sm font-medium"
         >
           Cancel
         </button>
         <button
-          class="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700"
+          class="bg-destructive hover:bg-destructive/90 rounded-lg px-4 py-2 text-sm font-medium text-white"
         >
           Delete
         </button>

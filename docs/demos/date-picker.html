@@ -3,11 +3,11 @@
     <input
       data-part="input"
       placeholder="YYYY-MM-DD"
-      class="rounded-l-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-200"
+      class="border-input bg-popover focus:ring-ring/50 rounded-l-lg border px-3 py-2 text-sm focus:outline-none focus:ring-2"
     />
     <button
       data-part="trigger"
-      class="rounded-r-lg border border-l-0 border-slate-300 px-3 hover:bg-slate-50"
+      class="border-input hover:bg-accent rounded-r-lg border border-l-0 px-3"
       aria-label="Open calendar"
     >
       📅
@@ -17,25 +17,25 @@
     <div
       data-part="content"
       hidden
-      class="z-50 mt-1 rounded-lg border border-slate-200 bg-white p-3 shadow-lg"
+      class="border-border bg-popover z-50 mt-1 rounded-lg border p-3 shadow-lg"
     >
       <div data-part="view-control" class="mb-2 flex items-center justify-between">
         <button
           data-part="prev-trigger"
-          class="rounded px-2 py-1 hover:bg-slate-100"
+          class="hover:bg-accent rounded px-2 py-1"
           aria-label="Previous month"
         >
           ‹
         </button>
         <button
           data-part="view-trigger"
-          class="rounded px-2 py-1 text-sm font-medium hover:bg-slate-100"
+          class="hover:bg-accent rounded px-2 py-1 text-sm font-medium"
         >
           <span data-part="range-text"></span>
         </button>
         <button
           data-part="next-trigger"
-          class="rounded px-2 py-1 hover:bg-slate-100"
+          class="hover:bg-accent rounded px-2 py-1"
           aria-label="Next month"
         >
           ›
@@ -55,7 +55,7 @@
   </div>
 
   <template data-zag-date-picker-target="weekdayTemplate"
-    ><span role="columnheader" class="py-1 text-xs font-medium text-slate-400"></span
+    ><span role="columnheader" class="text-muted-foreground py-1 text-xs font-medium"></span
   ></template>
   <template data-zag-date-picker-target="dayRowTemplate"
     ><div data-part="table-row" role="row" class="grid grid-cols-7"></div
@@ -64,7 +64,7 @@
     <div data-part="table-cell" class="p-0.5 text-center">
       <button
         data-part="table-cell-trigger"
-        class="h-9 w-9 rounded-full text-sm hover:bg-slate-100 data-[selected]:bg-indigo-600 data-[today]:font-bold data-[outside-range]:text-slate-500 data-[selected]:text-white data-[disabled]:opacity-30"
+        class="hover:bg-accent data-[selected]:bg-primary data-[outside-range]:text-muted-foreground data-[selected]:text-primary-foreground h-9 w-9 rounded-full text-sm data-[today]:font-bold data-[disabled]:opacity-30"
       ></button>
     </div>
   </template>

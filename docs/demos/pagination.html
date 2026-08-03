@@ -8,7 +8,7 @@
 >
   <button
     data-part="prev-trigger"
-    class="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm hover:bg-slate-50 disabled:opacity-40"
+    class="border-input bg-popover hover:bg-accent rounded-md border px-3 py-1.5 text-sm disabled:opacity-40"
   >
     Prev
   </button>
@@ -18,18 +18,18 @@
       <li>
         <button
           data-part="item"
-          class="min-w-9 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm hover:bg-slate-50 data-[selected]:border-indigo-600 data-[selected]:bg-indigo-600 data-[selected]:text-white"
+          class="border-input bg-popover hover:bg-accent data-[selected]:border-primary data-[selected]:bg-primary data-[selected]:text-primary-foreground min-w-9 rounded-md border px-3 py-1.5 text-sm"
         ></button>
       </li>
     </template>
     <template data-zag-pagination-target="ellipsisTemplate">
-      <li><span data-part="ellipsis" class="px-2 text-slate-400">…</span></li>
+      <li><span data-part="ellipsis" class="text-muted-foreground px-2">…</span></li>
     </template>
   </ul>
 
   <button
     data-part="next-trigger"
-    class="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm hover:bg-slate-50 disabled:opacity-40"
+    class="border-input bg-popover hover:bg-accent rounded-md border px-3 py-1.5 text-sm disabled:opacity-40"
   >
     Next
   </button>

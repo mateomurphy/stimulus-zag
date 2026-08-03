@@ -13,7 +13,34 @@ const tailwindConfig = {
   // that selector raises their specificity (0,2,0) so they win over VitePress's
   // `.vp-doc <el>` content styles (0,1,1) that otherwise bleed into the demos.
   important: ".demo-preview",
-  theme: { extend: {} },
+  // VitePress toggles `.dark` on <html>; the shadcn tokens key off it too.
+  darkMode: ["class", ".dark"],
+  theme: {
+    extend: {
+      // shadcn/ui semantic colors → CSS vars defined in theme/shadcn.css.
+      colors: {
+        border: "var(--border)",
+        input: "var(--input)",
+        ring: "var(--ring)",
+        background: "var(--background)",
+        foreground: "var(--foreground)",
+        primary: { DEFAULT: "var(--primary)", foreground: "var(--primary-foreground)" },
+        secondary: { DEFAULT: "var(--secondary)", foreground: "var(--secondary-foreground)" },
+        destructive: { DEFAULT: "var(--destructive)", foreground: "var(--destructive-foreground)" },
+        muted: { DEFAULT: "var(--muted)", foreground: "var(--muted-foreground)" },
+        accent: { DEFAULT: "var(--accent)", foreground: "var(--accent-foreground)" },
+        popover: { DEFAULT: "var(--popover)", foreground: "var(--popover-foreground)" },
+        card: { DEFAULT: "var(--card)", foreground: "var(--card-foreground)" },
+        success: { DEFAULT: "var(--success)", foreground: "var(--success-foreground)" },
+        warning: { DEFAULT: "var(--warning)", foreground: "var(--warning-foreground)" },
+      },
+      borderRadius: {
+        lg: "var(--radius)",
+        md: "calc(var(--radius) - 2px)",
+        sm: "calc(var(--radius) - 4px)",
+      },
+    },
+  },
   plugins: [],
 }
 

@@ -1,6 +1,7 @@
 import DefaultTheme from "vitepress/theme"
 import type { Theme } from "vitepress"
 import Demo from "../components/Demo.vue"
+import "./shadcn.css"
 import "./tailwind.css"
 import "./custom.css"
 
