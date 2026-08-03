@@ -58,7 +58,9 @@ describe("AccordionController", () => {
       changes.push((e as CustomEvent).detail.value)
     })
 
-    const trigger = mounted.root.querySelector<HTMLElement>('[data-value="two"] [data-part="item-trigger"]')!
+    const trigger = mounted.root.querySelector<HTMLElement>(
+      '[data-value="two"] [data-part="item-trigger"]',
+    )!
     activate(trigger)
     await tick()
 
@@ -72,7 +74,9 @@ describe("AccordionController", () => {
         'data-controller="zag-accordion" data-zag-accordion-value-value=\'["two"]\'',
       ),
     )
-    const secondTrigger = mounted.root.querySelector('[data-value="two"] [data-part="item-trigger"]')!
+    const secondTrigger = mounted.root.querySelector(
+      '[data-value="two"] [data-part="item-trigger"]',
+    )!
     expect(secondTrigger.getAttribute("aria-expanded")).toBe("true")
   })
 })

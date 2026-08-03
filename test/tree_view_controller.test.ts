@@ -21,7 +21,8 @@ const FIXTURE = `
 `
 
 let mounted: MountResult<TreeViewController>
-const setup = (html = FIXTURE) => mount<TreeViewController>(html, "zag-tree-view", TreeViewController)
+const setup = (html = FIXTURE) =>
+  mount<TreeViewController>(html, "zag-tree-view", TreeViewController)
 
 const part = (root: HTMLElement, sel: string) => root.querySelector<HTMLElement>(sel)!
 
@@ -40,8 +41,9 @@ describe("TreeViewController", () => {
   it("expands a branch when its control is clicked", async () => {
     mounted = await setup()
 
-    part(mounted.root, '[data-value="src"] [data-part="branch-control"]')
-      .dispatchEvent(new MouseEvent("click", { bubbles: true }))
+    part(mounted.root, '[data-value="src"] [data-part="branch-control"]').dispatchEvent(
+      new MouseEvent("click", { bubbles: true }),
+    )
     await tick()
 
     expect(mounted.controller.expanded).toContain("src")
@@ -54,7 +56,9 @@ describe("TreeViewController", () => {
       changes.push((e as CustomEvent).detail.selectedValue)
     })
 
-    part(mounted.root, '[data-value="readme"]').dispatchEvent(new MouseEvent("click", { bubbles: true }))
+    part(mounted.root, '[data-value="readme"]').dispatchEvent(
+      new MouseEvent("click", { bubbles: true }),
+    )
     await tick()
 
     expect(mounted.controller.selected).toContain("readme")

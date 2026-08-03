@@ -55,8 +55,8 @@ describe("ToggleGroupController", () => {
   it("honors the default-pressed value", async () => {
     mounted = await setup(
       FIXTURE.replace(
-        "data-zag-toggle-group-multiple-value=\"true\"",
-        "data-zag-toggle-group-multiple-value=\"true\" data-zag-toggle-group-value-value='[\"italic\"]'",
+        'data-zag-toggle-group-multiple-value="true"',
+        'data-zag-toggle-group-multiple-value="true" data-zag-toggle-group-value-value=\'["italic"]\'',
       ),
     )
     expect(mounted.controller.value).toEqual(["italic"])

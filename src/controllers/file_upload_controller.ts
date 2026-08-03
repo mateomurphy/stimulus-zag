@@ -100,7 +100,9 @@ export class FileUploadController extends ZagController<FileUploadApi> {
       for (const node of this.fileNodes) node.item.remove()
       this.fileNodes = []
       for (const file of files) {
-        const item = this.itemTemplateTarget.content.firstElementChild!.cloneNode(true) as HTMLElement
+        const item = this.itemTemplateTarget.content.firstElementChild!.cloneNode(
+          true,
+        ) as HTMLElement
         group.appendChild(item)
         this.fileNodes.push({ item, file })
       }

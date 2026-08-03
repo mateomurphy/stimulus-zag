@@ -144,9 +144,12 @@ export class TreeViewController extends ZagController<TreeViewApi> {
 function node(api: TreeViewApi, element: HTMLElement): { node: any; indexPath: number[] } {
   const owner = element.matches('[data-part="branch"],[data-part="item"]')
     ? element
-    : element.closest<HTMLElement>('[data-part="branch"],[data-part="item"]') ?? element
+    : (element.closest<HTMLElement>('[data-part="branch"],[data-part="item"]') ?? element)
   const value = owner.dataset.value ?? ""
-  return { node: api.collection.findNode(value)!, indexPath: api.collection.getIndexPath(value) ?? [] }
+  return {
+    node: api.collection.findNode(value)!,
+    indexPath: api.collection.getIndexPath(value) ?? [],
+  }
 }
 
 /** Build the nested node data from direct branch/item children of `container`. */
@@ -154,7 +157,8 @@ function buildNodes(container: HTMLElement): Node[] {
   const selector = ':scope > [data-part="branch"], :scope > [data-part="item"]'
   return Array.from(container.querySelectorAll<HTMLElement>(selector)).map((el) => {
     const value = el.dataset.value ?? ""
-    const name = el.dataset.name ?? el.querySelector('[data-part$="-text"]')?.textContent?.trim() ?? value
+    const name =
+      el.dataset.name ?? el.querySelector('[data-part$="-text"]')?.textContent?.trim() ?? value
     if (el.matches('[data-part="branch"]')) {
       const content = el.querySelector<HTMLElement>(':scope > [data-part="branch-content"]')
       return { value, name, children: content ? buildNodes(content) : [] }

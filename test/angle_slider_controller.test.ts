@@ -10,7 +10,8 @@ const FIXTURE = `
   </div>
 `
 let mounted: MountResult<AngleSliderController>
-const setup = (html = FIXTURE) => mount<AngleSliderController>(html, "zag-angle-slider", AngleSliderController)
+const setup = (html = FIXTURE) =>
+  mount<AngleSliderController>(html, "zag-angle-slider", AngleSliderController)
 const part = (r: HTMLElement, n: string) => r.querySelector<HTMLElement>(`[data-part="${n}"]`)!
 afterEach(() => mounted?.teardown())
 describe("AngleSliderController", () => {
@@ -23,7 +24,9 @@ describe("AngleSliderController", () => {
   it("updates via setValue and emits change", async () => {
     mounted = await setup()
     const changes: number[] = []
-    mounted.root.addEventListener("zag-angle-slider:change", (e) => changes.push((e as CustomEvent).detail.value))
+    mounted.root.addEventListener("zag-angle-slider:change", (e) =>
+      changes.push((e as CustomEvent).detail.value),
+    )
     mounted.controller.setValue(90)
     await tick()
     expect(mounted.controller.value).toBe(90)

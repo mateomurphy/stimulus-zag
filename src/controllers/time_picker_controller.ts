@@ -80,7 +80,11 @@ export class TimePickerController extends ZagController<TimePickerApi> {
   protected connectApi: any = timePicker.connect
 
   private cellsBuilt = false
-  private cellNodes: Array<{ el: HTMLElement; unit: string; value: number | timePicker.TimePeriod }> = []
+  private cellNodes: Array<{
+    el: HTMLElement
+    unit: string
+    value: number | timePicker.TimePeriod
+  }> = []
 
   protected get machineProps() {
     return {
@@ -109,7 +113,9 @@ export class TimePickerController extends ZagController<TimePickerApi> {
         const unit = column.dataset.unit ?? ""
         const cells = this.cellsFor(api, unit)
         for (const cell of cells) {
-          const el = this.cellTemplateTarget.content.firstElementChild!.cloneNode(true) as HTMLElement
+          const el = this.cellTemplateTarget.content.firstElementChild!.cloneNode(
+            true,
+          ) as HTMLElement
           el.textContent = cell.label
           column.appendChild(el)
           this.cellNodes.push({ el, unit, value: cell.value })
@@ -152,7 +158,10 @@ export class TimePickerController extends ZagController<TimePickerApi> {
     return this.api?.open ?? false
   }
 
-  private cellsFor(api: TimePickerApi, unit: string): Array<{ label: string; value: number | timePicker.TimePeriod }> {
+  private cellsFor(
+    api: TimePickerApi,
+    unit: string,
+  ): Array<{ label: string; value: number | timePicker.TimePeriod }> {
     if (unit === "hour") return api.getHours()
     if (unit === "minute") return api.getMinutes()
     if (unit === "second") return api.getSeconds()

@@ -15,15 +15,15 @@ Drag-and-drop file upload. The accepted-file list is dynamic, so you provide an
 
 ## Values
 
-| Attribute                                      | Type    | Default | Description                        |
-| ---------------------------------------------- | ------- | ------- | ---------------------------------- |
-| `data-zag-file-upload-accept-value`         | String  | `""`    | Accepted MIME types / extensions.  |
-| `data-zag-file-upload-max-files-value`      | Number  | `1`     | Maximum number of files.           |
-| `data-zag-file-upload-max-file-size-value`  | Number  | `0`     | Max file size in bytes (0 = none). |
-| `data-zag-file-upload-directory-value`      | Boolean | `false` | Allow directory selection.         |
-| `data-zag-file-upload-name-value`           | String  | `""`    | `name` for form submission.        |
-| `data-zag-file-upload-disabled-value`       | Boolean | `false` | Disable uploads.                   |
-| `data-zag-file-upload-required-value`       | Boolean | `false` | Mark required.                     |
+| Attribute                                  | Type    | Default | Description                        |
+| ------------------------------------------ | ------- | ------- | ---------------------------------- |
+| `data-zag-file-upload-accept-value`        | String  | `""`    | Accepted MIME types / extensions.  |
+| `data-zag-file-upload-max-files-value`     | Number  | `1`     | Maximum number of files.           |
+| `data-zag-file-upload-max-file-size-value` | Number  | `0`     | Max file size in bytes (0 = none). |
+| `data-zag-file-upload-directory-value`     | Boolean | `false` | Allow directory selection.         |
+| `data-zag-file-upload-name-value`          | String  | `""`    | `name` for form submission.        |
+| `data-zag-file-upload-disabled-value`      | Boolean | `false` | Disable uploads.                   |
+| `data-zag-file-upload-required-value`      | Boolean | `false` | Mark required.                     |
 
 ## Events
 

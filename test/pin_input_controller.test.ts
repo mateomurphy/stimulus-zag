@@ -16,7 +16,8 @@ const FIXTURE = `
 `
 
 let mounted: MountResult<PinInputController>
-const setup = (html = FIXTURE) => mount<PinInputController>(html, "zag-pin-input", PinInputController)
+const setup = (html = FIXTURE) =>
+  mount<PinInputController>(html, "zag-pin-input", PinInputController)
 
 const inputs = (root: HTMLElement) =>
   Array.from(root.querySelectorAll<HTMLInputElement>('[data-part="input"]'))
@@ -66,7 +67,7 @@ describe("PinInputController", () => {
     mounted = await setup(
       FIXTURE.replace(
         'data-part="root"',
-        "data-part=\"root\" data-zag-pin-input-value-value='[\"9\",\"9\"]'",
+        'data-part="root" data-zag-pin-input-value-value=\'["9","9"]\'',
       ),
     )
     expect(mounted.controller.value).toBe("99")

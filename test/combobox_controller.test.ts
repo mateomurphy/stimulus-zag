@@ -20,7 +20,8 @@ const FIXTURE = `
 `
 
 let mounted: MountResult<ComboboxController>
-const setup = (html = FIXTURE) => mount<ComboboxController>(html, "zag-combobox", ComboboxController)
+const setup = (html = FIXTURE) =>
+  mount<ComboboxController>(html, "zag-combobox", ComboboxController)
 
 const part = (root: HTMLElement, name: string) =>
   root.querySelector<HTMLElement>(`[data-part="${name}"]`)!

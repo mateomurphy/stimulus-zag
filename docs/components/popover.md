@@ -14,15 +14,15 @@ that a tooltip can't hold.
 
 ## Values
 
-| Attribute                                           | Type    | Default    | Description                              |
-| --------------------------------------------------- | ------- | ---------- | ---------------------------------------- |
-| `data-zag-popover-open-value`                    | Boolean | `false`    | Open by default.                         |
-| `data-zag-popover-modal-value`                   | Boolean | `false`    | Trap focus and block outside interaction.|
-| `data-zag-popover-placement-value`               | String  | `"bottom"` | Popper placement.                        |
-| `data-zag-popover-gutter-value`                  | Number  | `8`        | Gap (px) between trigger and content.    |
-| `data-zag-popover-auto-focus-value`              | Boolean | `true`     | Focus the content when it opens.         |
-| `data-zag-popover-close-on-escape-value`         | Boolean | `true`     | Close on Escape.                         |
-| `data-zag-popover-close-on-interact-outside-value` | Boolean | `true`   | Close on outside click.                  |
+| Attribute                                          | Type    | Default    | Description                               |
+| -------------------------------------------------- | ------- | ---------- | ----------------------------------------- |
+| `data-zag-popover-open-value`                      | Boolean | `false`    | Open by default.                          |
+| `data-zag-popover-modal-value`                     | Boolean | `false`    | Trap focus and block outside interaction. |
+| `data-zag-popover-placement-value`                 | String  | `"bottom"` | Popper placement.                         |
+| `data-zag-popover-gutter-value`                    | Number  | `8`        | Gap (px) between trigger and content.     |
+| `data-zag-popover-auto-focus-value`                | Boolean | `true`     | Focus the content when it opens.          |
+| `data-zag-popover-close-on-escape-value`           | Boolean | `true`     | Close on Escape.                          |
+| `data-zag-popover-close-on-interact-outside-value` | Boolean | `true`     | Close on outside click.                   |
 
 ## Events
 

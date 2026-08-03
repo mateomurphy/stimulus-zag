@@ -11,7 +11,8 @@ const FIXTURE = `
 `
 
 let mounted: MountResult<ProgressController>
-const setup = (html = FIXTURE) => mount<ProgressController>(html, "zag-progress", ProgressController)
+const setup = (html = FIXTURE) =>
+  mount<ProgressController>(html, "zag-progress", ProgressController)
 
 const part = (root: HTMLElement, name: string) =>
   root.querySelector<HTMLElement>(`[data-part="${name}"]`)!

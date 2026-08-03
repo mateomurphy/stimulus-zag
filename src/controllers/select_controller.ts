@@ -86,7 +86,10 @@ export class SelectController extends ZagController<SelectApi> {
   protected machine: select.Machine = select.machine
   protected connectApi = select.connect
 
-  private collectionCache?: { signature: string; collection: ReturnType<typeof select.collection<Option>> }
+  private collectionCache?: {
+    signature: string
+    collection: ReturnType<typeof select.collection<Option>>
+  }
   private optionsSignature = ""
 
   protected get machineProps() {
@@ -214,7 +217,7 @@ export class SelectController extends ZagController<SelectApi> {
 function option(element: HTMLElement): Option {
   const item = element.matches('[data-part="item"]')
     ? element
-    : element.closest<HTMLElement>('[data-part="item"]') ?? element
+    : (element.closest<HTMLElement>('[data-part="item"]') ?? element)
   const text = item.querySelector('[data-part="item-text"]')?.textContent ?? item.textContent
   return {
     value: item.dataset.value ?? "",

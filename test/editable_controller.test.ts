@@ -18,7 +18,8 @@ const FIXTURE = `
 `
 
 let mounted: MountResult<EditableController>
-const setup = (html = FIXTURE) => mount<EditableController>(html, "zag-editable", EditableController)
+const setup = (html = FIXTURE) =>
+  mount<EditableController>(html, "zag-editable", EditableController)
 
 const part = (root: HTMLElement, name: string) =>
   root.querySelector<HTMLElement>(`[data-part="${name}"]`)!

@@ -12,10 +12,10 @@ Renders a QR code as SVG for any value.
 
 ## Values
 
-| Attribute                             | Type   | Default | Description                 |
-| ------------------------------------- | ------ | ------- | --------------------------- |
-| `data-zag-qr-code-value-value`     | String | `""`    | The value to encode.        |
-| `data-zag-qr-code-pixel-size-value`| Number | `10`    | Size of each QR module.     |
+| Attribute                           | Type   | Default | Description             |
+| ----------------------------------- | ------ | ------- | ----------------------- |
+| `data-zag-qr-code-value-value`      | String | `""`    | The value to encode.    |
+| `data-zag-qr-code-pixel-size-value` | Number | `10`    | Size of each QR module. |
 
 ## Events
 

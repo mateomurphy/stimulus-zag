@@ -1,16 +1,38 @@
-<div data-controller="zag-tags-input" data-part="root" data-zag-tags-input-name-value="labels" data-zag-tags-input-value-value="[&quot;bug&quot;,&quot;ui&quot;]" class="max-w-sm space-y-1">
+<div
+  data-controller="zag-tags-input"
+  data-part="root"
+  data-zag-tags-input-name-value="labels"
+  data-zag-tags-input-value-value='["bug","ui"]'
+  class="max-w-sm space-y-1"
+>
   <label data-part="label" class="text-sm font-medium">Labels</label>
-  <div data-part="control" class="flex flex-wrap items-center gap-1.5 rounded-lg bg-white border border-slate-300 p-2 focus-within:ring-2 focus-within:ring-indigo-200">
+  <div
+    data-part="control"
+    class="flex flex-wrap items-center gap-1.5 rounded-lg border border-slate-300 bg-white p-2 focus-within:ring-2 focus-within:ring-indigo-200"
+  >
     <template data-zag-tags-input-target="itemTemplate">
-      <span data-part="item" class="inline-flex items-center gap-1 rounded bg-indigo-100 px-2 py-0.5 text-sm text-indigo-800">
+      <span
+        data-part="item"
+        class="inline-flex items-center gap-1 rounded bg-indigo-100 px-2 py-0.5 text-sm text-indigo-800"
+      >
         <div data-part="item-preview" class="inline-flex items-center gap-1">
           <span data-part="item-text"></span>
-          <button data-part="item-delete-trigger" class="text-indigo-400 hover:text-indigo-700" aria-label="Remove">×</button>
+          <button
+            data-part="item-delete-trigger"
+            class="text-indigo-400 hover:text-indigo-700"
+            aria-label="Remove"
+          >
+            ×
+          </button>
         </div>
-        <input data-part="item-input" class="w-20 bg-transparent focus:outline-none">
+        <input data-part="item-input" class="w-20 bg-transparent focus:outline-none" />
       </span>
     </template>
-    <input data-part="input" placeholder="Add tag…" class="flex-1 bg-transparent text-sm focus:outline-none">
+    <input
+      data-part="input"
+      placeholder="Add tag…"
+      class="flex-1 bg-transparent text-sm focus:outline-none"
+    />
   </div>
-  <input data-part="hidden-input" class="sr-only">
+  <input data-part="hidden-input" class="sr-only" />
 </div>

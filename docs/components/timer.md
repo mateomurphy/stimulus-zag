@@ -18,13 +18,13 @@ already reached its target and completes on the first tick.
 
 ## Values
 
-| Attribute                             | Type    | Default | Description                       |
-| ------------------------------------- | ------- | ------- | --------------------------------- |
-| `data-zag-timer-start-ms-value`    | Number  | `0`     | Time to start from, in ms. A countdown counts down from this. |
-| `data-zag-timer-target-ms-value`   | Number  | `0`     | Time to stop at, in ms.           |
-| `data-zag-timer-countdown-value`   | Boolean | `false` | Count down instead of up.         |
-| `data-zag-timer-interval-value`    | Number  | `1000`  | Tick interval (ms).               |
-| `data-zag-timer-auto-start-value`  | Boolean | `false` | Start automatically.              |
+| Attribute                         | Type    | Default | Description                                                   |
+| --------------------------------- | ------- | ------- | ------------------------------------------------------------- |
+| `data-zag-timer-start-ms-value`   | Number  | `0`     | Time to start from, in ms. A countdown counts down from this. |
+| `data-zag-timer-target-ms-value`  | Number  | `0`     | Time to stop at, in ms.                                       |
+| `data-zag-timer-countdown-value`  | Boolean | `false` | Count down instead of up.                                     |
+| `data-zag-timer-interval-value`   | Number  | `1000`  | Tick interval (ms).                                           |
+| `data-zag-timer-auto-start-value` | Boolean | `false` | Start automatically.                                          |
 
 ## Events
 

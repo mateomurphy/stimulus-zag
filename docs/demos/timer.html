@@ -1,12 +1,40 @@
-<div data-controller="zag-timer" data-part="root" data-zag-timer-start-ms-value="90000" data-zag-timer-countdown-value="true" class="space-y-3">
+<div
+  data-controller="zag-timer"
+  data-part="root"
+  data-zag-timer-start-ms-value="90000"
+  data-zag-timer-countdown-value="true"
+  class="space-y-3"
+>
   <div data-part="area" class="flex items-center gap-1 font-mono text-3xl tabular-nums">
-    <div data-part="item" data-type="minutes"><span data-part="item-value"></span></div>
+    <div data-part="item" data-type="minutes">
+      <span data-part="item-value"></span>
+    </div>
     <span data-part="separator">:</span>
-    <div data-part="item" data-type="seconds"><span data-part="item-value"></span></div>
+    <div data-part="item" data-type="seconds">
+      <span data-part="item-value"></span>
+    </div>
   </div>
   <div data-part="control" class="flex gap-2">
-    <button data-part="action-trigger" data-action="start" class="rounded-lg bg-indigo-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-indigo-700">Start</button>
-    <button data-part="action-trigger" data-action="pause" class="rounded-lg border border-slate-300 px-3 py-1.5 text-sm hover:bg-slate-50">Pause</button>
-    <button data-part="action-trigger" data-action="reset" class="rounded-lg border border-slate-300 px-3 py-1.5 text-sm hover:bg-slate-50">Reset</button>
+    <button
+      data-part="action-trigger"
+      data-action="start"
+      class="rounded-lg bg-indigo-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-indigo-700"
+    >
+      Start
+    </button>
+    <button
+      data-part="action-trigger"
+      data-action="pause"
+      class="rounded-lg border border-slate-300 px-3 py-1.5 text-sm hover:bg-slate-50"
+    >
+      Pause
+    </button>
+    <button
+      data-part="action-trigger"
+      data-action="reset"
+      class="rounded-lg border border-slate-300 px-3 py-1.5 text-sm hover:bg-slate-50"
+    >
+      Reset
+    </button>
   </div>
 </div>

@@ -63,7 +63,9 @@ describe("ToastController", () => {
     )
     await tick()
 
-    expect(roots(mounted.root)[0]!.querySelector('[data-part="title"]')?.textContent).toBe("Via event")
+    expect(roots(mounted.root)[0]!.querySelector('[data-part="title"]')?.textContent).toBe(
+      "Via event",
+    )
   })
 
   it("dismisses a toast when its close-trigger is clicked", async () => {

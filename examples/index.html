@@ -95,18 +95,24 @@
       const toastRegion = document.querySelector('[data-controller~="zag-toast"]')
       const toast = (detail) =>
         toastRegion?.dispatchEvent(new CustomEvent("zag-toast:create", { detail }))
-      document.getElementById("toast-success")?.addEventListener("click", () =>
-        toast({ type: "success", title: "Saved!", description: "Your changes are live." }),
-      )
-      document.getElementById("toast-error")?.addEventListener("click", () =>
-        toast({ type: "error", title: "Something went wrong", description: "Please try again." }),
-      )
+      document
+        .getElementById("toast-success")
+        ?.addEventListener("click", () =>
+          toast({ type: "success", title: "Saved!", description: "Your changes are live." }),
+        )
+      document
+        .getElementById("toast-error")
+        ?.addEventListener("click", () =>
+          toast({ type: "error", title: "Something went wrong", description: "Please try again." }),
+        )
 
       // Start the tour when its button is clicked.
       const tourRegion = document.querySelector('[data-controller~="zag-tour"]')
-      document.getElementById("start-tour")?.addEventListener("click", () =>
-        tourRegion?.dispatchEvent(new CustomEvent("zag-tour:start")),
-      )
+      document
+        .getElementById("start-tour")
+        ?.addEventListener("click", () =>
+          tourRegion?.dispatchEvent(new CustomEvent("zag-tour:start")),
+        )
     </script>
   </head>
 
@@ -116,8 +122,8 @@
         <h1 class="text-3xl font-semibold tracking-tight">stimulus-zag</h1>
         <p class="text-slate-600">
           Headless, accessible components for Rails + Stimulus, powered by
-          <a class="underline" href="https://zagjs.com">Zag.js</a>. Behavior is
-          provided; the Tailwind classes below are entirely yours.
+          <a class="underline" href="https://zagjs.com">Zag.js</a>. Behavior is provided; the
+          Tailwind classes below are entirely yours.
         </p>
       </header>
 
@@ -135,7 +141,8 @@
               data-part="indicator"
               class="text-slate-400 transition-transform data-[state=open]:rotate-180"
               aria-hidden="true"
-            >▾</span>
+              >▾</span
+            >
           </button>
 
           <div data-part="positioner">
@@ -163,7 +170,7 @@
                 data-part="item"
                 data-value="delete"
                 data-disabled
-                class="flex w-full items-center rounded-md px-3 py-2 text-sm text-red-600 data-[highlighted]:bg-red-500 data-[highlighted]:text-white data-[disabled]:cursor-not-allowed data-[disabled]:opacity-40"
+                class="flex w-full items-center rounded-md px-3 py-2 text-sm text-red-600 data-[disabled]:cursor-not-allowed data-[highlighted]:bg-red-500 data-[highlighted]:text-white data-[disabled]:opacity-40"
               >
                 Delete
               </button>
@@ -195,14 +202,11 @@
                   data-part="item-indicator"
                   class="text-slate-400 transition-transform data-[state=open]:rotate-180"
                   aria-hidden="true"
-                >▾</span>
+                  >▾</span
+                >
               </button>
             </h3>
-            <div
-              data-part="item-content"
-              hidden
-              class="pb-4 text-sm text-slate-600"
-            >
+            <div data-part="item-content" hidden class="pb-4 text-sm text-slate-600">
               Orders ship within 1–2 business days and arrive in about a week.
             </div>
           </div>
@@ -218,14 +222,11 @@
                   data-part="item-indicator"
                   class="text-slate-400 transition-transform data-[state=open]:rotate-180"
                   aria-hidden="true"
-                >▾</span>
+                  >▾</span
+                >
               </button>
             </h3>
-            <div
-              data-part="item-content"
-              hidden
-              class="pb-4 text-sm text-slate-600"
-            >
+            <div data-part="item-content" hidden class="pb-4 text-sm text-slate-600">
               Returns are free within 30 days, no questions asked.
             </div>
           </div>
@@ -295,8 +296,7 @@
             >
               <h2 data-part="title" class="text-lg font-semibold">Delete account?</h2>
               <p data-part="description" class="mt-2 text-sm text-slate-600">
-                This permanently removes your account and all its data. This action
-                can’t be undone.
+                This permanently removes your account and all its data. This action can’t be undone.
               </p>
               <div class="mt-6 flex justify-end gap-2">
                 <button
@@ -305,7 +305,9 @@
                 >
                   Cancel
                 </button>
-                <button class="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700">
+                <button
+                  class="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700"
+                >
                   Delete
                 </button>
               </div>
@@ -332,7 +334,8 @@
               data-part="indicator"
               class="text-slate-400 transition-transform data-[state=open]:rotate-180"
               aria-hidden="true"
-            >▾</span>
+              >▾</span
+            >
           </button>
           <div data-part="content" hidden class="pt-3 text-sm text-slate-600">
             These settings are for power users and rarely need changing.
@@ -403,7 +406,9 @@
               data-part="item-control"
               class="grid h-4 w-4 place-items-center rounded-full border border-slate-300 data-[state=checked]:border-indigo-600"
             >
-              <span class="h-2 w-2 rounded-full bg-indigo-600 opacity-0 [[data-state=checked]_&]:opacity-100"></span>
+              <span
+                class="h-2 w-2 rounded-full bg-indigo-600 opacity-0 [[data-state=checked]_&]:opacity-100"
+              ></span>
             </span>
             <span data-part="item-text" class="text-sm">Basic — $0/mo</span>
           </label>
@@ -413,7 +418,9 @@
               data-part="item-control"
               class="grid h-4 w-4 place-items-center rounded-full border border-slate-300 data-[state=checked]:border-indigo-600"
             >
-              <span class="h-2 w-2 rounded-full bg-indigo-600 opacity-0 [[data-state=checked]_&]:opacity-100"></span>
+              <span
+                class="h-2 w-2 rounded-full bg-indigo-600 opacity-0 [[data-state=checked]_&]:opacity-100"
+              ></span>
             </span>
             <span data-part="item-text" class="text-sm">Pro — $12/mo</span>
           </label>
@@ -456,11 +463,20 @@
         >
           <div data-part="area" class="flex items-center gap-2">
             <span data-part="preview" class="rounded px-2 py-1 text-sm hover:bg-slate-100"></span>
-            <input data-part="input" class="rounded border border-slate-300 px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-200" />
+            <input
+              data-part="input"
+              class="rounded border border-slate-300 px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-200"
+            />
             <div data-part="control" class="flex gap-1">
-              <button data-part="edit-trigger" class="text-sm text-indigo-600 hover:underline">Edit</button>
-              <button data-part="submit-trigger" class="text-sm text-green-600 hover:underline">Save</button>
-              <button data-part="cancel-trigger" class="text-sm text-slate-500 hover:underline">Cancel</button>
+              <button data-part="edit-trigger" class="text-sm text-indigo-600 hover:underline">
+                Edit
+              </button>
+              <button data-part="submit-trigger" class="text-sm text-green-600 hover:underline">
+                Save
+              </button>
+              <button data-part="cancel-trigger" class="text-sm text-slate-500 hover:underline">
+                Cancel
+              </button>
             </div>
           </div>
         </div>
@@ -507,7 +523,8 @@
             <span
               data-part="fallback"
               class="grid h-full w-full place-items-center rounded-full bg-indigo-100 text-sm font-semibold text-indigo-700"
-            >AL</span>
+              >AL</span
+            >
           </div>
 
           <!-- Broken src → the fallback shows -->
@@ -521,7 +538,8 @@
             <span
               data-part="fallback"
               class="grid h-full w-full place-items-center rounded-full bg-slate-200 text-sm font-semibold text-slate-600"
-            >GH</span>
+              >GH</span
+            >
           </div>
         </div>
       </section>
@@ -530,22 +548,47 @@
       <section class="space-y-4">
         <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Color Picker</h2>
 
-        <div data-controller="zag-color-picker" data-part="root" data-zag-color-picker-value-value="#6366f1" class="relative inline-block">
-          <button data-part="trigger" class="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm shadow-sm hover:bg-slate-50">
-            <span class="h-5 w-5 rounded border border-slate-300" style="background: var(--value, #6366f1)"></span>
+        <div
+          data-controller="zag-color-picker"
+          data-part="root"
+          data-zag-color-picker-value-value="#6366f1"
+          class="relative inline-block"
+        >
+          <button
+            data-part="trigger"
+            class="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm shadow-sm hover:bg-slate-50"
+          >
+            <span
+              class="h-5 w-5 rounded border border-slate-300"
+              style="background: var(--value, #6366f1)"
+            ></span>
             <span data-part="value-text"></span>
           </button>
           <div data-part="positioner">
-            <div data-part="content" hidden class="z-50 mt-1 w-56 space-y-3 rounded-lg border border-slate-200 bg-white p-3 shadow-lg">
+            <div
+              data-part="content"
+              hidden
+              class="z-50 mt-1 w-56 space-y-3 rounded-lg border border-slate-200 bg-white p-3 shadow-lg"
+            >
               <div data-part="area" class="relative h-40 w-full rounded">
                 <div data-part="area-background" class="h-full w-full rounded"></div>
-                <div data-part="area-thumb" class="absolute h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow"></div>
+                <div
+                  data-part="area-thumb"
+                  class="absolute h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow"
+                ></div>
               </div>
               <div data-part="channel-slider" data-channel="hue" class="relative h-3 rounded-full">
                 <div data-part="channel-slider-track" class="h-full w-full rounded-full"></div>
-                <div data-part="channel-slider-thumb" class="absolute h-3 w-3 -translate-x-1/2 rounded-full border-2 border-white shadow"></div>
+                <div
+                  data-part="channel-slider-thumb"
+                  class="absolute h-3 w-3 -translate-x-1/2 rounded-full border-2 border-white shadow"
+                ></div>
               </div>
-              <input data-part="channel-input" data-channel="hex" class="w-full rounded border border-slate-300 px-2 py-1 text-sm focus:outline-none" />
+              <input
+                data-part="channel-input"
+                data-channel="hex"
+                class="w-full rounded border border-slate-300 px-2 py-1 text-sm focus:outline-none"
+              />
             </div>
           </div>
           <input data-part="hidden-input" class="sr-only" />
@@ -558,28 +601,72 @@
 
         <div data-controller="zag-date-picker" data-part="root" class="relative inline-block">
           <div data-part="control" class="flex">
-            <input data-part="input" placeholder="YYYY-MM-DD" class="rounded-l-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-200" />
-            <button data-part="trigger" class="rounded-r-lg border border-l-0 border-slate-300 bg-white px-3 hover:bg-slate-50" aria-label="Open calendar">📅</button>
+            <input
+              data-part="input"
+              placeholder="YYYY-MM-DD"
+              class="rounded-l-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-200"
+            />
+            <button
+              data-part="trigger"
+              class="rounded-r-lg border border-l-0 border-slate-300 bg-white px-3 hover:bg-slate-50"
+              aria-label="Open calendar"
+            >
+              📅
+            </button>
           </div>
           <div data-part="positioner">
-            <div data-part="content" hidden class="z-50 mt-1 rounded-lg border border-slate-200 bg-white p-3 shadow-lg">
+            <div
+              data-part="content"
+              hidden
+              class="z-50 mt-1 rounded-lg border border-slate-200 bg-white p-3 shadow-lg"
+            >
               <div data-part="view-control" class="mb-2 flex items-center justify-between">
-                <button data-part="prev-trigger" class="rounded px-2 py-1 hover:bg-slate-100" aria-label="Previous month">‹</button>
-                <button data-part="view-trigger" class="rounded px-2 py-1 text-sm font-medium hover:bg-slate-100"><span data-part="range-text"></span></button>
-                <button data-part="next-trigger" class="rounded px-2 py-1 hover:bg-slate-100" aria-label="Next month">›</button>
+                <button
+                  data-part="prev-trigger"
+                  class="rounded px-2 py-1 hover:bg-slate-100"
+                  aria-label="Previous month"
+                >
+                  ‹
+                </button>
+                <button
+                  data-part="view-trigger"
+                  class="rounded px-2 py-1 text-sm font-medium hover:bg-slate-100"
+                >
+                  <span data-part="range-text"></span>
+                </button>
+                <button
+                  data-part="next-trigger"
+                  class="rounded px-2 py-1 hover:bg-slate-100"
+                  aria-label="Next month"
+                >
+                  ›
+                </button>
               </div>
               <div data-part="table">
-                <div data-part="table-head"><div data-zag-date-picker-target="weekdays" role="row" class="grid grid-cols-7 text-center"></div></div>
+                <div data-part="table-head">
+                  <div
+                    data-zag-date-picker-target="weekdays"
+                    role="row"
+                    class="grid grid-cols-7 text-center"
+                  ></div>
+                </div>
                 <div data-part="table-body" data-zag-date-picker-target="weeks" class="mt-1"></div>
               </div>
             </div>
           </div>
 
-          <template data-zag-date-picker-target="weekdayTemplate"><span role="columnheader" class="py-1 text-xs font-medium text-slate-400"></span></template>
-          <template data-zag-date-picker-target="dayRowTemplate"><div data-part="table-row" role="row" class="grid grid-cols-7"></div></template>
+          <template data-zag-date-picker-target="weekdayTemplate"
+            ><span role="columnheader" class="py-1 text-xs font-medium text-slate-400"></span
+          ></template>
+          <template data-zag-date-picker-target="dayRowTemplate"
+            ><div data-part="table-row" role="row" class="grid grid-cols-7"></div
+          ></template>
           <template data-zag-date-picker-target="dayCellTemplate">
             <div data-part="table-cell" class="p-0.5 text-center">
-              <button data-part="table-cell-trigger" class="h-9 w-9 rounded-full text-sm hover:bg-slate-100 data-[selected]:bg-indigo-600 data-[selected]:text-white data-[today]:font-bold data-[outside-range]:text-slate-300 data-[disabled]:opacity-30"></button>
+              <button
+                data-part="table-cell-trigger"
+                class="h-9 w-9 rounded-full text-sm hover:bg-slate-100 data-[selected]:bg-indigo-600 data-[today]:font-bold data-[outside-range]:text-slate-300 data-[selected]:text-white data-[disabled]:opacity-30"
+              ></button>
             </div>
           </template>
         </div>
@@ -591,17 +678,58 @@
 
         <div data-controller="zag-combobox" data-part="root" class="relative max-w-xs">
           <label data-part="label" class="mb-1 block text-sm font-medium">Search a fruit</label>
-          <div data-part="control" class="flex items-center rounded-lg border border-slate-300 bg-white focus-within:ring-2 focus-within:ring-indigo-200">
-            <input data-part="input" placeholder="Type to filter…" class="w-full rounded-l-lg px-3 py-2 text-sm focus:outline-none" />
+          <div
+            data-part="control"
+            class="flex items-center rounded-lg border border-slate-300 bg-white focus-within:ring-2 focus-within:ring-indigo-200"
+          >
+            <input
+              data-part="input"
+              placeholder="Type to filter…"
+              class="w-full rounded-l-lg px-3 py-2 text-sm focus:outline-none"
+            />
             <button data-part="trigger" class="px-2 text-slate-400" aria-label="Toggle">▾</button>
           </div>
           <div data-part="positioner">
-            <ul data-part="content" hidden class="z-50 max-h-60 w-[var(--reference-width)] overflow-auto rounded-lg border border-slate-200 bg-white p-1 shadow-lg focus:outline-none">
-              <li data-part="item" data-value="apple" class="cursor-pointer rounded-md px-3 py-2 text-sm data-[highlighted]:bg-indigo-500 data-[highlighted]:text-white"><span data-part="item-text">Apple</span></li>
-              <li data-part="item" data-value="banana" class="cursor-pointer rounded-md px-3 py-2 text-sm data-[highlighted]:bg-indigo-500 data-[highlighted]:text-white"><span data-part="item-text">Banana</span></li>
-              <li data-part="item" data-value="cherry" class="cursor-pointer rounded-md px-3 py-2 text-sm data-[highlighted]:bg-indigo-500 data-[highlighted]:text-white"><span data-part="item-text">Cherry</span></li>
-              <li data-part="item" data-value="grape" class="cursor-pointer rounded-md px-3 py-2 text-sm data-[highlighted]:bg-indigo-500 data-[highlighted]:text-white"><span data-part="item-text">Grape</span></li>
-              <li data-part="item" data-value="mango" class="cursor-pointer rounded-md px-3 py-2 text-sm data-[highlighted]:bg-indigo-500 data-[highlighted]:text-white"><span data-part="item-text">Mango</span></li>
+            <ul
+              data-part="content"
+              hidden
+              class="z-50 max-h-60 w-[var(--reference-width)] overflow-auto rounded-lg border border-slate-200 bg-white p-1 shadow-lg focus:outline-none"
+            >
+              <li
+                data-part="item"
+                data-value="apple"
+                class="cursor-pointer rounded-md px-3 py-2 text-sm data-[highlighted]:bg-indigo-500 data-[highlighted]:text-white"
+              >
+                <span data-part="item-text">Apple</span>
+              </li>
+              <li
+                data-part="item"
+                data-value="banana"
+                class="cursor-pointer rounded-md px-3 py-2 text-sm data-[highlighted]:bg-indigo-500 data-[highlighted]:text-white"
+              >
+                <span data-part="item-text">Banana</span>
+              </li>
+              <li
+                data-part="item"
+                data-value="cherry"
+                class="cursor-pointer rounded-md px-3 py-2 text-sm data-[highlighted]:bg-indigo-500 data-[highlighted]:text-white"
+              >
+                <span data-part="item-text">Cherry</span>
+              </li>
+              <li
+                data-part="item"
+                data-value="grape"
+                class="cursor-pointer rounded-md px-3 py-2 text-sm data-[highlighted]:bg-indigo-500 data-[highlighted]:text-white"
+              >
+                <span data-part="item-text">Grape</span>
+              </li>
+              <li
+                data-part="item"
+                data-value="mango"
+                class="cursor-pointer rounded-md px-3 py-2 text-sm data-[highlighted]:bg-indigo-500 data-[highlighted]:text-white"
+              >
+                <span data-part="item-text">Mango</span>
+              </li>
             </ul>
           </div>
         </div>
@@ -622,7 +750,11 @@
             class="flex w-full items-center justify-between rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm shadow-sm hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
           >
             <span data-part="value-text" class="text-slate-700">Pick a fruit</span>
-            <span data-part="indicator" class="text-slate-400 transition-transform data-[state=open]:rotate-180">▾</span>
+            <span
+              data-part="indicator"
+              class="text-slate-400 transition-transform data-[state=open]:rotate-180"
+              >▾</span
+            >
           </button>
           <div data-part="positioner">
             <ul
@@ -630,15 +762,27 @@
               hidden
               class="z-50 max-h-60 w-[var(--reference-width)] overflow-auto rounded-lg border border-slate-200 bg-white p-1 shadow-lg focus:outline-none"
             >
-              <li data-part="item" data-value="apple" class="flex cursor-pointer items-center justify-between rounded-md px-3 py-2 text-sm data-[highlighted]:bg-indigo-500 data-[highlighted]:text-white">
+              <li
+                data-part="item"
+                data-value="apple"
+                class="flex cursor-pointer items-center justify-between rounded-md px-3 py-2 text-sm data-[highlighted]:bg-indigo-500 data-[highlighted]:text-white"
+              >
                 <span data-part="item-text">Apple</span>
                 <span data-part="item-indicator" hidden>✓</span>
               </li>
-              <li data-part="item" data-value="banana" class="flex cursor-pointer items-center justify-between rounded-md px-3 py-2 text-sm data-[highlighted]:bg-indigo-500 data-[highlighted]:text-white">
+              <li
+                data-part="item"
+                data-value="banana"
+                class="flex cursor-pointer items-center justify-between rounded-md px-3 py-2 text-sm data-[highlighted]:bg-indigo-500 data-[highlighted]:text-white"
+              >
                 <span data-part="item-text">Banana</span>
                 <span data-part="item-indicator" hidden>✓</span>
               </li>
-              <li data-part="item" data-value="cherry" class="flex cursor-pointer items-center justify-between rounded-md px-3 py-2 text-sm data-[highlighted]:bg-indigo-500 data-[highlighted]:text-white">
+              <li
+                data-part="item"
+                data-value="cherry"
+                class="flex cursor-pointer items-center justify-between rounded-md px-3 py-2 text-sm data-[highlighted]:bg-indigo-500 data-[highlighted]:text-white"
+              >
                 <span data-part="item-text">Cherry</span>
                 <span data-part="item-indicator" hidden>✓</span>
               </li>
@@ -686,12 +830,17 @@
           class="space-y-1"
         >
           <label data-part="label" class="text-sm font-medium">Quantity</label>
-          <div data-part="control" class="inline-flex items-center overflow-hidden rounded-lg border border-slate-300">
+          <div
+            data-part="control"
+            class="inline-flex items-center overflow-hidden rounded-lg border border-slate-300"
+          >
             <button
               data-part="decrement-trigger"
               class="px-3 py-2 text-lg leading-none text-slate-600 hover:bg-slate-50"
               aria-label="Decrease"
-            >−</button>
+            >
+              −
+            </button>
             <input
               data-part="input"
               class="w-16 border-x border-slate-300 py-2 text-center focus:outline-none"
@@ -700,7 +849,9 @@
               data-part="increment-trigger"
               class="px-3 py-2 text-lg leading-none text-slate-600 hover:bg-slate-50"
               aria-label="Increase"
-            >+</button>
+            >
+              +
+            </button>
           </div>
         </div>
       </section>
@@ -720,7 +871,9 @@
           <button
             data-part="prev-trigger"
             class="rounded-md border border-slate-300 px-3 py-1.5 text-sm hover:bg-slate-50 disabled:opacity-40"
-          >Prev</button>
+          >
+            Prev
+          </button>
 
           <ul data-zag-pagination-target="list" class="flex items-center gap-1">
             <template data-zag-pagination-target="pageTemplate">
@@ -739,7 +892,9 @@
           <button
             data-part="next-trigger"
             class="rounded-md border border-slate-300 px-3 py-1.5 text-sm hover:bg-slate-50 disabled:opacity-40"
-          >Next</button>
+          >
+            Next
+          </button>
         </nav>
       </section>
 
@@ -755,10 +910,22 @@
         >
           <label data-part="label" class="text-sm font-medium">Verification code</label>
           <div data-part="control" class="flex gap-2">
-            <input data-part="input" class="h-12 w-10 rounded-lg border border-slate-300 text-center text-lg focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200" />
-            <input data-part="input" class="h-12 w-10 rounded-lg border border-slate-300 text-center text-lg focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200" />
-            <input data-part="input" class="h-12 w-10 rounded-lg border border-slate-300 text-center text-lg focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200" />
-            <input data-part="input" class="h-12 w-10 rounded-lg border border-slate-300 text-center text-lg focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200" />
+            <input
+              data-part="input"
+              class="h-12 w-10 rounded-lg border border-slate-300 text-center text-lg focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+            />
+            <input
+              data-part="input"
+              class="h-12 w-10 rounded-lg border border-slate-300 text-center text-lg focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+            />
+            <input
+              data-part="input"
+              class="h-12 w-10 rounded-lg border border-slate-300 text-center text-lg focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+            />
+            <input
+              data-part="input"
+              class="h-12 w-10 rounded-lg border border-slate-300 text-center text-lg focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+            />
           </div>
           <input data-part="hidden-input" class="sr-only" />
         </div>
@@ -787,7 +954,9 @@
                   data-part="close-trigger"
                   class="-mr-1 -mt-1 rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
                   aria-label="Close"
-                >✕</button>
+                >
+                  ✕
+                </button>
               </div>
               <p data-part="description" class="mt-1 text-sm text-slate-600">
                 Orders ship within 1–2 business days and arrive in about a week.
@@ -810,11 +979,31 @@
         >
           <span data-part="label" class="text-sm font-medium">Your rating</span>
           <div data-part="control" class="flex">
-            <span data-part="item" class="cursor-pointer text-2xl text-slate-300 data-[highlighted]:text-yellow-400">★</span>
-            <span data-part="item" class="cursor-pointer text-2xl text-slate-300 data-[highlighted]:text-yellow-400">★</span>
-            <span data-part="item" class="cursor-pointer text-2xl text-slate-300 data-[highlighted]:text-yellow-400">★</span>
-            <span data-part="item" class="cursor-pointer text-2xl text-slate-300 data-[highlighted]:text-yellow-400">★</span>
-            <span data-part="item" class="cursor-pointer text-2xl text-slate-300 data-[highlighted]:text-yellow-400">★</span>
+            <span
+              data-part="item"
+              class="cursor-pointer text-2xl text-slate-300 data-[highlighted]:text-yellow-400"
+              >★</span
+            >
+            <span
+              data-part="item"
+              class="cursor-pointer text-2xl text-slate-300 data-[highlighted]:text-yellow-400"
+              >★</span
+            >
+            <span
+              data-part="item"
+              class="cursor-pointer text-2xl text-slate-300 data-[highlighted]:text-yellow-400"
+              >★</span
+            >
+            <span
+              data-part="item"
+              class="cursor-pointer text-2xl text-slate-300 data-[highlighted]:text-yellow-400"
+              >★</span
+            >
+            <span
+              data-part="item"
+              class="cursor-pointer text-2xl text-slate-300 data-[highlighted]:text-yellow-400"
+              >★</span
+            >
           </div>
           <input data-part="hidden-input" class="sr-only" />
         </div>
@@ -832,17 +1021,33 @@
           class="max-w-sm space-y-1"
         >
           <label data-part="label" class="text-sm font-medium">Labels</label>
-          <div data-part="control" class="flex flex-wrap items-center gap-1.5 rounded-lg border border-slate-300 p-2 focus-within:ring-2 focus-within:ring-indigo-200">
+          <div
+            data-part="control"
+            class="flex flex-wrap items-center gap-1.5 rounded-lg border border-slate-300 p-2 focus-within:ring-2 focus-within:ring-indigo-200"
+          >
             <template data-zag-tags-input-target="itemTemplate">
-              <span data-part="item" class="inline-flex items-center gap-1 rounded bg-indigo-100 px-2 py-0.5 text-sm text-indigo-800">
+              <span
+                data-part="item"
+                class="inline-flex items-center gap-1 rounded bg-indigo-100 px-2 py-0.5 text-sm text-indigo-800"
+              >
                 <div data-part="item-preview" class="inline-flex items-center gap-1">
                   <span data-part="item-text"></span>
-                  <button data-part="item-delete-trigger" class="text-indigo-400 hover:text-indigo-700" aria-label="Remove">×</button>
+                  <button
+                    data-part="item-delete-trigger"
+                    class="text-indigo-400 hover:text-indigo-700"
+                    aria-label="Remove"
+                  >
+                    ×
+                  </button>
                 </div>
                 <input data-part="item-input" class="w-20 bg-transparent focus:outline-none" />
               </span>
             </template>
-            <input data-part="input" placeholder="Add tag…" class="flex-1 bg-transparent text-sm focus:outline-none" />
+            <input
+              data-part="input"
+              placeholder="Add tag…"
+              class="flex-1 bg-transparent text-sm focus:outline-none"
+            />
           </div>
           <input data-part="hidden-input" class="sr-only" />
         </div>
@@ -852,21 +1057,61 @@
       <section class="space-y-4">
         <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Carousel</h2>
 
-        <div data-controller="zag-carousel" data-part="root" data-zag-carousel-loop-value="true" class="max-w-md space-y-3">
+        <div
+          data-controller="zag-carousel"
+          data-part="root"
+          data-zag-carousel-loop-value="true"
+          class="max-w-md space-y-3"
+        >
           <div class="relative">
             <div data-part="item-group" class="flex overflow-hidden rounded-lg">
-              <div data-part="item" class="grid h-40 min-w-full place-items-center bg-indigo-500 text-2xl font-bold text-white">Slide 1</div>
-              <div data-part="item" class="grid h-40 min-w-full place-items-center bg-emerald-500 text-2xl font-bold text-white">Slide 2</div>
-              <div data-part="item" class="grid h-40 min-w-full place-items-center bg-amber-500 text-2xl font-bold text-white">Slide 3</div>
+              <div
+                data-part="item"
+                class="grid h-40 min-w-full place-items-center bg-indigo-500 text-2xl font-bold text-white"
+              >
+                Slide 1
+              </div>
+              <div
+                data-part="item"
+                class="grid h-40 min-w-full place-items-center bg-emerald-500 text-2xl font-bold text-white"
+              >
+                Slide 2
+              </div>
+              <div
+                data-part="item"
+                class="grid h-40 min-w-full place-items-center bg-amber-500 text-2xl font-bold text-white"
+              >
+                Slide 3
+              </div>
             </div>
-            <div data-part="control" class="pointer-events-none absolute inset-0 flex items-center justify-between px-2">
-              <button data-part="prev-trigger" class="pointer-events-auto grid h-8 w-8 place-items-center rounded-full bg-white/80 shadow hover:bg-white">‹</button>
-              <button data-part="next-trigger" class="pointer-events-auto grid h-8 w-8 place-items-center rounded-full bg-white/80 shadow hover:bg-white">›</button>
+            <div
+              data-part="control"
+              class="pointer-events-none absolute inset-0 flex items-center justify-between px-2"
+            >
+              <button
+                data-part="prev-trigger"
+                class="pointer-events-auto grid h-8 w-8 place-items-center rounded-full bg-white/80 shadow hover:bg-white"
+              >
+                ‹
+              </button>
+              <button
+                data-part="next-trigger"
+                class="pointer-events-auto grid h-8 w-8 place-items-center rounded-full bg-white/80 shadow hover:bg-white"
+              >
+                ›
+              </button>
             </div>
           </div>
-          <div data-part="indicator-group" data-zag-carousel-target="indicators" class="flex justify-center gap-2"></div>
+          <div
+            data-part="indicator-group"
+            data-zag-carousel-target="indicators"
+            class="flex justify-center gap-2"
+          ></div>
           <template data-zag-carousel-target="indicatorTemplate">
-            <button data-part="indicator" class="h-2 w-2 rounded-full bg-slate-300 data-[current]:bg-indigo-600"></button>
+            <button
+              data-part="indicator"
+              class="h-2 w-2 rounded-full bg-slate-300 data-[current]:bg-indigo-600"
+            ></button>
           </template>
         </div>
       </section>
@@ -875,20 +1120,50 @@
       <section class="space-y-4">
         <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Time Picker</h2>
 
-        <div data-controller="zag-time-picker" data-part="root" data-zag-time-picker-value-value="09:30" class="relative inline-block">
+        <div
+          data-controller="zag-time-picker"
+          data-part="root"
+          data-zag-time-picker-value-value="09:30"
+          class="relative inline-block"
+        >
           <div data-part="control" class="flex">
-            <input data-part="input" placeholder="HH:MM" class="rounded-l-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-200" />
-            <button data-part="trigger" class="rounded-r-lg border border-l-0 border-slate-300 bg-white px-3 hover:bg-slate-50" aria-label="Open time picker">🕐</button>
+            <input
+              data-part="input"
+              placeholder="HH:MM"
+              class="rounded-l-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-200"
+            />
+            <button
+              data-part="trigger"
+              class="rounded-r-lg border border-l-0 border-slate-300 bg-white px-3 hover:bg-slate-50"
+              aria-label="Open time picker"
+            >
+              🕐
+            </button>
           </div>
           <div data-part="positioner">
-            <div data-part="content" hidden class="z-50 mt-1 flex h-48 gap-1 overflow-hidden rounded-lg border border-slate-200 bg-white p-1 shadow-lg">
-              <div data-part="column" data-unit="hour" class="flex flex-col gap-0.5 overflow-y-auto"></div>
-              <div data-part="column" data-unit="minute" class="flex flex-col gap-0.5 overflow-y-auto"></div>
+            <div
+              data-part="content"
+              hidden
+              class="z-50 mt-1 flex h-48 gap-1 overflow-hidden rounded-lg border border-slate-200 bg-white p-1 shadow-lg"
+            >
+              <div
+                data-part="column"
+                data-unit="hour"
+                class="flex flex-col gap-0.5 overflow-y-auto"
+              ></div>
+              <div
+                data-part="column"
+                data-unit="minute"
+                class="flex flex-col gap-0.5 overflow-y-auto"
+              ></div>
               <div data-part="column" data-unit="period" class="flex flex-col gap-0.5"></div>
             </div>
           </div>
           <template data-zag-time-picker-target="cellTemplate">
-            <button data-part="cell" class="rounded px-3 py-1 text-sm hover:bg-slate-100 data-[state=checked]:bg-indigo-600 data-[state=checked]:text-white"></button>
+            <button
+              data-part="cell"
+              class="rounded px-3 py-1 text-sm hover:bg-slate-100 data-[state=checked]:bg-indigo-600 data-[state=checked]:text-white"
+            ></button>
           </template>
         </div>
       </section>
@@ -897,16 +1172,40 @@
       <section class="space-y-4">
         <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Timer</h2>
 
-        <div data-controller="zag-timer" data-part="root" data-zag-timer-start-ms-value="90000" data-zag-timer-countdown-value="true" class="space-y-3">
+        <div
+          data-controller="zag-timer"
+          data-part="root"
+          data-zag-timer-start-ms-value="90000"
+          data-zag-timer-countdown-value="true"
+          class="space-y-3"
+        >
           <div data-part="area" class="flex items-center gap-1 font-mono text-3xl tabular-nums">
             <div data-part="item" data-type="minutes"><span data-part="item-value"></span></div>
             <span data-part="separator">:</span>
             <div data-part="item" data-type="seconds"><span data-part="item-value"></span></div>
           </div>
           <div data-part="control" class="flex gap-2">
-            <button data-part="action-trigger" data-action="start" class="rounded-lg bg-indigo-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-indigo-700">Start</button>
-            <button data-part="action-trigger" data-action="pause" class="rounded-lg border border-slate-300 px-3 py-1.5 text-sm hover:bg-slate-50">Pause</button>
-            <button data-part="action-trigger" data-action="reset" class="rounded-lg border border-slate-300 px-3 py-1.5 text-sm hover:bg-slate-50">Reset</button>
+            <button
+              data-part="action-trigger"
+              data-action="start"
+              class="rounded-lg bg-indigo-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-indigo-700"
+            >
+              Start
+            </button>
+            <button
+              data-part="action-trigger"
+              data-action="pause"
+              class="rounded-lg border border-slate-300 px-3 py-1.5 text-sm hover:bg-slate-50"
+            >
+              Pause
+            </button>
+            <button
+              data-part="action-trigger"
+              data-action="reset"
+              class="rounded-lg border border-slate-300 px-3 py-1.5 text-sm hover:bg-slate-50"
+            >
+              Reset
+            </button>
           </div>
         </div>
       </section>
@@ -916,8 +1215,18 @@
         <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Toast</h2>
 
         <div class="flex gap-2">
-          <button id="toast-success" class="rounded-lg bg-green-600 px-4 py-2 text-sm font-medium text-white hover:bg-green-700">Show success</button>
-          <button id="toast-error" class="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700">Show error</button>
+          <button
+            id="toast-success"
+            class="rounded-lg bg-green-600 px-4 py-2 text-sm font-medium text-white hover:bg-green-700"
+          >
+            Show success
+          </button>
+          <button
+            id="toast-error"
+            class="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700"
+          >
+            Show error
+          </button>
         </div>
 
         <div
@@ -928,13 +1237,22 @@
           <template data-zag-toast-target="toastTemplate">
             <div
               data-part="root"
-              class="pointer-events-auto flex items-start justify-between gap-3 rounded-lg border border-slate-200 bg-white p-4 shadow-lg transition data-[state=closed]:translate-x-4 data-[state=closed]:opacity-0 data-[type=success]:border-green-200 data-[type=error]:border-red-200"
+              class="pointer-events-auto flex items-start justify-between gap-3 rounded-lg border border-slate-200 bg-white p-4 shadow-lg transition data-[state=closed]:translate-x-4 data-[type=error]:border-red-200 data-[type=success]:border-green-200 data-[state=closed]:opacity-0"
             >
               <div>
-                <p data-part="title" class="text-sm font-semibold data-[type=error]:text-red-700"></p>
+                <p
+                  data-part="title"
+                  class="text-sm font-semibold data-[type=error]:text-red-700"
+                ></p>
                 <p data-part="description" class="text-sm text-slate-600"></p>
               </div>
-              <button data-part="close-trigger" class="text-slate-400 hover:text-slate-600" aria-label="Dismiss">×</button>
+              <button
+                data-part="close-trigger"
+                class="text-slate-400 hover:text-slate-600"
+                aria-label="Dismiss"
+              >
+                ×
+              </button>
             </div>
           </template>
         </div>
@@ -945,14 +1263,32 @@
         <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Signature Pad</h2>
 
         <div data-controller="zag-signature-pad" data-part="root" class="max-w-md space-y-2">
-          <div data-part="control" class="relative h-40 touch-none rounded-lg border border-slate-300 bg-white">
+          <div
+            data-part="control"
+            class="relative h-40 touch-none rounded-lg border border-slate-300 bg-white"
+          >
             <svg data-part="segment" class="h-full w-full text-slate-900"></svg>
-            <div data-part="guide" class="pointer-events-none absolute inset-x-4 bottom-8 border-b border-dashed border-slate-300"></div>
+            <div
+              data-part="guide"
+              class="pointer-events-none absolute inset-x-4 bottom-8 border-b border-dashed border-slate-300"
+            ></div>
           </div>
-          <button data-part="clear-trigger" class="rounded-lg border border-slate-300 px-3 py-1.5 text-sm hover:bg-slate-50">Clear</button>
+          <button
+            data-part="clear-trigger"
+            class="rounded-lg border border-slate-300 px-3 py-1.5 text-sm hover:bg-slate-50"
+          >
+            Clear
+          </button>
           <input data-part="hidden-input" class="sr-only" />
           <template data-zag-signature-pad-target="pathTemplate">
-            <path data-part="segment-path" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path
+              data-part="segment-path"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
           </template>
         </div>
       </section>
@@ -961,15 +1297,26 @@
       <section class="space-y-4">
         <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Angle Slider</h2>
 
-        <div data-controller="zag-angle-slider" data-part="root" data-zag-angle-slider-value-value="45" class="flex items-center gap-4">
+        <div
+          data-controller="zag-angle-slider"
+          data-part="root"
+          data-zag-angle-slider-value-value="45"
+          class="flex items-center gap-4"
+        >
           <!--
             Zag rotates the thumb by `--angle`; it's up to your CSS to make that
             rotation orbit the dial. Park the thumb at 12 o'clock and pull its
             transform origin down to the centre of the control (46px = half the
             96px control, minus its 2px border).
           -->
-          <div data-part="control" class="relative h-24 w-24 rounded-full border-2 border-slate-200 bg-white">
-            <div data-part="thumb" class="absolute left-1/2 top-0 -ml-2 h-4 w-4 origin-[50%_46px] rounded-full border-2 border-white bg-indigo-600 shadow"></div>
+          <div
+            data-part="control"
+            class="relative h-24 w-24 rounded-full border-2 border-slate-200 bg-white"
+          >
+            <div
+              data-part="thumb"
+              class="absolute left-1/2 top-0 -ml-2 h-4 w-4 origin-[50%_46px] rounded-full border-2 border-white bg-indigo-600 shadow"
+            ></div>
           </div>
           <span data-part="value-text" class="text-sm font-medium tabular-nums"></span>
           <input data-part="hidden-input" class="sr-only" />
@@ -980,8 +1327,15 @@
       <section class="space-y-4">
         <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">QR Code</h2>
 
-        <div data-controller="zag-qr-code" data-part="root" data-zag-qr-code-value-value="https://github.com/mateomurphy/stimulus-zag" class="h-32 w-32 rounded-lg border border-slate-200 bg-white p-2">
-          <svg data-part="frame" class="h-full w-full"><path data-part="pattern" fill="currentColor" /></svg>
+        <div
+          data-controller="zag-qr-code"
+          data-part="root"
+          data-zag-qr-code-value-value="https://github.com/mateomurphy/stimulus-zag"
+          class="h-32 w-32 rounded-lg border border-slate-200 bg-white p-2"
+        >
+          <svg data-part="frame" class="h-full w-full">
+            <path data-part="pattern" fill="currentColor" />
+          </svg>
         </div>
       </section>
 
@@ -989,19 +1343,38 @@
       <section class="space-y-4">
         <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">File Upload</h2>
 
-        <div data-controller="zag-file-upload" data-part="root" data-zag-file-upload-max-files-value="5" class="max-w-md space-y-3">
-          <div data-part="dropzone" class="cursor-pointer rounded-lg border-2 border-dashed border-slate-300 p-6 text-center text-sm text-slate-500 hover:border-indigo-400 data-[dragging]:border-indigo-500 data-[dragging]:bg-indigo-50">
+        <div
+          data-controller="zag-file-upload"
+          data-part="root"
+          data-zag-file-upload-max-files-value="5"
+          class="max-w-md space-y-3"
+        >
+          <div
+            data-part="dropzone"
+            class="cursor-pointer rounded-lg border-2 border-dashed border-slate-300 p-6 text-center text-sm text-slate-500 hover:border-indigo-400 data-[dragging]:border-indigo-500 data-[dragging]:bg-indigo-50"
+          >
             Drag files here, or
-            <button data-part="trigger" class="font-medium text-indigo-600 hover:underline">browse</button>
+            <button data-part="trigger" class="font-medium text-indigo-600 hover:underline">
+              browse
+            </button>
           </div>
           <input data-part="hidden-input" class="sr-only" />
           <ul data-part="item-group" class="space-y-1"></ul>
           <template data-zag-file-upload-target="itemTemplate">
-            <li data-part="item" class="flex items-center justify-between rounded border border-slate-200 px-3 py-2 text-sm">
+            <li
+              data-part="item"
+              class="flex items-center justify-between rounded border border-slate-200 px-3 py-2 text-sm"
+            >
               <span data-part="item-name" class="font-medium"></span>
               <span class="flex items-center gap-2">
                 <span data-part="item-size-text" class="text-xs text-slate-400"></span>
-                <button data-part="item-delete-trigger" class="text-slate-400 hover:text-red-600" aria-label="Remove">×</button>
+                <button
+                  data-part="item-delete-trigger"
+                  class="text-slate-400 hover:text-red-600"
+                  aria-label="Remove"
+                >
+                  ×
+                </button>
               </span>
             </li>
           </template>
@@ -1012,10 +1385,31 @@
       <section class="space-y-4">
         <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Splitter</h2>
 
-        <div data-controller="zag-splitter" data-part="root" data-zag-splitter-size-value="[40,60]" class="flex h-40 overflow-hidden rounded-lg border border-slate-200">
-          <div data-part="panel" data-panel-id="a" class="grid place-items-center bg-slate-50 text-sm text-slate-600">Sidebar</div>
-          <div data-part="resize-trigger" data-id="a:b" class="w-1.5 cursor-col-resize bg-slate-200 hover:bg-indigo-400 data-[focus]:bg-indigo-500"></div>
-          <div data-part="panel" data-panel-id="b" class="grid place-items-center bg-white text-sm text-slate-600">Content</div>
+        <div
+          data-controller="zag-splitter"
+          data-part="root"
+          data-zag-splitter-size-value="[40,60]"
+          class="flex h-40 overflow-hidden rounded-lg border border-slate-200"
+        >
+          <div
+            data-part="panel"
+            data-panel-id="a"
+            class="grid place-items-center bg-slate-50 text-sm text-slate-600"
+          >
+            Sidebar
+          </div>
+          <div
+            data-part="resize-trigger"
+            data-id="a:b"
+            class="w-1.5 cursor-col-resize bg-slate-200 hover:bg-indigo-400 data-[focus]:bg-indigo-500"
+          ></div>
+          <div
+            data-part="panel"
+            data-panel-id="b"
+            class="grid place-items-center bg-white text-sm text-slate-600"
+          >
+            Content
+          </div>
         </div>
       </section>
 
@@ -1023,7 +1417,12 @@
       <section class="space-y-4">
         <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Tour</h2>
 
-        <button id="start-tour" class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700">Start the tour</button>
+        <button
+          id="start-tour"
+          class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700"
+        >
+          Start the tour
+        </button>
 
         <div
           data-controller="zag-tour"
@@ -1031,13 +1430,29 @@
         >
           <div data-part="backdrop" hidden class="fixed inset-0 z-40 bg-slate-900/40"></div>
           <div data-part="positioner" class="z-50 [--tour-z-index:50]">
-            <div data-part="content" hidden class="w-64 space-y-2 rounded-lg bg-white p-4 shadow-xl">
+            <div
+              data-part="content"
+              hidden
+              class="w-64 space-y-2 rounded-lg bg-white p-4 shadow-xl"
+            >
               <p data-part="title" class="text-sm font-semibold"></p>
               <p data-part="description" class="text-sm text-slate-600"></p>
               <p data-part="progress-text" class="text-xs text-slate-400"></p>
               <div class="flex justify-end gap-2 pt-1">
-                <button data-part="action-trigger" data-action="prev" class="rounded border border-slate-300 px-2 py-1 text-xs">Back</button>
-                <button data-part="action-trigger" data-action="next" class="rounded bg-indigo-600 px-2 py-1 text-xs text-white">Next</button>
+                <button
+                  data-part="action-trigger"
+                  data-action="prev"
+                  class="rounded border border-slate-300 px-2 py-1 text-xs"
+                >
+                  Back
+                </button>
+                <button
+                  data-part="action-trigger"
+                  data-action="next"
+                  class="rounded bg-indigo-600 px-2 py-1 text-xs text-white"
+                >
+                  Next
+                </button>
               </div>
             </div>
           </div>
@@ -1048,19 +1463,49 @@
       <section class="space-y-4">
         <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Tree View</h2>
 
-        <div data-controller="zag-tree-view" data-part="root" data-zag-tree-view-expanded-value='["src"]' class="max-w-xs rounded-lg border border-slate-200 bg-white p-2 text-sm">
+        <div
+          data-controller="zag-tree-view"
+          data-part="root"
+          data-zag-tree-view-expanded-value='["src"]'
+          class="max-w-xs rounded-lg border border-slate-200 bg-white p-2 text-sm"
+        >
           <div data-part="tree" class="space-y-0.5">
             <div data-part="branch" data-value="src">
-              <div data-part="branch-control" class="flex cursor-pointer items-center gap-1 rounded px-2 py-1 hover:bg-slate-100">
-                <span data-part="branch-indicator" class="text-slate-400 transition-transform data-[state=open]:rotate-90">▸</span>
+              <div
+                data-part="branch-control"
+                class="flex cursor-pointer items-center gap-1 rounded px-2 py-1 hover:bg-slate-100"
+              >
+                <span
+                  data-part="branch-indicator"
+                  class="text-slate-400 transition-transform data-[state=open]:rotate-90"
+                  >▸</span
+                >
                 <span data-part="branch-text">src</span>
               </div>
               <div data-part="branch-content" class="ml-4 space-y-0.5 data-[state=closed]:hidden">
-                <div data-part="item" data-value="index" class="cursor-pointer rounded px-2 py-1 hover:bg-slate-100 data-[selected]:bg-indigo-100 data-[selected]:text-indigo-700"><span data-part="item-text">index.ts</span></div>
-                <div data-part="item" data-value="app" class="cursor-pointer rounded px-2 py-1 hover:bg-slate-100 data-[selected]:bg-indigo-100 data-[selected]:text-indigo-700"><span data-part="item-text">app.ts</span></div>
+                <div
+                  data-part="item"
+                  data-value="index"
+                  class="cursor-pointer rounded px-2 py-1 hover:bg-slate-100 data-[selected]:bg-indigo-100 data-[selected]:text-indigo-700"
+                >
+                  <span data-part="item-text">index.ts</span>
+                </div>
+                <div
+                  data-part="item"
+                  data-value="app"
+                  class="cursor-pointer rounded px-2 py-1 hover:bg-slate-100 data-[selected]:bg-indigo-100 data-[selected]:text-indigo-700"
+                >
+                  <span data-part="item-text">app.ts</span>
+                </div>
               </div>
             </div>
-            <div data-part="item" data-value="readme" class="cursor-pointer rounded px-2 py-1 hover:bg-slate-100 data-[selected]:bg-indigo-100 data-[selected]:text-indigo-700"><span data-part="item-text">README.md</span></div>
+            <div
+              data-part="item"
+              data-value="readme"
+              class="cursor-pointer rounded px-2 py-1 hover:bg-slate-100 data-[selected]:bg-indigo-100 data-[selected]:text-indigo-700"
+            >
+              <span data-part="item-text">README.md</span>
+            </div>
           </div>
         </div>
       </section>
@@ -1079,17 +1524,23 @@
             data-part="item"
             data-value="bold"
             class="rounded px-3 py-1.5 text-sm font-bold text-slate-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 data-[state=on]:bg-indigo-100 data-[state=on]:text-indigo-700"
-          >B</button>
+          >
+            B
+          </button>
           <button
             data-part="item"
             data-value="italic"
             class="rounded px-3 py-1.5 text-sm italic text-slate-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 data-[state=on]:bg-indigo-100 data-[state=on]:text-indigo-700"
-          >I</button>
+          >
+            I
+          </button>
           <button
             data-part="item"
             data-value="underline"
-            class="rounded px-3 py-1.5 text-sm underline text-slate-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 data-[state=on]:bg-indigo-100 data-[state=on]:text-indigo-700"
-          >U</button>
+            class="rounded px-3 py-1.5 text-sm text-slate-600 underline focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 data-[state=on]:bg-indigo-100 data-[state=on]:text-indigo-700"
+          >
+            U
+          </button>
         </div>
       </section>
 
@@ -1097,12 +1548,23 @@
       <section class="space-y-4">
         <h2 class="text-sm font-medium uppercase tracking-wide text-slate-500">Hover Card</h2>
 
-        <span data-controller="zag-hover-card" data-zag-hover-card-open-delay-value="200" class="relative inline-block">
+        <span
+          data-controller="zag-hover-card"
+          data-zag-hover-card-open-delay-value="200"
+          class="relative inline-block"
+        >
           <a data-part="trigger" href="#" class="font-medium text-indigo-600 underline">@ada</a>
           <div data-part="positioner">
-            <div data-part="content" hidden class="z-50 w-64 rounded-lg border border-slate-200 bg-white p-4 shadow-lg">
+            <div
+              data-part="content"
+              hidden
+              class="z-50 w-64 rounded-lg border border-slate-200 bg-white p-4 shadow-lg"
+            >
               <div class="flex items-center gap-3">
-                <span class="grid h-10 w-10 place-items-center rounded-full bg-indigo-100 font-semibold text-indigo-700">AL</span>
+                <span
+                  class="grid h-10 w-10 place-items-center rounded-full bg-indigo-100 font-semibold text-indigo-700"
+                  >AL</span
+                >
                 <div>
                   <p class="text-sm font-semibold">Ada Lovelace</p>
                   <p class="text-xs text-slate-500">First programmer</p>

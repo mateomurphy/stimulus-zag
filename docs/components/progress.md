@@ -14,13 +14,13 @@ app as work completes.
 
 ## Values
 
-| Attribute                                    | Type    | Default        | Description                          |
-| -------------------------------------------- | ------- | -------------- | ------------------------------------ |
-| `data-zag-progress-value-value`           | Number  | `0`            | Current value (controlled).          |
-| `data-zag-progress-min-value`             | Number  | `0`            | Minimum value.                       |
-| `data-zag-progress-max-value`             | Number  | `100`          | Maximum value.                       |
-| `data-zag-progress-orientation-value`     | String  | `"horizontal"` | `"horizontal"` or `"vertical"`.      |
-| `data-zag-progress-indeterminate-value`   | Boolean | `false`        | Show the indeterminate state.        |
+| Attribute                               | Type    | Default        | Description                     |
+| --------------------------------------- | ------- | -------------- | ------------------------------- |
+| `data-zag-progress-value-value`         | Number  | `0`            | Current value (controlled).     |
+| `data-zag-progress-min-value`           | Number  | `0`            | Minimum value.                  |
+| `data-zag-progress-max-value`           | Number  | `100`          | Maximum value.                  |
+| `data-zag-progress-orientation-value`   | String  | `"horizontal"` | `"horizontal"` or `"vertical"`. |
+| `data-zag-progress-indeterminate-value` | Boolean | `false`        | Show the indeterminate state.   |
 
 ## Programmatic control
 

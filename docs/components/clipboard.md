@@ -12,10 +12,10 @@ A "copy to clipboard" control with a copied indicator.
 
 ## Values
 
-| Attribute                             | Type   | Default | Description                            |
-| ------------------------------------- | ------ | ------- | -------------------------------------- |
-| `data-zag-clipboard-value-value`   | String | `""`    | The text to copy.                      |
-| `data-zag-clipboard-timeout-value` | Number | `3000`  | How long the copied state lasts (ms).  |
+| Attribute                          | Type   | Default | Description                           |
+| ---------------------------------- | ------ | ------- | ------------------------------------- |
+| `data-zag-clipboard-value-value`   | String | `""`    | The text to copy.                     |
+| `data-zag-clipboard-timeout-value` | Number | `3000`  | How long the copied state lasts (ms). |
 
 ## Events
 

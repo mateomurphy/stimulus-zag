@@ -1,0 +1,10 @@
+# Build output & vendored artifacts
+dist
+app/assets/javascripts/stimulus-zag.js
+docs/.vitepress/dist
+docs/.vitepress/cache
+
+# Dependencies & lockfiles
+node_modules
+package-lock.json
+Gemfile.lock

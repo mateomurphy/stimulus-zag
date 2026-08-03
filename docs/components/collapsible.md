@@ -13,10 +13,10 @@ more" sections, etc.).
 
 ## Values
 
-| Attribute                                | Type    | Default | Description        |
-| ---------------------------------------- | ------- | ------- | ------------------ |
-| `data-zag-collapsible-open-value`     | Boolean | `false` | Open by default.   |
-| `data-zag-collapsible-disabled-value` | Boolean | `false` | Disable toggling.  |
+| Attribute                             | Type    | Default | Description       |
+| ------------------------------------- | ------- | ------- | ----------------- |
+| `data-zag-collapsible-open-value`     | Boolean | `false` | Open by default.  |
+| `data-zag-collapsible-disabled-value` | Boolean | `false` | Disable toggling. |
 
 ## Events
 

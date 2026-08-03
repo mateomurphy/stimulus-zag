@@ -84,7 +84,10 @@ export class ComboboxController extends ZagController<ComboboxApi> {
   protected connectApi = combobox.connect
 
   private filterText = ""
-  private collectionCache?: { key: string; collection: ReturnType<typeof combobox.collection<Option>> }
+  private collectionCache?: {
+    key: string
+    collection: ReturnType<typeof combobox.collection<Option>>
+  }
 
   protected get machineProps() {
     return {
@@ -192,7 +195,7 @@ export class ComboboxController extends ZagController<ComboboxApi> {
 function option(element: HTMLElement): Option {
   const item = element.matches('[data-part="item"]')
     ? element
-    : element.closest<HTMLElement>('[data-part="item"]') ?? element
+    : (element.closest<HTMLElement>('[data-part="item"]') ?? element)
   const text = item.querySelector('[data-part="item-text"]')?.textContent ?? item.textContent
   return {
     value: item.dataset.value ?? "",

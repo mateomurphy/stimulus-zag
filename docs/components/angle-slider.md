@@ -20,14 +20,14 @@ instead of orbiting the dial.
 
 ## Values
 
-| Attribute                                | Type    | Default | Description                 |
-| ---------------------------------------- | ------- | ------- | --------------------------- |
-| `data-zag-angle-slider-value-value`   | Number  | `0`     | Initial angle (degrees).    |
-| `data-zag-angle-slider-step-value`    | Number  | `1`     | Step increment.             |
-| `data-zag-angle-slider-name-value`    | String  | `""`    | `name` for form submission. |
-| `data-zag-angle-slider-disabled-value`| Boolean | `false` | Disable the dial.           |
-| `data-zag-angle-slider-read-only-value`| Boolean| `false` | Read-only.                  |
-| `data-zag-angle-slider-invalid-value` | Boolean | `false` | Mark invalid.               |
+| Attribute                               | Type    | Default | Description                 |
+| --------------------------------------- | ------- | ------- | --------------------------- |
+| `data-zag-angle-slider-value-value`     | Number  | `0`     | Initial angle (degrees).    |
+| `data-zag-angle-slider-step-value`      | Number  | `1`     | Step increment.             |
+| `data-zag-angle-slider-name-value`      | String  | `""`    | `name` for form submission. |
+| `data-zag-angle-slider-disabled-value`  | Boolean | `false` | Disable the dial.           |
+| `data-zag-angle-slider-read-only-value` | Boolean | `false` | Read-only.                  |
+| `data-zag-angle-slider-invalid-value`   | Boolean | `false` | Mark invalid.               |
 
 ## Events
 

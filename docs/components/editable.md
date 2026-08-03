@@ -14,18 +14,18 @@ submit/cancel.
 
 ## Values
 
-| Attribute                                     | Type    | Default   | Description                                   |
-| --------------------------------------------- | ------- | --------- | --------------------------------------------- |
-| `data-zag-editable-value-value`            | String  | `""`      | Initial value.                                |
-| `data-zag-editable-placeholder-value`      | String  | `""`      | Placeholder when empty.                       |
-| `data-zag-editable-activation-mode-value`  | String  | `"click"` | `"focus"`, `"dblclick"`, `"click"`, `"none"`. |
-| `data-zag-editable-submit-mode-value`      | String  | `"both"`  | `"enter"`, `"blur"`, `"both"`, `"none"`.      |
-| `data-zag-editable-select-on-focus-value`  | Boolean | `true`    | Select text when editing starts.              |
-| `data-zag-editable-max-length-value`       | Number  | `0`       | Max characters (0 = unlimited).               |
-| `data-zag-editable-name-value`             | String  | `""`      | `name` for form submission.                   |
-| `data-zag-editable-disabled-value`         | Boolean | `false`   | Disable editing.                              |
-| `data-zag-editable-read-only-value`        | Boolean | `false`   | Read-only.                                    |
-| `data-zag-editable-required-value`         | Boolean | `false`   | Mark required.                                |
+| Attribute                                 | Type    | Default   | Description                                   |
+| ----------------------------------------- | ------- | --------- | --------------------------------------------- |
+| `data-zag-editable-value-value`           | String  | `""`      | Initial value.                                |
+| `data-zag-editable-placeholder-value`     | String  | `""`      | Placeholder when empty.                       |
+| `data-zag-editable-activation-mode-value` | String  | `"click"` | `"focus"`, `"dblclick"`, `"click"`, `"none"`. |
+| `data-zag-editable-submit-mode-value`     | String  | `"both"`  | `"enter"`, `"blur"`, `"both"`, `"none"`.      |
+| `data-zag-editable-select-on-focus-value` | Boolean | `true`    | Select text when editing starts.              |
+| `data-zag-editable-max-length-value`      | Number  | `0`       | Max characters (0 = unlimited).               |
+| `data-zag-editable-name-value`            | String  | `""`      | `name` for form submission.                   |
+| `data-zag-editable-disabled-value`        | Boolean | `false`   | Disable editing.                              |
+| `data-zag-editable-read-only-value`       | Boolean | `false`   | Read-only.                                    |
+| `data-zag-editable-required-value`        | Boolean | `false`   | Mark required.                                |
 
 ## Events
 

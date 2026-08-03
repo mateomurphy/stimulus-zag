@@ -12,7 +12,7 @@ package:
 npm install stimulus-zag @hotwired/stimulus
 ```
 
-You *can* register everything with `registerStimulusZag(application)`, but that
+You _can_ register everything with `registerStimulusZag(application)`, but that
 pulls in all 37 components. Since you're bundling, register only what you use —
 the package is side-effect-free, so a bundler drops the rest. Use the `register`
 helper, which reads each controller's built-in identifier so you don't repeat
@@ -29,11 +29,11 @@ register(application, MenuController, DialogController)
 The difference is large. Bundled with esbuild (`@hotwired/stimulus` external,
 minified):
 
-| What you register | Bundle |
-| --- | --- |
+| What you register                  | Bundle  |
+| ---------------------------------- | ------- |
 | Everything (`registerStimulusZag`) | ~731 KB |
-| Menu + Dialog + Tabs | ~131 KB |
-| Menu only | ~95 KB |
+| Menu + Dialog + Tabs               | ~131 KB |
+| Menu only                          | ~95 KB  |
 
 So import components as you adopt them and the bundle grows only with what you
 actually use.
@@ -41,7 +41,7 @@ actually use.
 ## With importmap-rails (the gem)
 
 Importmap apps don't bundle, so pulling in stimulus-zag from a CDN would mean
-pinning it *and* its ~38 `@zag-js/*` dependencies. The **`stimulus-zag` gem**
+pinning it _and_ its ~38 `@zag-js/*` dependencies. The **`stimulus-zag` gem**
 avoids that: it ships a single self-contained bundle and pins it for you.
 
 Add it to your `Gemfile`:

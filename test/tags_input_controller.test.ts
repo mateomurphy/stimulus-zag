@@ -24,7 +24,8 @@ const FIXTURE = `
 `
 
 let mounted: MountResult<TagsInputController>
-const setup = (html = FIXTURE) => mount<TagsInputController>(html, "zag-tags-input", TagsInputController)
+const setup = (html = FIXTURE) =>
+  mount<TagsInputController>(html, "zag-tags-input", TagsInputController)
 
 const tags = (root: HTMLElement) =>
   Array.from(root.querySelectorAll<HTMLElement>('[data-part="item"]'))
@@ -37,10 +38,9 @@ describe("TagsInputController", () => {
 
     expect(mounted.element.getAttribute("data-scope")).toBe("tags-input")
     expect(mounted.controller.value).toEqual(["bug", "ui"])
-    expect(tags(mounted.root).map((t) => t.querySelector('[data-part="item-text"]')?.textContent)).toEqual([
-      "bug",
-      "ui",
-    ])
+    expect(
+      tags(mounted.root).map((t) => t.querySelector('[data-part="item-text"]')?.textContent),
+    ).toEqual(["bug", "ui"])
   })
 
   it("adds a tag via add()", async () => {
@@ -56,7 +56,9 @@ describe("TagsInputController", () => {
   it("removes a tag when its delete trigger is clicked", async () => {
     mounted = await setup()
 
-    const firstDelete = mounted.root.querySelector<HTMLElement>('[data-part="item-delete-trigger"]')!
+    const firstDelete = mounted.root.querySelector<HTMLElement>(
+      '[data-part="item-delete-trigger"]',
+    )!
     firstDelete.dispatchEvent(new MouseEvent("click", { bubbles: true }))
     await tick()
 

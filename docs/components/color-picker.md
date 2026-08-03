@@ -26,17 +26,17 @@ would collapse to zero height, showing no color. Give the `area` and
 
 ## Values
 
-| Attribute | Type | Default | Description |
-| --- | --- | --- | --- |
-| `data-zag-color-picker-value-value` | String | `"#000000"` | Initial color (hex). |
-| `data-zag-color-picker-format-value` | String | `"rgba"` | `"rgba"`, `"hsla"`, `"hsba"`. |
-| `data-zag-color-picker-name-value` | String | `""` | `name` for form submission. |
-| `data-zag-color-picker-open-value` | Boolean | `false` | Open by default. |
-| `data-zag-color-picker-inline-value` | Boolean | `false` | Always-open inline picker. |
-| `data-zag-color-picker-close-on-select-value` | Boolean | `false` | Close after choosing a swatch. |
-| `data-zag-color-picker-disabled-value` | Boolean | `false` | Disable the picker. |
-| `data-zag-color-picker-read-only-value` | Boolean | `false` | Read-only. |
-| `data-zag-color-picker-required-value` | Boolean | `false` | Mark required. |
+| Attribute                                     | Type    | Default     | Description                    |
+| --------------------------------------------- | ------- | ----------- | ------------------------------ |
+| `data-zag-color-picker-value-value`           | String  | `"#000000"` | Initial color (hex).           |
+| `data-zag-color-picker-format-value`          | String  | `"rgba"`    | `"rgba"`, `"hsla"`, `"hsba"`.  |
+| `data-zag-color-picker-name-value`            | String  | `""`        | `name` for form submission.    |
+| `data-zag-color-picker-open-value`            | Boolean | `false`     | Open by default.               |
+| `data-zag-color-picker-inline-value`          | Boolean | `false`     | Always-open inline picker.     |
+| `data-zag-color-picker-close-on-select-value` | Boolean | `false`     | Close after choosing a swatch. |
+| `data-zag-color-picker-disabled-value`        | Boolean | `false`     | Disable the picker.            |
+| `data-zag-color-picker-read-only-value`       | Boolean | `false`     | Read-only.                     |
+| `data-zag-color-picker-required-value`        | Boolean | `false`     | Mark required.                 |
 
 ## Events
 

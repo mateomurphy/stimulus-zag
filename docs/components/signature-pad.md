@@ -18,13 +18,13 @@ namespace for you (markup inside a `<template>` parses as HTML, and an HTML
 
 ## Values
 
-| Attribute                                    | Type    | Default | Description                     |
-| -------------------------------------------- | ------- | ------- | ------------------------------- |
-| `data-zag-signature-pad-paths-value`      | Array   | `[]`    | Initial stroke paths (JSON).    |
-| `data-zag-signature-pad-name-value`       | String  | `""`    | `name` for form submission.     |
-| `data-zag-signature-pad-disabled-value`   | Boolean | `false` | Disable drawing.                |
-| `data-zag-signature-pad-read-only-value`  | Boolean | `false` | Read-only.                      |
-| `data-zag-signature-pad-required-value`   | Boolean | `false` | Mark required.                  |
+| Attribute                                | Type    | Default | Description                  |
+| ---------------------------------------- | ------- | ------- | ---------------------------- |
+| `data-zag-signature-pad-paths-value`     | Array   | `[]`    | Initial stroke paths (JSON). |
+| `data-zag-signature-pad-name-value`      | String  | `""`    | `name` for form submission.  |
+| `data-zag-signature-pad-disabled-value`  | Boolean | `false` | Disable drawing.             |
+| `data-zag-signature-pad-read-only-value` | Boolean | `false` | Read-only.                   |
+| `data-zag-signature-pad-required-value`  | Boolean | `false` | Mark required.               |
 
 ## Events
 

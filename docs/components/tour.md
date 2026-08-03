@@ -15,12 +15,12 @@ target in turn.
 
 ## Values
 
-| Attribute                                          | Type    | Default | Description                        |
-| -------------------------------------------------- | ------- | ------- | ---------------------------------- |
-| `data-zag-tour-steps-value`                     | Array   | `[]`    | Steps (JSON, each with a `target`).|
-| `data-zag-tour-close-on-escape-value`           | Boolean | `true`  | Close on Escape.                   |
-| `data-zag-tour-close-on-interact-outside-value` | Boolean | `false` | Close on outside click.            |
-| `data-zag-tour-prevent-interaction-value`       | Boolean | `false` | Block interaction with the page.   |
+| Attribute                                       | Type    | Default | Description                         |
+| ----------------------------------------------- | ------- | ------- | ----------------------------------- |
+| `data-zag-tour-steps-value`                     | Array   | `[]`    | Steps (JSON, each with a `target`). |
+| `data-zag-tour-close-on-escape-value`           | Boolean | `true`  | Close on Escape.                    |
+| `data-zag-tour-close-on-interact-outside-value` | Boolean | `false` | Close on outside click.             |
+| `data-zag-tour-prevent-interaction-value`       | Boolean | `false` | Block interaction with the page.    |
 
 ## Events
 

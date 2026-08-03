@@ -7,7 +7,11 @@
   </button>
 
   <!-- `hidden` keeps the dialog shut before the controller connects; Zag clears it on open. -->
-  <div data-part="backdrop" hidden class="fixed inset-0 z-50 bg-slate-900/50 transition-opacity"></div>
+  <div
+    data-part="backdrop"
+    hidden
+    class="fixed inset-0 z-50 bg-slate-900/50 transition-opacity"
+  ></div>
   <div data-part="positioner" hidden class="fixed inset-0 z-50 grid place-items-center p-4">
     <div
       data-part="content"
@@ -25,7 +29,9 @@
         >
           Cancel
         </button>
-        <button class="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700">
+        <button
+          class="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700"
+        >
           Delete
         </button>
       </div>

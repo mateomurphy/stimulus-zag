@@ -112,7 +112,9 @@ export class SignaturePadController extends ZagController<SignaturePadApi> {
    */
   private clonePath(): Element {
     const source = this.pathTemplateTarget.content.firstElementChild!
-    return source.namespaceURI === SVG_NAMESPACE ? source.cloneNode(true) as Element : toSvgElement(source)
+    return source.namespaceURI === SVG_NAMESPACE
+      ? (source.cloneNode(true) as Element)
+      : toSvgElement(source)
   }
 
   disconnect(): void {

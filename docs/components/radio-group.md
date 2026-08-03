@@ -14,15 +14,15 @@ so the group submits with a Rails form.
 
 ## Values
 
-| Attribute                                    | Type    | Default      | Description                              |
-| -------------------------------------------- | ------- | ------------ | ---------------------------------------- |
-| `data-zag-radio-group-value-value`        | String  | `""`         | Item selected by default.                |
-| `data-zag-radio-group-name-value`         | String  | `""`         | `name` of the radio inputs (for forms).  |
-| `data-zag-radio-group-orientation-value`  | String  | `"vertical"` | `"vertical"` or `"horizontal"`.          |
-| `data-zag-radio-group-disabled-value`     | Boolean | `false`      | Disable the group.                       |
-| `data-zag-radio-group-required-value`     | Boolean | `false`      | Mark the field required.                 |
-| `data-zag-radio-group-invalid-value`      | Boolean | `false`      | Mark the field invalid.                  |
-| `data-zag-radio-group-read-only-value`    | Boolean | `false`      | Read-only.                               |
+| Attribute                                | Type    | Default      | Description                             |
+| ---------------------------------------- | ------- | ------------ | --------------------------------------- |
+| `data-zag-radio-group-value-value`       | String  | `""`         | Item selected by default.               |
+| `data-zag-radio-group-name-value`        | String  | `""`         | `name` of the radio inputs (for forms). |
+| `data-zag-radio-group-orientation-value` | String  | `"vertical"` | `"vertical"` or `"horizontal"`.         |
+| `data-zag-radio-group-disabled-value`    | Boolean | `false`      | Disable the group.                      |
+| `data-zag-radio-group-required-value`    | Boolean | `false`      | Mark the field required.                |
+| `data-zag-radio-group-invalid-value`     | Boolean | `false`      | Mark the field invalid.                 |
+| `data-zag-radio-group-read-only-value`   | Boolean | `false`      | Read-only.                              |
 
 ## Events
 

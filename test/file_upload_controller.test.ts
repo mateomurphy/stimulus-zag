@@ -19,7 +19,8 @@ const FIXTURE = `
 `
 
 let mounted: MountResult<FileUploadController>
-const setup = (html = FIXTURE) => mount<FileUploadController>(html, "zag-file-upload", FileUploadController)
+const setup = (html = FIXTURE) =>
+  mount<FileUploadController>(html, "zag-file-upload", FileUploadController)
 const items = (r: HTMLElement) => Array.from(r.querySelectorAll<HTMLElement>('[data-part="item"]'))
 const file = (name: string) => new File(["x".repeat(10)], name, { type: "text/plain" })
 
@@ -29,7 +30,9 @@ describe("FileUploadController", () => {
   it("wires the dropzone and hidden input", async () => {
     mounted = await setup()
     expect(mounted.element.getAttribute("data-scope")).toBe("file-upload")
-    expect((mounted.root.querySelector('[data-part="hidden-input"]') as HTMLInputElement).type).toBe("file")
+    expect(
+      (mounted.root.querySelector('[data-part="hidden-input"]') as HTMLInputElement).type,
+    ).toBe("file")
     expect(items(mounted.root)).toHaveLength(0)
   })
 
@@ -39,7 +42,9 @@ describe("FileUploadController", () => {
     await tick()
 
     expect(items(mounted.root)).toHaveLength(2)
-    expect(items(mounted.root)[0]!.querySelector('[data-part="item-name"]')?.textContent).toBe("a.txt")
+    expect(items(mounted.root)[0]!.querySelector('[data-part="item-name"]')?.textContent).toBe(
+      "a.txt",
+    )
     expect(mounted.controller.files.map((f) => f.name)).toEqual(["a.txt", "b.txt"])
   })
 
