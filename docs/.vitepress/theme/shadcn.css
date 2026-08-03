@@ -1,57 +1,61 @@
 /*
  * shadcn/ui design tokens, consumed by the demo components. The Tailwind config
- * maps semantic color utilities (bg-primary, border-border, …) to these vars,
- * and VitePress toggles `.dark` on <html>, so the demos follow the docs theme.
+ * maps semantic color utilities (bg-primary, border-border, …) to these vars.
+ *
+ * Values are stored as bare channels (no wrapping color function) so Tailwind's
+ * opacity modifiers work — the config wraps each as `oklch(var(--x)/<alpha>)`
+ * (or `hsl(...)` for success/warning). VitePress toggles `.dark` on <html>, so
+ * the demos follow the docs theme. The accent (`--primary`) is indigo.
  */
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --background: 1 0 0;
+  --foreground: 0.145 0 0;
+  --card: 1 0 0;
+  --card-foreground: 0.145 0 0;
+  --popover: 1 0 0;
+  --popover-foreground: 0.145 0 0;
+  --primary: 0.511 0.262 276.966; /* indigo-600 */
+  --primary-foreground: 1 0 0;
+  --secondary: 0.97 0 0;
+  --secondary-foreground: 0.205 0 0;
+  --muted: 0.97 0 0;
+  --muted-foreground: 0.556 0 0;
+  --accent: 0.97 0 0;
+  --accent-foreground: 0.205 0 0;
+  --destructive: 0.577 0.245 27.325;
+  --destructive-foreground: 0.577 0.245 27.325;
+  --border: 0.922 0 0;
+  --input: 0.922 0 0;
+  --ring: 0.585 0.245 277.117; /* indigo-500 */
   --radius: 0.625rem;
-  --warning: hsl(38 92% 50%);
-  --warning-foreground: hsl(0 0% 100%);
-  --success: hsl(87 100% 37%);
-  --success-foreground: hsl(0 0% 100%);
+  --warning: 38 92% 50%;
+  --warning-foreground: 0 0% 100%;
+  --success: 87 100% 37%;
+  --success-foreground: 0 0% 100%;
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.145 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.145 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.985 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.396 0.141 25.723);
-  --destructive-foreground: oklch(0.637 0.237 25.331);
-  --border: oklch(0.269 0 0);
-  --input: oklch(0.269 0 0);
-  --ring: oklch(0.439 0 0);
-  --warning: hsl(38 92% 50%);
-  --warning-foreground: hsl(0 0% 100%);
-  --success: hsl(84 81% 44%);
-  --success-foreground: hsl(0 0% 100%);
+  --background: 0.145 0 0;
+  --foreground: 0.985 0 0;
+  --card: 0.145 0 0;
+  --card-foreground: 0.985 0 0;
+  --popover: 0.145 0 0;
+  --popover-foreground: 0.985 0 0;
+  --primary: 0.585 0.245 277.117; /* indigo-500 */
+  --primary-foreground: 1 0 0;
+  --secondary: 0.269 0 0;
+  --secondary-foreground: 0.985 0 0;
+  --muted: 0.269 0 0;
+  --muted-foreground: 0.708 0 0;
+  --accent: 0.269 0 0;
+  --accent-foreground: 0.985 0 0;
+  --destructive: 0.396 0.141 25.723;
+  --destructive-foreground: 0.637 0.237 25.331;
+  --border: 0.269 0 0;
+  --input: 0.269 0 0;
+  --ring: 0.673 0.182 276.935; /* indigo-400 */
+  --warning: 38 92% 50%;
+  --warning-foreground: 0 0% 100%;
+  --success: 84 81% 44%;
+  --success-foreground: 0 0% 100%;
 }
