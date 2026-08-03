@@ -32,6 +32,17 @@ const application = Application.start()
 register(application, MenuController)
 ```
 
+Each controller is also available on its own subpath, if you prefer explicit
+per-component imports (`stimulus-zag/<component>`):
+
+```js
+import { MenuController } from "stimulus-zag/menu"
+import { DialogController } from "stimulus-zag/dialog"
+```
+
+Both forms bundle the same thanks to tree-shaking; the subpath is just more
+explicit and works in environments that don't tree-shake.
+
 ### Rails
 
 Using **importmap-rails** or **esbuild / jsbundling**? See the
