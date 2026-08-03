@@ -115,12 +115,12 @@ install and, importantly, dedupes the `@zag-js/*` packages into a single copy
 ```sh
 # in the stimulus-zag repo
 npm run build          # dist/ must exist before packing
-npm pack               # → stimulus-zag-0.1.0.tgz
+npm pack               # → stimulus-zag-1.0.0-rc.1.tgz
 ```
 
 ```sh
 # in your Rails app
-npm install /absolute/path/to/stimulus-zag-0.1.0.tgz
+npm install /absolute/path/to/stimulus-zag-1.0.0-rc.1.tgz
 ```
 
 Wire it up as usual, then rebuild your JS:
