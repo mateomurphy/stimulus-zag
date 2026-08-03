@@ -17,11 +17,11 @@ else).
 Full docs, with a live interactive demo and the values/parts/events reference
 for every component, live at:
 
-### **<https://mateomurphy.github.io/stimulus-zag/>**
+### **<https://tsln-lab.github.io/stimulus-zag/>**
 
-- [Getting started](https://mateomurphy.github.io/stimulus-zag/guide/getting-started)
-- [Styling](https://mateomurphy.github.io/stimulus-zag/guide/styling)
-- [Components](https://mateomurphy.github.io/stimulus-zag/components/menu)
+- [Getting started](https://tsln-lab.github.io/stimulus-zag/guide/getting-started)
+- [Styling](https://tsln-lab.github.io/stimulus-zag/guide/styling)
+- [Components](https://tsln-lab.github.io/stimulus-zag/components/menu)
 
 Run the docs locally with `npm run docs:dev`.
 
@@ -49,7 +49,7 @@ bundle install
 bin/rails generate stimulus_zag:install
 ```
 
-See the [Rails guide](https://mateomurphy.github.io/stimulus-zag/guide/rails) for
+See the [Rails guide](https://tsln-lab.github.io/stimulus-zag/guide/rails) for
 details.
 
 ## Setup
@@ -75,7 +75,7 @@ register(application, MenuController, DialogController)
 ```
 
 Registering all 37 is ~731 KB bundled; Menu + Dialog is ~131 KB. See the
-[Rails guide](https://mateomurphy.github.io/stimulus-zag/guide/rails) for the
+[Rails guide](https://tsln-lab.github.io/stimulus-zag/guide/rails) for the
 importmap gem and a full size breakdown.
 
 ## The `data-part` convention
@@ -103,7 +103,7 @@ Zag emits — e.g. the accordion's item trigger is `data-part="item-trigger"`.
 State is reflected back onto each part as `data-*` attributes
 (`data-[state=open]`, `data-[highlighted]`, `data-[disabled]`, …) so you style
 every state with Tailwind's arbitrary variants. See the
-[Styling guide](https://mateomurphy.github.io/stimulus-zag/guide/styling) for the
+[Styling guide](https://tsln-lab.github.io/stimulus-zag/guide/styling) for the
 full list and a couple of important gotchas (hiding collapsed parts before the
 controller connects, and stacking popups with `z-*`).
 
@@ -111,52 +111,52 @@ controller connects, and stacking popups with `z-*`).
 
 All 37 components — each with a live demo and its full options / parts / events
 reference — are documented on the
-[docs site](https://mateomurphy.github.io/stimulus-zag/components/menu).
+[docs site](https://tsln-lab.github.io/stimulus-zag/components/menu).
 
 **Forms & inputs:**
-[Checkbox](https://mateomurphy.github.io/stimulus-zag/components/checkbox) ·
-[Radio Group](https://mateomurphy.github.io/stimulus-zag/components/radio-group) ·
-[Switch](https://mateomurphy.github.io/stimulus-zag/components/switch) ·
-[Toggle Group](https://mateomurphy.github.io/stimulus-zag/components/toggle-group) ·
-[Slider](https://mateomurphy.github.io/stimulus-zag/components/slider) ·
-[Angle Slider](https://mateomurphy.github.io/stimulus-zag/components/angle-slider) ·
-[Number Input](https://mateomurphy.github.io/stimulus-zag/components/number-input) ·
-[Pin Input](https://mateomurphy.github.io/stimulus-zag/components/pin-input) ·
-[Rating Group](https://mateomurphy.github.io/stimulus-zag/components/rating-group) ·
-[Editable](https://mateomurphy.github.io/stimulus-zag/components/editable) ·
-[Tags Input](https://mateomurphy.github.io/stimulus-zag/components/tags-input) ·
-[Select](https://mateomurphy.github.io/stimulus-zag/components/select) ·
-[Combobox](https://mateomurphy.github.io/stimulus-zag/components/combobox) ·
-[Date Picker](https://mateomurphy.github.io/stimulus-zag/components/date-picker) ·
-[Time Picker](https://mateomurphy.github.io/stimulus-zag/components/time-picker) ·
-[Color Picker](https://mateomurphy.github.io/stimulus-zag/components/color-picker) ·
-[File Upload](https://mateomurphy.github.io/stimulus-zag/components/file-upload) ·
-[Signature Pad](https://mateomurphy.github.io/stimulus-zag/components/signature-pad)
+[Checkbox](https://tsln-lab.github.io/stimulus-zag/components/checkbox) ·
+[Radio Group](https://tsln-lab.github.io/stimulus-zag/components/radio-group) ·
+[Switch](https://tsln-lab.github.io/stimulus-zag/components/switch) ·
+[Toggle Group](https://tsln-lab.github.io/stimulus-zag/components/toggle-group) ·
+[Slider](https://tsln-lab.github.io/stimulus-zag/components/slider) ·
+[Angle Slider](https://tsln-lab.github.io/stimulus-zag/components/angle-slider) ·
+[Number Input](https://tsln-lab.github.io/stimulus-zag/components/number-input) ·
+[Pin Input](https://tsln-lab.github.io/stimulus-zag/components/pin-input) ·
+[Rating Group](https://tsln-lab.github.io/stimulus-zag/components/rating-group) ·
+[Editable](https://tsln-lab.github.io/stimulus-zag/components/editable) ·
+[Tags Input](https://tsln-lab.github.io/stimulus-zag/components/tags-input) ·
+[Select](https://tsln-lab.github.io/stimulus-zag/components/select) ·
+[Combobox](https://tsln-lab.github.io/stimulus-zag/components/combobox) ·
+[Date Picker](https://tsln-lab.github.io/stimulus-zag/components/date-picker) ·
+[Time Picker](https://tsln-lab.github.io/stimulus-zag/components/time-picker) ·
+[Color Picker](https://tsln-lab.github.io/stimulus-zag/components/color-picker) ·
+[File Upload](https://tsln-lab.github.io/stimulus-zag/components/file-upload) ·
+[Signature Pad](https://tsln-lab.github.io/stimulus-zag/components/signature-pad)
 
 **Overlays:**
-[Menu](https://mateomurphy.github.io/stimulus-zag/components/menu) ·
-[Dialog](https://mateomurphy.github.io/stimulus-zag/components/dialog) ·
-[Popover](https://mateomurphy.github.io/stimulus-zag/components/popover) ·
-[Tooltip](https://mateomurphy.github.io/stimulus-zag/components/tooltip) ·
-[Hover Card](https://mateomurphy.github.io/stimulus-zag/components/hover-card) ·
-[Toast](https://mateomurphy.github.io/stimulus-zag/components/toast) ·
-[Tour](https://mateomurphy.github.io/stimulus-zag/components/tour)
+[Menu](https://tsln-lab.github.io/stimulus-zag/components/menu) ·
+[Dialog](https://tsln-lab.github.io/stimulus-zag/components/dialog) ·
+[Popover](https://tsln-lab.github.io/stimulus-zag/components/popover) ·
+[Tooltip](https://tsln-lab.github.io/stimulus-zag/components/tooltip) ·
+[Hover Card](https://tsln-lab.github.io/stimulus-zag/components/hover-card) ·
+[Toast](https://tsln-lab.github.io/stimulus-zag/components/toast) ·
+[Tour](https://tsln-lab.github.io/stimulus-zag/components/tour)
 
 **Navigation & disclosure:**
-[Accordion](https://mateomurphy.github.io/stimulus-zag/components/accordion) ·
-[Collapsible](https://mateomurphy.github.io/stimulus-zag/components/collapsible) ·
-[Tabs](https://mateomurphy.github.io/stimulus-zag/components/tabs) ·
-[Pagination](https://mateomurphy.github.io/stimulus-zag/components/pagination) ·
-[Tree View](https://mateomurphy.github.io/stimulus-zag/components/tree-view)
+[Accordion](https://tsln-lab.github.io/stimulus-zag/components/accordion) ·
+[Collapsible](https://tsln-lab.github.io/stimulus-zag/components/collapsible) ·
+[Tabs](https://tsln-lab.github.io/stimulus-zag/components/tabs) ·
+[Pagination](https://tsln-lab.github.io/stimulus-zag/components/pagination) ·
+[Tree View](https://tsln-lab.github.io/stimulus-zag/components/tree-view)
 
 **Data display & media:**
-[Avatar](https://mateomurphy.github.io/stimulus-zag/components/avatar) ·
-[Carousel](https://mateomurphy.github.io/stimulus-zag/components/carousel) ·
-[Progress](https://mateomurphy.github.io/stimulus-zag/components/progress) ·
-[Timer](https://mateomurphy.github.io/stimulus-zag/components/timer) ·
-[QR Code](https://mateomurphy.github.io/stimulus-zag/components/qr-code) ·
-[Splitter](https://mateomurphy.github.io/stimulus-zag/components/splitter) ·
-[Clipboard](https://mateomurphy.github.io/stimulus-zag/components/clipboard)
+[Avatar](https://tsln-lab.github.io/stimulus-zag/components/avatar) ·
+[Carousel](https://tsln-lab.github.io/stimulus-zag/components/carousel) ·
+[Progress](https://tsln-lab.github.io/stimulus-zag/components/progress) ·
+[Timer](https://tsln-lab.github.io/stimulus-zag/components/timer) ·
+[QR Code](https://tsln-lab.github.io/stimulus-zag/components/qr-code) ·
+[Splitter](https://tsln-lab.github.io/stimulus-zag/components/splitter) ·
+[Clipboard](https://tsln-lab.github.io/stimulus-zag/components/clipboard)
 
 ## Adding a component
 
